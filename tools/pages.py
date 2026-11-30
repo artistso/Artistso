@@ -48,6 +48,7 @@ NAV = [
     ("Docs", "/docs.html"),
     ("NotebookLM", "/notebooks.html"),
     ("Movie reviews", "/reviews.html"),
+    ("Jokes & philosophies", "/jokes.html"),
     ("Muse & Meta", "/muse-meta.html"),
     ("Working papers", "/partners.html"),
     ("Wiki", "/wiki.html"),
@@ -75,6 +76,7 @@ SECTIONS = {
     "code": "/github.html",
     "library": "/docs.html",
     "reviews": "/reviews.html",
+    "jokes": "/jokes.html",
     "meta": "/muse-meta.html",
     "partners": "/partners.html",
     "reference": "/wiki.html",
@@ -244,6 +246,10 @@ PAGES = {
     "reviews.html": dict(
         section="reviews", motif="reel", theme="pink",
         desc="My movie reviews — the film, the verdict, the rating on a four-star scale, and the one scene I can't stop thinking about.",
+    ),
+    "jokes.html": dict(
+        section="jokes", motif="ribbon", theme="purple",
+        desc="My jokes and philosophies, in my own words exactly as I wrote them — the number one fan, the four Stevens, the spiders, and what time costs.",
     ),
     "muse-meta.html": dict(
         section="meta", motif="note", theme="pink",
