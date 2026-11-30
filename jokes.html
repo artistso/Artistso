@@ -510,6 +510,37 @@
       .crumbs a { border-bottom:1px dotted var(--accent); }
       .crumbs .sep { font-size:0; } .crumbs .sep::after { content:"\00BB"; font-size:14.5px; color:var(--accent); }
     </style>
+    <style id="cinco-pilot">
+      /* CINCO/Gemini pilot 2026-11-29 — jokes.html only. Style adopted by Steven
+         from the Gemini x Tim & Eric edition; re-implemented in the site's own
+         CSS (no Tailwind, no dependencies). Text stays verbatim. */
+      @import url("https://fonts.googleapis.com/css2?family=Bungee&family=Instrument+Serif:ital@0;1&family=VT323&display=swap");
+      .cinco-stage { background: #0e0f1c; background-image: radial-gradient(1100px 500px at 15% -5%, rgba(66,133,244,.22), transparent 60%), radial-gradient(900px 480px at 90% 0%, rgba(155,114,203,.20), transparent 60%), radial-gradient(700px 500px at 50% 115%, rgba(217,101,112,.14), transparent 60%); border: 1px solid #261129; border-radius: 18px; padding: 34px 26px 40px; margin: 28px 0 8px; color: #f4f4fa; }
+      .cinco-kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #9B72CB; margin: 0 0 10px; }
+      .cinco-title { font-family: "Bungee", "Spectral", serif; font-size: clamp(30px, 5.4vw, 52px); line-height: 1.05; margin: 0 0 22px; color: #fff; letter-spacing: .01em; }
+      .gemini-text { background: linear-gradient(90deg, #4285F4, #9B72CB, #D96570, #F4B400, #1BA1E3, #4285F4); background-size: 300% 300%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: geminiFlow 8s ease infinite; }
+      @keyframes geminiFlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+      .cinco-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
+      .filter-pill { font-size: 12.5px; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 1px solid #34365a; background: rgba(255,255,255,.06); color: #d7d7ea; transition: border-color .2s ease; }
+      .filter-pill:hover { border-color: #4285F4; }
+      .filter-pill[aria-pressed="true"] { background: linear-gradient(90deg, #4285F4, #9B72CB, #D96570); color: #fff; border-color: transparent; font-weight: 700; }
+      .note-card { background: rgba(255,255,255,.045); border: 1px solid #2b2d4d; border-radius: 14px; padding: 18px 20px 20px; margin: 0 0 14px; }
+      .note-card[hidden] { display: none; }
+      .nc-top { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+      .nc-chip { font-family: "VT323", "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .06em; color: #F4B400; text-transform: uppercase; }
+      .wave { display: inline-flex; gap: 3px; align-items: center; height: 16px; }
+      .wave i { width: 3px; height: 6px; background: #1BA1E3; border-radius: 2px; animation: pulseWave 1.9s ease-in-out infinite; }
+      .wave i:nth-child(2) { animation-delay: .15s; background: #4285F4; } .wave i:nth-child(3) { animation-delay: .3s; background: #9B72CB; }
+      .wave i:nth-child(4) { animation-delay: .45s; background: #D96570; } .wave i:nth-child(5) { animation-delay: .6s; background: #F4B400; }
+      .wave i:nth-child(6) { animation-delay: .75s; background: #9B72CB; } .wave i:nth-child(7) { animation-delay: .9s; background: #4285F4; }
+      @keyframes pulseWave { 0%,100% { transform: scaleY(.5); } 50% { transform: scaleY(2.4); } }
+      .copy-btn { margin-left: auto; font-size: 12px; cursor: pointer; padding: 5px 12px; border-radius: 999px; border: 1px solid #34365a; background: transparent; color: #d7d7ea; }
+      .copy-btn:hover { border-color: #D96570; color: #fff; }
+      .note-text { font-family: "Instrument Serif", Georgia, serif; font-size: 20px; line-height: 1.55; margin: 0; color: #f0eef8; }
+      .cinco-toast { position: sticky; bottom: 14px; margin: 18px auto 0; width: fit-content; max-width: 92%; background: #171830; border: 1px solid #9B72CB; color: #fff; border-radius: 999px; padding: 8px 18px; font-size: 13px; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+      .cinco-toast.show { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .gemini-text, .wave i { animation: none !important; } }
+    </style>
     <!-- build:head — written by tools/build_site.py; do not hand-edit -->
     <style id="nav-organic-ribbon">
     /* Organic nav upgrade 2026-11-26: story — ribbon. CSS only; links and breadcrumbs unchanged. */
@@ -633,24 +664,74 @@
     <main id="main-content">
 
       <section id="jokes">
-        <div class="sec-head">
-          <h2>Jokes and philosophies</h2>
-          <span class="tag">by me, in my own words</span>
+        <div class="cinco-stage">
+          <p class="cinco-kicker mono">CINCO™ · Channel 5 · Late-Night Field Notes</p>
+          <h2 class="cinco-title">Jokes and <span class="gemini-text">philosophies</span></h2>
+          <div class="cinco-filters" role="group" aria-label="Filter the chips">
+            <button class="filter-pill mono" type="button" data-filter="all" aria-pressed="true">✦ All 14 Chips</button>
+            <button class="filter-pill mono" type="button" data-filter="oneliner" aria-pressed="false">Quick Zingers</button>
+            <button class="filter-pill mono" type="button" data-filter="philosophy" aria-pressed="false">For Your Health (Deep)</button>
+            <button class="filter-pill mono" type="button" data-filter="riff" aria-pressed="false">Channel 5 Rambles</button>
+            <button class="filter-pill mono" id="zoneBtn" type="button" aria-pressed="false">Zone</button>
+          </div>
+        <article class="note-card" data-category="oneliner">
+          <div class="nc-top"><span class="nc-chip mono">Chip 01 · Quick Zinger</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">There was once more than one man from nantackett And they called him Mormon.</p>
+        </article>
+        <article class="note-card" data-category="oneliner">
+          <div class="nc-top"><span class="nc-chip mono">Chip 02 · Quick Zinger</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">Anytime I have two fans in my home, and I invite guests over, I like to point to one of the fans randomly and say that's my number one fan.</p>
+        </article>
+        <article class="note-card" data-category="riff">
+          <div class="nc-top"><span class="nc-chip mono">Chip 03 · Channel 5 Ramble</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">I really don't care if somebody named Jimmy cranks corn because I know that it means to fart and everybody farts, I fart all day long regardless of me liking the smell or not which sometimes I do because I'm human and that's what humans do but I would think it to be pretty weird which I've never done I would never want to do for another human to enjoy the farts of somebody else or contain their own farts and like a jar or something like that and then like you know keep them for elongated period of time because let's just gross and wouldn't make any sense and also it's kind of a biohazard.</p>
+        </article>
+        <article class="note-card" data-category="philosophy">
+          <div class="nc-top"><span class="nc-chip mono">Chip 04 · For Your Health (Deep)</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">The rich and powerful depend on everybody spending at least $1 a day and if you hold your money for 7 days and you don't spend to catch up but rather you start spending down it'll make them freak the fuck out.</p>
+        </article>
+        <article class="note-card" data-category="philosophy">
+          <div class="nc-top"><span class="nc-chip mono">Chip 05 · For Your Health (Deep)</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">Driving is a privilege that pedestrians always pay for and so anytime there's ever an argument on the road it is that from the perspective of a very privileged individual.</p>
+        </article>
+        <article class="note-card" data-category="oneliner">
+          <div class="nc-top"><span class="nc-chip mono">Chip 06 · Quick Zinger</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">The wrangle of the langle determines the length of one's dangle.</p>
+        </article>
+        <article class="note-card" data-category="philosophy">
+          <div class="nc-top"><span class="nc-chip mono">Chip 07 · For Your Health (Deep)</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">Time is the cost of decoherence that one just cannot afford and so I work three times myself for the structural growth to lessen the cost of times decoherence.</p>
+        </article>
+        <article class="note-card" data-category="oneliner">
+          <div class="nc-top"><span class="nc-chip mono">Chip 08 · Quick Zinger</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">14 out of 10 people enjoy chocolate. I am not one of them.</p>
+        </article>
+        <article class="note-card" data-category="oneliner">
+          <div class="nc-top"><span class="nc-chip mono">Chip 09 · Quick Zinger</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">Back in the day gets me thinking about specific days.</p>
+        </article>
+        <article class="note-card" data-category="philosophy">
+          <div class="nc-top"><span class="nc-chip mono">Chip 10 · For Your Health (Deep)</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">I love seeing the forest for the tree because without the forest the tree is alone and struggles to grow another forest; in the hopes of.</p>
+        </article>
+        <article class="note-card" data-category="riff">
+          <div class="nc-top"><span class="nc-chip mono">Chip 11 · Channel 5 Ramble</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">I'm 43 years old and to this day I think it to be silly for anyone to have ever said that they hate math, because like who even is math and has anybody ever even been named math? I've always loved math but not math the person because I've never met anybody named math. I've known a Matt and I'm Matthew. I've even known a bob. I once worked with three other Stevens but they spelled their name as Stephen and I've always viewed the pH as it is supposed to be pronounced as an f sound but I never did that in front of them and all day long everyday that we were around each other working as table games dealers we would make wise cracking jokes about being the four Stevens and I was the only one with the correct name spelling traditionally.</p>
+        </article>
+        <article class="note-card" data-category="oneliner">
+          <div class="nc-top"><span class="nc-chip mono">Chip 12 · Quick Zinger</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">I don't care if I find a pristine pair of 4500 shoes I'm likely not to ever seek out to try and sell them if they fit my feet instead I would rather wear them and get them dirty as quickly as possible and by the end they will be holey shoes.</p>
+        </article>
+        <article class="note-card" data-category="riff">
+          <div class="nc-top"><span class="nc-chip mono">Chip 13 · Channel 5 Ramble</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">Have you ever seen an African cave dwelling spider cooking up sushi at a sushi restaurant as a sushi chef? No because that would not be reality and is ridiculous but with a new advancements and artificial intelligence one's ridiculous fantasy thoughts can be produced into a cartoonish video, and you know while I was trying to make a joke here I kind of just stopped and thought to myself wow you know all of this is just really stupid to say out loud. I think mainly because I'm 43 years old and though I've known computer science and quantum mechanics since 8 years old to an understanding I've never enjoyed sci-fi nor the ridiculousness of fantasies but I absolutely love African cave dwelling spiders because they exist and their functional and they're gorgeous looking and I thought it was a tragedy when they were eating them on fear Factor back in the Joe Rogan days but I also thought it hilarious that they were freaking out about holding one or ever eating one because they're gorgeous I mean it's not like it's a camel spider or something. Speak in a witch I've always wanted to hold the camel spider appropriately like a small little kitty cat and one of those baby slings that you put around your shoulder I think that would be cool I once saw a camel spider fall on some soldier's head in a video like 20 years ago and he freaked out and I thought that was hilarious.</p>
+        </article>
+        <article class="note-card" data-category="philosophy">
+          <div class="nc-top"><span class="nc-chip mono">Chip 14 · For Your Health (Deep)</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="copy-btn mono" type="button">Copy</button></div>
+          <p class="note-text">To be or not to be truly is never the question because it is begging the question whether to be good or not and that should never be questioned always be good.</p>
+        </article>
+          <div class="cinco-toast mono" id="cincoToast" role="status" aria-live="polite">Copied to clipboard — Great Job! ✦</div>
         </div>
-        <p>There was once more than one man from nantackett And they called him Mormon.</p>
-        <p>Anytime I have two fans in my home, and I invite guests over, I like to point to one of the fans randomly and say that's my number one fan.</p>
-        <p>I really don't care if somebody named Jimmy cranks corn because I know that it means to fart and everybody farts, I fart all day long regardless of me liking the smell or not which sometimes I do because I'm human and that's what humans do but I would think it to be pretty weird which I've never done I would never want to do for another human to enjoy the farts of somebody else or contain their own farts and like a jar or something like that and then like you know keep them for elongated period of time because let's just gross and wouldn't make any sense and also it's kind of a biohazard.</p>
-        <p>The rich and powerful depend on everybody spending at least $1 a day and if you hold your money for 7 days and you don't spend to catch up but rather you start spending down it'll make them freak the fuck out.</p>
-        <p>Driving is a privilege that pedestrians always pay for and so anytime there's ever an argument on the road it is that from the perspective of a very privileged individual.</p>
-        <p>The wrangle of the langle determines the length of one's dangle.</p>
-        <p>Time is the cost of decoherence that one just cannot afford and so I work three times myself for the structural growth to lessen the cost of times decoherence.</p>
-        <p>14 out of 10 people enjoy chocolate. I am not one of them.</p>
-        <p>Back in the day gets me thinking about specific days.</p>
-        <p>I love seeing the forest for the tree because without the forest the tree is alone and struggles to grow another forest; in the hopes of.</p>
-        <p>I'm 43 years old and to this day I think it to be silly for anyone to have ever said that they hate math, because like who even is math and has anybody ever even been named math? I've always loved math but not math the person because I've never met anybody named math. I've known a Matt and I'm Matthew. I've even known a bob. I once worked with three other Stevens but they spelled their name as Stephen and I've always viewed the pH as it is supposed to be pronounced as an f sound but I never did that in front of them and all day long everyday that we were around each other working as table games dealers we would make wise cracking jokes about being the four Stevens and I was the only one with the correct name spelling traditionally.</p>
-        <p>I don't care if I find a pristine pair of 4500 shoes I'm likely not to ever seek out to try and sell them if they fit my feet instead I would rather wear them and get them dirty as quickly as possible and by the end they will be holey shoes.</p>
-        <p>Have you ever seen an African cave dwelling spider cooking up sushi at a sushi restaurant as a sushi chef? No because that would not be reality and is ridiculous but with a new advancements and artificial intelligence one's ridiculous fantasy thoughts can be produced into a cartoonish video, and you know while I was trying to make a joke here I kind of just stopped and thought to myself wow you know all of this is just really stupid to say out loud. I think mainly because I'm 43 years old and though I've known computer science and quantum mechanics since 8 years old to an understanding I've never enjoyed sci-fi nor the ridiculousness of fantasies but I absolutely love African cave dwelling spiders because they exist and their functional and they're gorgeous looking and I thought it was a tragedy when they were eating them on fear Factor back in the Joe Rogan days but I also thought it hilarious that they were freaking out about holding one or ever eating one because they're gorgeous I mean it's not like it's a camel spider or something. Speak in a witch I've always wanted to hold the camel spider appropriately like a small little kitty cat and one of those baby slings that you put around your shoulder I think that would be cool I once saw a camel spider fall on some soldier's head in a video like 20 years ago and he freaked out and I thought that was hilarious.</p>
-        <p>To be or not to be truly is never the question because it is begging the question whether to be good or not and that should never be questioned always be good.</p>
       </section>
 
     </main>
@@ -1126,6 +1207,51 @@
         });
       })();
     
+    </script>
+    <script id="cinco-pilot-js">
+      (function () {
+        var pills = document.querySelectorAll(".cinco-filters .filter-pill[data-filter]");
+        var cards = document.querySelectorAll(".note-card");
+        pills.forEach(function (pill) {
+          pill.addEventListener("click", function () {
+            pills.forEach(function (p) { p.setAttribute("aria-pressed", "false"); });
+            pill.setAttribute("aria-pressed", "true");
+            var f = pill.getAttribute("data-filter");
+            cards.forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-category") === f); });
+          });
+        });
+        var toast = document.getElementById("cincoToast"), timer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(timer);
+          timer = setTimeout(function () { toast.classList.remove("show"); }, 2400);
+        }
+        document.querySelectorAll(".copy-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var card = btn.closest(".note-card");
+            var text = card ? card.querySelector(".note-text").innerText : "";
+            function done() { showToast("Copied to clipboard — Great Job! ✦"); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(text).then(done, function () { showToast("Ya blew it — could not copy text"); });
+            } else { showToast("Ya blew it — could not copy text"); }
+          });
+        });
+        var zone = document.getElementById("zoneBtn"), drifting = false, frame = null;
+        function stopZone() { drifting = false; cancelAnimationFrame(frame); zone.setAttribute("aria-pressed", "false"); zone.textContent = "Zone"; }
+        function step() {
+          if (!drifting) return;
+          window.scrollBy(0, 0.8);
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) { stopZone(); showToast("✦ END OF TAPE! ✦"); return; }
+          frame = requestAnimationFrame(step);
+        }
+        zone.addEventListener("click", function () {
+          if (drifting) { stopZone(); }
+          else { drifting = true; zone.setAttribute("aria-pressed", "true"); zone.textContent = "Zoning"; step(); }
+        });
+        window.addEventListener("wheel", function () { if (drifting) stopZone(); }, { passive: true });
+        window.addEventListener("touchstart", function () { if (drifting) stopZone(); }, { passive: true });
+      })();
     </script>
   </body>
 </html>
