@@ -35,6 +35,7 @@ NAV = [
     ("It's a Pi-E Life", "/pie.html"),
     ("The Letter", "/letter.html"),
     ("Shop & free", "/shop.html"),
+    ("Affiliates & referrals", "/affiliates.html"),
     ("Work & links", "https://work.artistso.com/"),
     ("Facebook", "/facebook.html"),
     ("Twitch", "/twitch.html"),
@@ -70,6 +71,7 @@ SECTIONS = {
     "pie": "/pie.html",
     "letter": "/letter.html",
     "shop": "/shop.html",
+    "affiliates": "/affiliates.html",
     "work": "https://work.artistso.com/",
     "social": None,          # each social page is its own section
     "calendar": "/calendar.html",
@@ -184,6 +186,10 @@ PAGES = {
     "shop.html": dict(
         section="shop", motif="shelf", theme="pink",
         desc="Shop and free — ebooks and apps I sell directly, and the lot I give away free alongside them. Sales start when a real compiled build exists.",
+    ),
+    "affiliates.html": dict(
+        section="affiliates", motif="shelf", theme="pink",
+        desc="Affiliates and referrals — the programs I am officially signed up for, with my referral links and what each side gets, stated plainly.",
     ),
     # --------------------------------------------------------------- work ---
     "connect.html": dict(
