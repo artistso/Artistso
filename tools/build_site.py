@@ -260,16 +260,18 @@ CHROME_CSS = """<style id="chrome-a11y">
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 
-/* One-row nav. Thirty links wrapped into a sticky bar four rows deep on a
-   phone; keep it to a single row that scrolls sideways instead, with a soft
-   fade at the right edge to show there is more. All links stay in the DOM and
-   in tab order — nothing is hidden from the keyboard or from a crawler. */
-.pagenav-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
-.pagenav-inner::-webkit-scrollbar{display:none;}
-.pagenav-inner .pnav{flex:0 0 auto;}
-.pagenav-inner{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%);}
-.pagenav-inner:focus-within{-webkit-mask-image:none;mask-image:none;}
-@media (min-width:1400px){.pagenav-inner{-webkit-mask-image:none;mask-image:none;}}
+/* Findable nav (2026-12-14, Steven: "I have no idea where anything is").
+   The old one-row sideways scroll hid most links off-screen on a phone and
+   Blog was not in the chain at all. Now: every link wraps into view, the
+   first eight (Home, Blog, Story, Projects, Apps, Physics, Artwork,
+   Connect) are bold primary doors, tap targets are bigger, and the bar is
+   not sticky so it never eats the screen while reading. */
+.pagenav{position:static !important;}
+.pagenav-inner{flex-wrap:wrap;overflow:visible;gap:6px;padding-top:12px;padding-bottom:12px;}
+.pagenav-inner .pnav{flex:0 1 auto;font-size:14px;padding:10px 14px;border:1px solid var(--line);}
+.pagenav-inner .pnav-primary{font-weight:700;color:var(--ink);border-color:var(--accent);}
+.pagenav-inner .pnav[aria-current="page"]{background:var(--accent);color:#fff;}
+.crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
 </style>"""
 
 # ---------------------------------------------------------------------------
@@ -317,7 +319,7 @@ def nav_html(rel: str, rec: dict) -> str:
     section_target = manifest.SECTIONS.get(rec["section"])
     current_url = manifest.url_for(rel)
     lines = ['    <nav class="pagenav" aria-label="Pages">', '      <div class="pagenav-inner">']
-    for label, target in manifest.NAV:
+    for idx, (label, target) in enumerate(manifest.NAV):
         href = target_href(target, rel)
         # is this link the current page, or its section landing page?
         if target.startswith("/"):
@@ -326,7 +328,8 @@ def nav_html(rel: str, rec: dict) -> str:
             full = target
         is_current = full in (current_url, section_target)
         aria = ' aria-current="page"' if is_current else ""
-        lines.append(f'        <a class="pnav" href="{href}"{aria}>{esc(label)}</a>')
+        cls = "pnav pnav-primary" if idx < 8 else "pnav"
+        lines.append(f'        <a class="{cls}" href="{href}"{aria}>{esc(label)}</a>')
     lines += ["      </div>", "    </nav>"]
     return "\n".join(lines)
 

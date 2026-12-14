@@ -313,13 +313,13 @@ def audit():
             err("missing .pagenav")
         elif navm is not None:
             navblock = navm.group(0)
-            hrefs = re.findall(r'<a class="pnav"[^>]*href="([^"]+)"[^>]*>', navblock)
+            hrefs = re.findall(r'<a class="pnav[^"]*"[^>]*href="([^"]+)"[^>]*>', navblock)
             if not hrefs:
                 hrefs = re.findall(r'href="([^"]+)"', navblock)
             navs[tuple(normalise_href(h, page) for h in hrefs)].append(rel)
 
-            currents = re.findall(r'<a class="pnav"[^>]*aria-current="page"[^>]*href="([^"]+)"', navblock)
-            currents += re.findall(r'<a class="pnav"[^>]*href="([^"]+)"[^>]*aria-current="page"', navblock)
+            currents = re.findall(r'<a class="pnav[^"]*"[^>]*aria-current="page"[^>]*href="([^"]+)"', navblock)
+            currents += re.findall(r'<a class="pnav[^"]*"[^>]*href="([^"]+)"[^>]*aria-current="page"', navblock)
             currents = sorted(set(currents))
             if len(currents) != 1:
                 err(f'expected exactly 1 aria-current="page" in nav, found {len(currents)}: {currents}')

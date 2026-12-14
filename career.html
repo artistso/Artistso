@@ -544,16 +544,18 @@
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
     
-    /* One-row nav. Thirty links wrapped into a sticky bar four rows deep on a
-       phone; keep it to a single row that scrolls sideways instead, with a soft
-       fade at the right edge to show there is more. All links stay in the DOM and
-       in tab order — nothing is hidden from the keyboard or from a crawler. */
-    .pagenav-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
-    .pagenav-inner::-webkit-scrollbar{display:none;}
-    .pagenav-inner .pnav{flex:0 0 auto;}
-    .pagenav-inner{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%);}
-    .pagenav-inner:focus-within{-webkit-mask-image:none;mask-image:none;}
-    @media (min-width:1400px){.pagenav-inner{-webkit-mask-image:none;mask-image:none;}}
+    /* Findable nav (2026-12-14, Steven: "I have no idea where anything is").
+       The old one-row sideways scroll hid most links off-screen on a phone and
+       Blog was not in the chain at all. Now: every link wraps into view, the
+       first eight (Home, Blog, Story, Projects, Apps, Physics, Artwork,
+       Connect) are bold primary doors, tap targets are bigger, and the bar is
+       not sticky so it never eats the screen while reading. */
+    .pagenav{position:static !important;}
+    .pagenav-inner{flex-wrap:wrap;overflow:visible;gap:6px;padding-top:12px;padding-bottom:12px;}
+    .pagenav-inner .pnav{flex:0 1 auto;font-size:14px;padding:10px 14px;border:1px solid var(--line);}
+    .pagenav-inner .pnav-primary{font-weight:700;color:var(--ink);border-color:var(--accent);}
+    .pagenav-inner .pnav[aria-current="page"]{background:var(--accent);color:#fff;}
+    .crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23db2777'/%3E%3Ccircle%20cx='28'%20cy='32'%20r='13'%20fill='none'%20stroke='%23fff'%20stroke-width='6'/%3E%3Ccircle%20cx='48'%20cy='42'%20r='5'%20fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="canonical" href="https://artistso.com/career.html" />
@@ -596,16 +598,18 @@
 
     <nav class="pagenav" aria-label="Pages">
       <div class="pagenav-inner">
-        <a class="pnav" href="https://artistso.com/">Home</a>
-        <a class="pnav" href="https://physics.artistso.com/">Physics &amp; maths</a>
-        <a class="pnav" href="https://apps.artistso.com/">Apps &amp; code</a>
-        <a class="pnav" href="projects.html">Projects</a>
-        <a class="pnav" href="https://story.artistso.com/">Story &amp; writing</a>
+        <a class="pnav pnav-primary" href="https://artistso.com/">Home</a>
+        <a class="pnav pnav-primary" href="blog.html">Blog</a>
+        <a class="pnav pnav-primary" href="https://story.artistso.com/">Story &amp; writing</a>
+        <a class="pnav pnav-primary" href="projects.html">Projects</a>
+        <a class="pnav pnav-primary" href="https://apps.artistso.com/">Apps &amp; code</a>
+        <a class="pnav pnav-primary" href="https://physics.artistso.com/">Physics &amp; maths</a>
+        <a class="pnav pnav-primary" href="artwork.html">Artwork</a>
+        <a class="pnav pnav-primary" href="connect.html">Connect</a>
         <a class="pnav" href="career.html" aria-current="page">Career &amp; trades</a>
         <a class="pnav" href="bench.html">The bench</a>
         <a class="pnav" href="https://ledger.artistso.com/">Analytical Ledger</a>
         <a class="pnav" href="https://principalia.artistso.com/">Principalia</a>
-        <a class="pnav" href="artwork.html">Artwork</a>
         <a class="pnav" href="pie.html">It&#x27;s a Pi-E Life</a>
         <a class="pnav" href="letter.html">The Letter</a>
         <a class="pnav" href="shop.html">Shop &amp; free</a>

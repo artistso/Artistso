@@ -23,15 +23,17 @@ Edit this file when a page is added, renamed, or re-described. Then run
 # and absolute for subdomain pages, so both serving contexts work.
 NAV = [
     ("Home", "/"),
-    ("Physics & maths", "https://physics.artistso.com/"),
-    ("Apps & code", "https://apps.artistso.com/"),
-    ("Projects", "/projects.html"),
+    ("Blog", "/blog.html"),
     ("Story & writing", "https://story.artistso.com/"),
+    ("Projects", "/projects.html"),
+    ("Apps & code", "https://apps.artistso.com/"),
+    ("Physics & maths", "https://physics.artistso.com/"),
+    ("Artwork", "/artwork.html"),
+    ("Connect", "/connect.html"),
     ("Career & trades", "/career.html"),
     ("The bench", "/bench.html"),
     ("Analytical Ledger", "https://ledger.artistso.com/"),
     ("Principalia", "https://principalia.artistso.com/"),
-    ("Artwork", "/artwork.html"),
     ("It's a Pi-E Life", "/pie.html"),
     ("The Letter", "/letter.html"),
     ("Shop & free", "/shop.html"),
@@ -59,6 +61,10 @@ NAV = [
 # Section key -> the NAV target that represents it.
 SECTIONS = {
     "home": "/",
+    "blog": "/blog.html",
+    "connect": "/connect.html",
+    "blog": "/blog.html",
+    "connect": "/connect.html",
     "physics": "https://physics.artistso.com/",
     "apps": "https://apps.artistso.com/",
     "projects": "/projects.html",
@@ -129,7 +135,7 @@ PAGES = {
         desc="story.artistso.com — the Breadcrumb Trail: my life in crumbs, language and writing, from the memory that goes back to age three through everything rebuilt since.",
     ),
     "blog.html": dict(
-        section="story", motif="ribbon", theme="purple",
+        section="blog", motif="ribbon", theme="purple",
         desc="My blog entries, newest first — notes from the walk back: what happened, what I remember, and what I'm building.",
     ),
     "friends.html": dict(
@@ -193,7 +199,7 @@ PAGES = {
     ),
     # --------------------------------------------------------------- work ---
     "connect.html": dict(
-        section="work", motif="contour", theme="orange",
+        section="connect", motif="contour", theme="orange",
         desc="Commissions and instruction: art and animation, online lessons in drawing and animation, and pen-first Android development. Message @soquarky on X.",
     ),
     "work/index.html": dict(

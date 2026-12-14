@@ -526,16 +526,18 @@
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
     
-    /* One-row nav. Thirty links wrapped into a sticky bar four rows deep on a
-       phone; keep it to a single row that scrolls sideways instead, with a soft
-       fade at the right edge to show there is more. All links stay in the DOM and
-       in tab order — nothing is hidden from the keyboard or from a crawler. */
-    .pagenav-inner{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
-    .pagenav-inner::-webkit-scrollbar{display:none;}
-    .pagenav-inner .pnav{flex:0 0 auto;}
-    .pagenav-inner{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 28px),transparent 100%);}
-    .pagenav-inner:focus-within{-webkit-mask-image:none;mask-image:none;}
-    @media (min-width:1400px){.pagenav-inner{-webkit-mask-image:none;mask-image:none;}}
+    /* Findable nav (2026-12-14, Steven: "I have no idea where anything is").
+       The old one-row sideways scroll hid most links off-screen on a phone and
+       Blog was not in the chain at all. Now: every link wraps into view, the
+       first eight (Home, Blog, Story, Projects, Apps, Physics, Artwork,
+       Connect) are bold primary doors, tap targets are bigger, and the bar is
+       not sticky so it never eats the screen while reading. */
+    .pagenav{position:static !important;}
+    .pagenav-inner{flex-wrap:wrap;overflow:visible;gap:6px;padding-top:12px;padding-bottom:12px;}
+    .pagenav-inner .pnav{flex:0 1 auto;font-size:14px;padding:10px 14px;border:1px solid var(--line);}
+    .pagenav-inner .pnav-primary{font-weight:700;color:var(--ink);border-color:var(--accent);}
+    .pagenav-inner .pnav[aria-current="page"]{background:var(--accent);color:#fff;}
+    .crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23db2777'/%3E%3Ccircle%20cx='28'%20cy='32'%20r='13'%20fill='none'%20stroke='%23fff'%20stroke-width='6'/%3E%3Ccircle%20cx='48'%20cy='42'%20r='5'%20fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="canonical" href="https://artistso.com/blog.html" />
@@ -596,16 +598,18 @@
     
     <nav class="pagenav" aria-label="Pages">
       <div class="pagenav-inner">
-        <a class="pnav" href="https://artistso.com/">Home</a>
-        <a class="pnav" href="https://physics.artistso.com/">Physics &amp; maths</a>
-        <a class="pnav" href="https://apps.artistso.com/">Apps &amp; code</a>
-        <a class="pnav" href="projects.html">Projects</a>
-        <a class="pnav" href="https://story.artistso.com/" aria-current="page">Story &amp; writing</a>
+        <a class="pnav pnav-primary" href="https://artistso.com/">Home</a>
+        <a class="pnav pnav-primary" href="blog.html" aria-current="page">Blog</a>
+        <a class="pnav pnav-primary" href="https://story.artistso.com/">Story &amp; writing</a>
+        <a class="pnav pnav-primary" href="projects.html">Projects</a>
+        <a class="pnav pnav-primary" href="https://apps.artistso.com/">Apps &amp; code</a>
+        <a class="pnav pnav-primary" href="https://physics.artistso.com/">Physics &amp; maths</a>
+        <a class="pnav pnav-primary" href="artwork.html">Artwork</a>
+        <a class="pnav pnav-primary" href="connect.html">Connect</a>
         <a class="pnav" href="career.html">Career &amp; trades</a>
         <a class="pnav" href="bench.html">The bench</a>
         <a class="pnav" href="https://ledger.artistso.com/">Analytical Ledger</a>
         <a class="pnav" href="https://principalia.artistso.com/">Principalia</a>
-        <a class="pnav" href="artwork.html">Artwork</a>
         <a class="pnav" href="pie.html">It&#x27;s a Pi-E Life</a>
         <a class="pnav" href="letter.html">The Letter</a>
         <a class="pnav" href="shop.html">Shop &amp; free</a>
@@ -641,6 +645,18 @@
         <div style="max-width:720px;aspect-ratio:16/9;">
           <iframe src="https://www.youtube.com/embed/GpytPzALgAg" title="artistso blog intro" loading="lazy" allowfullscreen style="width:100%;height:100%;border:0;"></iframe>
         </div>
+        <h3>Dec 13, 2026 (later)</h3>
+        <p>It&rsquo;s looking really nice and I understand it now. It makes so much sense because it&rsquo;s coming back to me knowing that artificial intelligence has been around longer than I&rsquo;ve been alive and it&rsquo;s in pretty much almost every tech device. It&rsquo;s what allows for things to translate at the speed of light in the first place, for anybody to use their cell phone or a bunch of different types of technologies. It&rsquo;s always been there. Basic computers have always had it. Artificial just means that the information is artificial and the intelligence is not the computer itself or the software, it&rsquo;s the people who programmed it and their pipelines. Artificial intelligence cannot write its own code because it cannot write binary for itself. A human being cannot go up to another human being and say, hey I need you to put this RNA and this DNA into this perfect sequence of this thing that I&rsquo;m imagining in my head of a human being, because that would be impossible. But what they can do is say, hey since this human being is already created at this stage let&rsquo;s go ahead and mold it and age it out and put some clothes on it, and train it to do some things the way that I want it to have done. So what you do is you already have preset libraries that are built out because the internet went around and built libraries. And I went ahead and contributed to that since I was eight years old.</p>
+        <p>I went around and made a lot of money even while working just regular real jobs that I pay taxes for, and also a lot of side jobs. I&rsquo;m always working like three to five different jobs. I got stagnated being in amnesia and kidnapped and all, so I haven&rsquo;t actually been working the way I used to. I needed money today really bad so that I can get food. Prolific wasn&rsquo;t paying out because today&rsquo;s Sunday. I got a little bit of payout so it helped but not much. And I still have 150 something in reserve but that&rsquo;ll probably start coming in tomorrow. So I picked up all the play-for-games-for-cash on Android Market and I just downloaded all of them. I took 15 different apps and I figured out which ones would pay me out the quickest and I nickeled and dimed them for three hours and I made like 20 bucks out of that. Oh, and then I took my Google Credit and I turned it into real cash in seconds in the application too, which advanced me.</p>
+        <p>When I was in a state of my amnesia, I did this a lot. I did a lot of these internet things and whatnot. So I&rsquo;m signed up with a lot of shit out there, my name and face is out there haphazardly when normally I&rsquo;m a goddamn ghost no matter what I do with anything. And so this is kind of annoying.</p>
+        <p>I can hear that song in my head right now, but here&rsquo;s the thing, I can&rsquo;t fully hear it. I&rsquo;m going through this thing where the state of Washington took away my ability to have internal monologuing and audio, and that&rsquo;s a terrible thing to do to somebody with the most rarest form of hyperthymesia. Anyways it&rsquo;s coming back to me. And so I&rsquo;m hearing it&rsquo;s all coming back to me now.</p>
+        <p>I made my original song in the state of my amnesia before I realized who I was, a way long time ago. I used it to reteach myself how to sing and work my tongue because the damage to my neurology, I couldn&rsquo;t move my tongue around and I was choking on it all the time even trying to drink fucking water. Everything I write for things like this, for my songs and whatnot, I do myself and I do it off the cuff and I do it in the moment and then that&rsquo;s it, that&rsquo;s what it is. I don&rsquo;t want to go back and fiddle with things again. I&rsquo;m that type of person that if I draw this masterpiece, that&rsquo;s it. I&rsquo;m not going to keep drawing the same type of stuff. And more than likely I&rsquo;m going to throw it in the garbage. I&rsquo;m going to delete it.</p>
+        <p>When I was 19 years old I had hit a tree with my car at 85 miles an hour and my car went up in the air and landed on the passenger side. Nobody was in there with me. I was coming back home from work. I had hit the biggest tree. And I walked away with a single scratch. EMT was following behind me, this guy named Dave. I worked with him at the casino. He was the lead security officer there that also moonlighted as an EMT officer. And he was following behind me and I fell asleep and I hit a tree and they cut me out pretty quickly in like five minutes and I walked away with a single scratch and they took me to hospital and let me go in under 45 minutes because they were like, oh we can&rsquo;t believe that you survived that. Are you kidding? Your car wrapped around a tree. This is impractical reality. And I&rsquo;m like, well that&rsquo;s the way it is and I gotta go home.</p>
+        <p>A friend put his hand on my shoulder walking to the Shell station and said he didn&rsquo;t want to hear it. It doesn&rsquo;t matter. It is what it is. Later on in life I learned that individual was actually correct, that sometimes it really just realistically doesn&rsquo;t matter. And what good is it going to do? When I say it, it&rsquo;s more like a chuckle of, ooh, that&rsquo;s ironic. Not like I went home and cried about it. I&rsquo;m not that type of person. And I&rsquo;m not angsty about it. I&rsquo;ll just go travel to another state. I learned in life that what&rsquo;s said is said and what&rsquo;s done is done.</p>
+        <p>Just like my broken back. I didn&rsquo;t cry about it. I didn&rsquo;t talk about it. I don&rsquo;t care. I still to this day don&rsquo;t even care about it, other than the full body arthritis. When you break your back and you learn to walk, you think in life holy shit regardless of the pain, at least I get to go walk. At least I can go and get a sandwich or I can go to the bathroom or something like that, or I can itch my butt with my hand if nobody kidnaps me and gives me amnesia. These are the things that I thought about in life and my mother during the time of me being a quadriplegic told me, you know what, Steven, grow up. Grow a pair of balls. Grow a spine. Learn to walk. And I was like, holy shit. And she told me that for years. And you know what I did? I did it.</p>
+        <p>They always say this phrase, don&rsquo;t cry over spilled milk. My stepfather was a terrible person and he was very well off. We lived in a three story home in Everett, Washington. At the age of like four or five, I think I was four years old going on to five, this man wouldn&rsquo;t let me have glass or anything that was heavy because he&rsquo;s like, he&rsquo;s going to drop it. And he controlled my mother and my mother couldn&rsquo;t argue back. Well, one day he allows me to have this glass of milk and he says, don&rsquo;t drop it. My mother says, don&rsquo;t drop it. And so I turn around and I start walking probably about five paces and I slip, I fall directly forward onto the glass. It shatters all into my chest, my face and into my skull. And the man got so mad, but he didn&rsquo;t hit me this time. Anyways, my mother put me in a chair in the center of that big old kitchen. And he sat there and watched as she took these tweezers and pulled this glass out in silence as I looked at this fucking Mickey Mouse clock in front of me for hours. And I thought to myself, I didn&rsquo;t cry over spilled milk. I actually learned how to tell time at that point. I&rsquo;m not even joking. That was the moment in time that I learned how to tell time. I still remember where that house is, the address of it, what it looks like. I can draw it to this day.</p>
+        <p>See I remain in the main brain part of the same frame brain game insane name to the campaign. Would I recall it&rsquo;s all stored in the. Every wall in the schools got the protocol installed info. Got the speed of a blink. Don&rsquo;t even gotta think on the brink because I sink every link before you ink. Shrouded in doubt that&rsquo;s fine. I&rsquo;m designed to align every sign, every line, Every time I&rsquo;m divine and the seed combined they told me that&rsquo;s a gift not. It&rsquo;s architecture every lecture every texture. I&rsquo;m the human data vector. Collector, projector, memory inspector. Every sector while you start struggling to remember my name.</p>
+        <p>My fingers don&rsquo;t work. And I don&rsquo;t know how to play an instrument right now even though somehow in me I know that I used to. And I did, I played every instrument out there. I used to live with a piano player and I&rsquo;ve owned guitars. I&rsquo;ve known how to write out in LilyPond code for a long time and I was like, LilyPond? I know what a lily pond is. There&rsquo;s some sort of code out there like that. And so that was one of the first codes that came back to me before HTML.</p>
         <h3>Dec 13, 2026</h3>
         <p>I&rsquo;m just getting updated every now and then with everything because of amnesia and things pop in. Here and there a lot of Russian stuff pops in including German stuff. And I&rsquo;m like, oh, that&rsquo;s interesting. Chechnya. Where was that?</p>
         <p>I used to communicate with people over in Russia a lot and get a bunch of different technologies and whatnot that you would have to go to specific places on the internet and use specific hashtags and there was like MD5 or something like that and R6 and R4 and R3.</p>
