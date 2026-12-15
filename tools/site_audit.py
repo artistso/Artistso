@@ -338,7 +338,14 @@ def audit():
         if not special and 'class="crumbs"' not in text:
             err("missing .crumbs")
 
-        if not special:
+        if not special and rel in ("index.html", "templates.html"):
+            # Canvas-design pages carry canvas chrome, not the former
+            # organic-motif chrome (mixed-design fix, 2026-12-15).
+            if '<style id="canvas-chrome">' not in text:
+                err("canvas page missing #canvas-chrome style block")
+            if "nav-organic-" in text:
+                err("canvas page still carries former organic nav chrome")
+        elif not special:
             motif = page.first(r'<style id="nav-organic-([a-z0-9-]+)">')
             if not motif:
                 err("missing organic nav style block (#nav-organic-KEY)")

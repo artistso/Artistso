@@ -880,12 +880,6 @@ nav a.active::before{transform:scale(1);opacity:1}
 .trail{max-width:900px;margin:26px auto 0;width:100%}
 .trail li{margin:0 0 14px 18px;color:var(--muted);font-weight:300}
 .trail b{color:var(--ink)}
-.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:14px}
-.pagenav{margin:0 auto 26px;max-width:1100px;width:100%}
-.pagenav-inner{display:flex;flex-wrap:wrap;gap:6px}
-.pagenav-inner .pnav{text-decoration:none;color:var(--ink);font-size:.85rem;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#fff}
-.pagenav-inner .pnav-primary{font-weight:700}
-.pagenav-inner .pnav[aria-current="page"]{background:var(--pink);color:#fff}
 .hero-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .hero-links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;font-size:.85rem;background:rgba(255,255,255,.07)}
 .hero-links a:hover{border-color:var(--green-2)}
@@ -971,33 +965,31 @@ nav a.active::before{transform:scale(1);opacity:1}
 </style>
 <noscript><style>#intro{display:none}body{overflow:auto}#viewport{position:static;overflow:visible}#canvas{position:static;width:auto;height:auto;transform:none}.win{position:static;width:auto;height:auto;margin:14px}.win-body{position:static;overflow:visible}#minimap,#hud,.hint{display:none}.eyebrow,.btn,.letter{opacity:1;transform:none;animation:none}</style></noscript>
     <!-- build:head — written by tools/build_site.py; do not hand-edit -->
-    <style id="nav-organic-vine">
-    /* Organic nav upgrade 2026-11-26: home — vine. CSS only; links and breadcrumbs unchanged. */
-    .pagenav{padding-bottom:15px;}
-    .pagenav::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:14px;background:url("%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='16'%20viewBox='0%200%20120%2016'%3E%3Cpath%20d='M0%2010%20C%2030%202,%2060%2016,%20120%207'%20fill='none'%20stroke='%23db2777'%20stroke-width='1.6'/%3E%3Cellipse%20cx='30'%20cy='5'%20rx='5'%20ry='2.4'%20fill='%2316a34a'%20opacity='.75'%20transform='rotate%28-24%2030%205%29'/%3E%3Cellipse%20cx='74'%20cy='11'%20rx='5'%20ry='2.4'%20fill='%23db2777'%20opacity='.55'%20transform='rotate%2820%2074%2011%29'/%3E%3Cellipse%20cx='102'%20cy='6'%20rx='4'%20ry='2'%20fill='%2316a34a'%20opacity='.6'%20transform='rotate%28-18%20102%206%29'/%3E%3C/svg%3E") repeat-x left center;background-size:120px 14px;pointer-events:none;}
-    .pagenav{position:sticky;}
-    .pnav{border-radius:16px 5px 16px 5px;transition:background .18s ease,color .18s ease;}
-    .crumbs .sep{color:var(--accent);font-weight:700;}
-    </style>
-    <style id="chrome-a11y">
-    /* Skip link + focus ring. Written by tools/build_site.py — do not hand-edit. */
-    .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;border-radius:0 0 6px 0;text-decoration:none;}
+    <style id="canvas-chrome">
+    /* Canvas chrome. Written by tools/build_site.py — do not hand-edit. */
+    .skip{position:absolute;left:-9999px;top:0;z-index:10000;background:linear-gradient(120deg,#ff4d9d,#2f6bff);color:#fff;padding:10px 16px;font-family:'Space Grotesk',sans-serif;font-size:13px;border-radius:0 0 12px 0;text-decoration:none;}
     .skip:focus{left:0;}
-    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00e57a;outline-offset:2px;}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-    
-    /* Findable nav (2026-12-14, Steven: "I have no idea where anything is").
-       The old one-row sideways scroll hid most links off-screen on a phone and
-       Blog was not in the chain at all. Now: every link wraps into view, the
-       first eight (Home, Blog, Story, Projects, Apps, Physics, Artwork,
-       Connect) are bold primary doors, tap targets are bigger, and the bar is
-       not sticky so it never eats the screen while reading. */
-    .pagenav{position:static !important;}
-    .pagenav-inner{flex-wrap:wrap;overflow:visible;gap:6px;padding-top:12px;padding-bottom:12px;}
-    .pagenav-inner .pnav{flex:0 1 auto;font-size:14px;padding:10px 14px;border:1px solid var(--line);}
-    .pagenav-inner .pnav-primary{font-weight:700;color:var(--ink);border-color:var(--accent);}
-    .pagenav-inner .pnav[aria-current="page"]{background:var(--accent);color:#fff;}
-    .crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
+    .pagenav{position:static !important;margin:0 auto 26px;max-width:1100px;width:100%;padding:14px;border-radius:22px;
+      background:rgba(255,255,255,.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+      border:1px solid rgba(47,107,255,.20);box-shadow:0 24px 50px -30px rgba(47,107,255,.55);}
+    .pagenav::after{content:none !important;}
+    .pagenav-inner{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;}
+    .pagenav-inner .pnav{flex:0 1 auto;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;
+      padding:10px 14px;border:1px solid rgba(47,107,255,.22);border-radius:999px;background:rgba(255,255,255,.65);
+      color:#14142b;text-decoration:none;transition:transform .3s ease,border-color .3s ease,background .3s ease;}
+    .pagenav-inner .pnav:hover{transform:translateY(-2px);border-color:#ff4d9d;background:#fff;}
+    .pagenav-inner .pnav-primary{font-weight:700;border-color:rgba(255,77,157,.45);}
+    .pagenav-inner .pnav[aria-current="page"]{background:linear-gradient(120deg,#ff4d9d,#2f6bff 60%,#00e57a);color:#fff;border-color:transparent;}
+    .crumbs{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.04em;}
+    .crumbs .sep{color:#ff4d9d;font-weight:700;}
+    .win .crumbs{display:none;}
+    @media(prefers-color-scheme:dark){
+      .pagenav{background:rgba(20,20,43,.55);border-color:rgba(110,168,255,.30);}
+      .pagenav-inner .pnav{background:rgba(255,255,255,.08);color:#f4f1ff;border-color:rgba(110,168,255,.35);}
+      .pagenav-inner .pnav:hover{background:rgba(255,255,255,.16);}
+    }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23db2777'/%3E%3Ccircle%20cx='28'%20cy='32'%20r='13'%20fill='none'%20stroke='%23fff'%20stroke-width='6'/%3E%3Ccircle%20cx='48'%20cy='42'%20r='5'%20fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="canonical" href="https://artistso.com/" />

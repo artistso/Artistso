@@ -274,6 +274,41 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
 </style>"""
 
+
+# Canvas-design pages (2026-12-14 DeepSeek template): homepage + Website
+# Templates carry the infinite-canvas design, NOT the former organic-motif
+# chrome. Injecting the old vine/gallery strip + pill nav into them mixed
+# the former design into the current one (Steven, 2026-12-15). These pages
+# get canvas chrome instead: frosted-glass prismatic nav, no motif strip.
+CANVAS_PAGES = {"index.html", "templates.html"}
+
+CANVAS_CHROME_CSS = """<style id="canvas-chrome">
+/* Canvas chrome. Written by tools/build_site.py — do not hand-edit. */
+.skip{position:absolute;left:-9999px;top:0;z-index:10000;background:linear-gradient(120deg,#ff4d9d,#2f6bff);color:#fff;padding:10px 16px;font-family:'Space Grotesk',sans-serif;font-size:13px;border-radius:0 0 12px 0;text-decoration:none;}
+.skip:focus{left:0;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00e57a;outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+.pagenav{position:static !important;margin:0 auto 26px;max-width:1100px;width:100%;padding:14px;border-radius:22px;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(47,107,255,.20);box-shadow:0 24px 50px -30px rgba(47,107,255,.55);}
+.pagenav::after{content:none !important;}
+.pagenav-inner{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;}
+.pagenav-inner .pnav{flex:0 1 auto;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;
+  padding:10px 14px;border:1px solid rgba(47,107,255,.22);border-radius:999px;background:rgba(255,255,255,.65);
+  color:#14142b;text-decoration:none;transition:transform .3s ease,border-color .3s ease,background .3s ease;}
+.pagenav-inner .pnav:hover{transform:translateY(-2px);border-color:#ff4d9d;background:#fff;}
+.pagenav-inner .pnav-primary{font-weight:700;border-color:rgba(255,77,157,.45);}
+.pagenav-inner .pnav[aria-current="page"]{background:linear-gradient(120deg,#ff4d9d,#2f6bff 60%,#00e57a);color:#fff;border-color:transparent;}
+.crumbs{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.04em;}
+.crumbs .sep{color:#ff4d9d;font-weight:700;}
+.win .crumbs{display:none;}
+@media(prefers-color-scheme:dark){
+  .pagenav{background:rgba(20,20,43,.55);border-color:rgba(110,168,255,.30);}
+  .pagenav-inner .pnav{background:rgba(255,255,255,.08);color:#f4f1ff;border-color:rgba(110,168,255,.35);}
+  .pagenav-inner .pnav:hover{background:rgba(255,255,255,.16);}
+}
+</style>"""
+
 # ---------------------------------------------------------------------------
 # what the build owns. Each pattern matches a whole line (leading indentation
 # included) so re-running the build changes nothing.
@@ -292,7 +327,7 @@ LEGACY_HEAD = re.compile(
     re.M,
 )
 LEGACY_STYLES = re.compile(
-    r'^[ \t]*<style id="(?:nav-organic-[a-z-]+|chrome-a11y)">.*?</style>[ \t]*\n',
+    r'^[ \t]*<style id="(?:nav-organic-[a-z-]+|chrome-a11y|canvas-chrome)">.*?</style>[ \t]*\n',
     re.M | re.S,
 )
 SKIP_RE = re.compile(r'^[ \t]*<a class="skip"[^>]*>Skip to content</a>[ \t]*\n', re.M)
@@ -410,7 +445,12 @@ def build_page(rel: str, rec: dict, text: str) -> str:
 
     # --- head: one managed block ------------------------------------------
     lines = ["    " + HEAD_START]
-    styles = (CHROME_CSS,) if rec.get("noindex") else (nav_style(rec), CHROME_CSS)
+    if rel in CANVAS_PAGES:
+        styles = (CANVAS_CHROME_CSS,)
+    elif rec.get("noindex"):
+        styles = (CHROME_CSS,)
+    else:
+        styles = (nav_style(rec), CHROME_CSS)
     for chunk in styles:
         lines.extend("    " + ln for ln in chunk.splitlines())
     for line in head_meta(rel, rec, title, rec["desc"]):   # one tag per line
