@@ -289,7 +289,7 @@ CANVAS_CHROME_CSS = """<style id="canvas-chrome">
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00e57a;outline-offset:2px;}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 .pagenav{position:static !important;margin:0 auto 26px;max-width:1100px;width:100%;padding:14px;border-radius:22px;
-  background:rgba(255,255,255,.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  background:rgba(251,248,255,.94);
   border:1px solid rgba(47,107,255,.20);box-shadow:0 24px 50px -30px rgba(47,107,255,.55);}
 .pagenav::after{content:none !important;}
 .pagenav-inner{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;}
@@ -303,10 +303,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00
 .crumbs .sep{color:#ff4d9d;font-weight:700;}
 .win .crumbs{display:none;}
 @media(prefers-color-scheme:dark){
-  .pagenav{background:rgba(20,20,43,.55);border-color:rgba(110,168,255,.30);}
+  .pagenav{background:rgba(20,20,43,.94);border-color:rgba(110,168,255,.30);}
   .pagenav-inner .pnav{background:rgba(255,255,255,.08);color:#f4f1ff;border-color:rgba(110,168,255,.35);}
   .pagenav-inner .pnav:hover{background:rgba(255,255,255,.16);}
 }
+</style>"""
+
+
+# Every page carries the canvas design now (Steven, 2026-12-15: tapping the
+# toolbar must not fall back to the former UI scheme). CANVAS_PAGES is kept
+# only to mark pages whose own CSS already is the canvas design; all other
+# pages additionally get CANVAS_THEME_CSS, which re-skins their existing
+# structure (same content/links/breadcrumbs) in canvas tokens. No
+# backdrop-filter / mix-blend anywhere: those tore/ghosted on Android.
+CANVAS_THEME_CSS = """<style id="canvas-theme">
+/* Canvas theme for every page. Written by tools/build_site.py — do not hand-edit. */
+:root{--bg:#fbf8ff;--bg-raise:#ffffff;--ink:#0c0c1c;--ink-soft:#3f3f63;
+  --accent:#c2185b;--accent2:#2f6bff;--accent3:#008f57;
+  --line:rgba(47,107,255,.22);--chip:#ffe1f0;color-scheme:light;}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0b1d;--bg-raise:#171730;--ink:#fbf8ff;--ink-soft:#c9c9e8;
+    --accent:#ff8ec7;--accent2:#6ea8ff;--accent3:#7dffb8;
+    --line:rgba(110,168,255,.32);--chip:#23234a;color-scheme:dark;}
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif !important;
+  background-color:var(--bg) !important;color:var(--ink);
+  background-image:
+    radial-gradient(900px 520px at 12% -5%,rgba(255,77,157,.14),transparent 60%),
+    radial-gradient(820px 560px at 88% 0%,rgba(47,107,255,.14),transparent 62%),
+    linear-gradient(rgba(47,107,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(47,107,255,.055) 1px,transparent 1px) !important;
+  background-size:auto,auto,48px 48px,48px 48px !important;}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif !important;letter-spacing:-.02em;}
+.mono{font-family:'Space Grotesk',sans-serif !important;letter-spacing:.06em;}
+#intro{background:radial-gradient(900px 600px at 20% 20%,rgba(255,77,157,.20),transparent 60%),radial-gradient(900px 600px at 80% 80%,rgba(47,107,255,.22),transparent 60%),#0a0a18 !important;color:#fff;}
+#intro .intro-sub{color:rgba(255,255,255,.75) !important;}
+.hero{border-bottom:1px solid var(--line) !important;}
+article,section.card,.card{border-radius:22px;}
+img,video{max-width:100%;height:auto;}
+pre{overflow-x:auto;max-width:100%;}
+table{display:block;overflow-x:auto;max-width:100%;}
+*{box-sizing:border-box;}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
 </style>"""
 
 # ---------------------------------------------------------------------------
@@ -327,7 +365,7 @@ LEGACY_HEAD = re.compile(
     re.M,
 )
 LEGACY_STYLES = re.compile(
-    r'^[ \t]*<style id="(?:nav-organic-[a-z-]+|chrome-a11y|canvas-chrome)">.*?</style>[ \t]*\n',
+    r'^[ \t]*<style id="(?:nav-organic-[a-z-]+|chrome-a11y|canvas-chrome|canvas-theme)">.*?</style>[ \t]*\n',
     re.M | re.S,
 )
 SKIP_RE = re.compile(r'^[ \t]*<a class="skip"[^>]*>Skip to content</a>[ \t]*\n', re.M)
@@ -431,6 +469,14 @@ def build_page(rel: str, rec: dict, text: str) -> str:
     text = SKIP_RE.sub("", text)
     text = text.replace('<main id="main-content">', "<main>", 1)
 
+    # former-UI fonts out, canvas fonts in (2026-12-15, all pages)
+    text = re.sub(r'^[ \t]*<link href="https://fonts\.googleapis\.com/css2\?family=(?:Spectral|IBM)[^"]*"[^>]*>[ \t]*\n', "", text, flags=re.M)
+    text = text.replace("IBM Plex Mono", "Space Grotesk").replace('"Spectral"', '"Inter"').replace("'Spectral'", "'Inter'")
+    if "family=Space+Grotesk" not in text:
+        font_link = ('    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700'
+                     '&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />\n')
+        text = re.sub(r"([ \t]*</title>[ \t]*\n)", r"\1" + font_link.replace("\\", "\\\\"), text, count=1)
+
     # --- title + description ----------------------------------------------
     if rel in SUBDOMAIN_TITLES:
         text = re.sub(r"<title>.*?</title>", f"<title>{SUBDOMAIN_TITLES[rel]}</title>", text, count=1, flags=re.S)
@@ -447,10 +493,8 @@ def build_page(rel: str, rec: dict, text: str) -> str:
     lines = ["    " + HEAD_START]
     if rel in CANVAS_PAGES:
         styles = (CANVAS_CHROME_CSS,)
-    elif rec.get("noindex"):
-        styles = (CHROME_CSS,)
     else:
-        styles = (nav_style(rec), CHROME_CSS)
+        styles = (CANVAS_THEME_CSS, CANVAS_CHROME_CSS)
     for chunk in styles:
         lines.extend("    " + ln for ln in chunk.splitlines())
     for line in head_meta(rel, rec, title, rec["desc"]):   # one tag per line

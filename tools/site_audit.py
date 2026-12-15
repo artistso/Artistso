@@ -338,19 +338,15 @@ def audit():
         if not special and 'class="crumbs"' not in text:
             err("missing .crumbs")
 
-        if not special and rel in ("index.html", "templates.html"):
-            # Canvas-design pages carry canvas chrome, not the former
-            # organic-motif chrome (mixed-design fix, 2026-12-15).
-            if '<style id="canvas-chrome">' not in text:
-                err("canvas page missing #canvas-chrome style block")
-            if "nav-organic-" in text:
-                err("canvas page still carries former organic nav chrome")
-        elif not special:
-            motif = page.first(r'<style id="nav-organic-([a-z0-9-]+)">')
-            if not motif:
-                err("missing organic nav style block (#nav-organic-KEY)")
-            elif motif not in MOTIFS:
-                err(f"unknown organic nav motif {motif!r}")
+        # Every page carries the canvas design (2026-12-15): tapping the
+        # toolbar must never fall back to the former UI scheme.
+        if '<style id="canvas-chrome">' not in text:
+            err("page missing #canvas-chrome style block")
+        for marker in ("nav-organic-", "chrome-a11y", "IBM Plex", "Spectral"):
+            if marker in text:
+                err(f"page still carries former UI marker {marker!r}")
+        if rel not in ("index.html", "templates.html") and '<style id="canvas-theme">' not in text:
+            err("page missing #canvas-theme style block")
 
         # ---------- accessibility floor ----------
         body = page.first(r"<body[^>]*>(.*?)</main>")

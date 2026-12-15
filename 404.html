@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <title>Not here — artistso.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <meta name="description" content="That address isn&#x27;t on this site. Here are the doors that are — every page of artistso.com, in one list." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <style>
       /* ---------- themes (same tokens as the rest of the site) ---------- */
       :root {
@@ -42,7 +42,7 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: "Spectral", Georgia, serif;
+        font-family: "Inter", Georgia, serif;
         font-size: 18px;
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
@@ -51,11 +51,11 @@
         flex-direction: column;
       }
       a { color: var(--accent); }
-      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .mono { font-family: "Space Grotesk", ui-monospace, monospace; }
 
       .wrap { max-width: 1060px; margin: 0 auto; padding: 72px 24px 0; flex: 1; }
       .kicker {
-        font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px;
+        font-family: "Space Grotesk", ui-monospace, monospace; font-size: 12px;
         letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 18px;
       }
       h1 {
@@ -69,7 +69,7 @@
 
       h2 { font-size: clamp(24px, 3.6vw, 32px); font-weight: 800; margin: 0 0 4px; }
       .sec-head { border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 22px; display: flex; align-items: baseline; gap: 16px; }
-      .sec-head .tag { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--ink-soft); margin-left: auto; text-align: right; }
+      .sec-head .tag { font-family: "Space Grotesk", ui-monospace, monospace; font-size: 12.5px; color: var(--ink-soft); margin-left: auto; text-align: right; }
 
       .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 0 0 64px; padding: 0; list-style: none; }
       .doors li { background: var(--bg-raise); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
@@ -78,34 +78,70 @@
       .doors p { margin: 4px 0 0; font-size: 15px; color: var(--ink-soft); line-height: 1.4; }
 
       footer { margin-top: 84px; border-top: 1px solid var(--line); padding: 30px 24px 44px; }
-      .foot-inner { max-width: 1060px; margin: 0 auto; display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
+      .foot-inner { max-width: 1060px; margin: 0 auto; display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--ink-soft); }
       .foot-inner .spacer { flex: 1; }
       .foot-inner a { color: var(--ink-soft); }
       a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent); color: #fff; padding: 10px 16px; font-family: "IBM Plex Mono", monospace; font-size: 13px; border-radius: 0 0 6px 0; text-decoration: none; }
+      .skip { position: absolute; left: -9999px; top: 0; z-index: 100; background: var(--accent); color: #fff; padding: 10px 16px; font-family: "Space Grotesk", monospace; font-size: 13px; border-radius: 0 0 6px 0; text-decoration: none; }
       .skip:focus { left: 0; }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
     <!-- build:head — written by tools/build_site.py; do not hand-edit -->
-    <style id="chrome-a11y">
-    /* Skip link + focus ring. Written by tools/build_site.py — do not hand-edit. */
-    .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;border-radius:0 0 6px 0;text-decoration:none;}
+    <style id="canvas-theme">
+    /* Canvas theme for every page. Written by tools/build_site.py — do not hand-edit. */
+    :root{--bg:#fbf8ff;--bg-raise:#ffffff;--ink:#0c0c1c;--ink-soft:#3f3f63;
+      --accent:#c2185b;--accent2:#2f6bff;--accent3:#008f57;
+      --line:rgba(47,107,255,.22);--chip:#ffe1f0;color-scheme:light;}
+    @media (prefers-color-scheme:dark){
+      :root{--bg:#0b0b1d;--bg-raise:#171730;--ink:#fbf8ff;--ink-soft:#c9c9e8;
+        --accent:#ff8ec7;--accent2:#6ea8ff;--accent3:#7dffb8;
+        --line:rgba(110,168,255,.32);--chip:#23234a;color-scheme:dark;}
+    }
+    body{font-family:'Inter',system-ui,-apple-system,sans-serif !important;
+      background-color:var(--bg) !important;color:var(--ink);
+      background-image:
+        radial-gradient(900px 520px at 12% -5%,rgba(255,77,157,.14),transparent 60%),
+        radial-gradient(820px 560px at 88% 0%,rgba(47,107,255,.14),transparent 62%),
+        linear-gradient(rgba(47,107,255,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(47,107,255,.055) 1px,transparent 1px) !important;
+      background-size:auto,auto,48px 48px,48px 48px !important;}
+    h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif !important;letter-spacing:-.02em;}
+    .mono{font-family:'Space Grotesk',sans-serif !important;letter-spacing:.06em;}
+    #intro{background:radial-gradient(900px 600px at 20% 20%,rgba(255,77,157,.20),transparent 60%),radial-gradient(900px 600px at 80% 80%,rgba(47,107,255,.22),transparent 60%),#0a0a18 !important;color:#fff;}
+    #intro .intro-sub{color:rgba(255,255,255,.75) !important;}
+    .hero{border-bottom:1px solid var(--line) !important;}
+    article,section.card,.card{border-radius:22px;}
+    img,video{max-width:100%;height:auto;}
+    pre{overflow-x:auto;max-width:100%;}
+    table{display:block;overflow-x:auto;max-width:100%;}
+    *{box-sizing:border-box;}
+    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
+    </style>
+    <style id="canvas-chrome">
+    /* Canvas chrome. Written by tools/build_site.py — do not hand-edit. */
+    .skip{position:absolute;left:-9999px;top:0;z-index:10000;background:linear-gradient(120deg,#ff4d9d,#2f6bff);color:#fff;padding:10px 16px;font-family:'Space Grotesk',sans-serif;font-size:13px;border-radius:0 0 12px 0;text-decoration:none;}
     .skip:focus{left:0;}
-    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00e57a;outline-offset:2px;}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-    
-    /* Findable nav (2026-12-14, Steven: "I have no idea where anything is").
-       The old one-row sideways scroll hid most links off-screen on a phone and
-       Blog was not in the chain at all. Now: every link wraps into view, the
-       first eight (Home, Blog, Story, Projects, Apps, Physics, Artwork,
-       Connect) are bold primary doors, tap targets are bigger, and the bar is
-       not sticky so it never eats the screen while reading. */
-    .pagenav{position:static !important;}
-    .pagenav-inner{flex-wrap:wrap;overflow:visible;gap:6px;padding-top:12px;padding-bottom:12px;}
-    .pagenav-inner .pnav{flex:0 1 auto;font-size:14px;padding:10px 14px;border:1px solid var(--line);}
-    .pagenav-inner .pnav-primary{font-weight:700;color:var(--ink);border-color:var(--accent);}
-    .pagenav-inner .pnav[aria-current="page"]{background:var(--accent);color:#fff;}
-    .crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
+    .pagenav{position:static !important;margin:0 auto 26px;max-width:1100px;width:100%;padding:14px;border-radius:22px;
+      background:rgba(251,248,255,.94);
+      border:1px solid rgba(47,107,255,.20);box-shadow:0 24px 50px -30px rgba(47,107,255,.55);}
+    .pagenav::after{content:none !important;}
+    .pagenav-inner{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;}
+    .pagenav-inner .pnav{flex:0 1 auto;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;
+      padding:10px 14px;border:1px solid rgba(47,107,255,.22);border-radius:999px;background:rgba(255,255,255,.65);
+      color:#14142b;text-decoration:none;transition:transform .3s ease,border-color .3s ease,background .3s ease;}
+    .pagenav-inner .pnav:hover{transform:translateY(-2px);border-color:#ff4d9d;background:#fff;}
+    .pagenav-inner .pnav-primary{font-weight:700;border-color:rgba(255,77,157,.45);}
+    .pagenav-inner .pnav[aria-current="page"]{background:linear-gradient(120deg,#ff4d9d,#2f6bff 60%,#00e57a);color:#fff;border-color:transparent;}
+    .crumbs{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.04em;}
+    .crumbs .sep{color:#ff4d9d;font-weight:700;}
+    .win .crumbs{display:none;}
+    @media(prefers-color-scheme:dark){
+      .pagenav{background:rgba(20,20,43,.94);border-color:rgba(110,168,255,.30);}
+      .pagenav-inner .pnav{background:rgba(255,255,255,.08);color:#f4f1ff;border-color:rgba(110,168,255,.35);}
+      .pagenav-inner .pnav:hover{background:rgba(255,255,255,.16);}
+    }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23db2777'/%3E%3Ccircle%20cx='28'%20cy='32'%20r='13'%20fill='none'%20stroke='%23fff'%20stroke-width='6'/%3E%3Ccircle%20cx='48'%20cy='42'%20r='5'%20fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="canonical" href="https://artistso.com/404.html" />

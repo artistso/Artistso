@@ -977,6 +977,42 @@ nav a.active::before{transform:scale(1);opacity:1}
 }
 </style>
 <noscript><style>#intro{display:none}body{overflow:auto}#viewport{position:static;overflow:visible}#canvas{position:static;width:auto;height:auto;transform:none}.win{position:static;width:auto;height:auto;margin:14px}.win-body{position:static;overflow:visible}#minimap,#hud,.hint{display:none}.eyebrow,.btn,.letter{opacity:1;transform:none;animation:none}</style></noscript>
+<style id="perf-pass">
+/* Android perf pass 2026-12-15: clipping/ghosting/tearing were backdrop-filter
+   + mix-blend + blur/filter on huge surfaces. All removed; look kept with
+   solid frosted colors and static gradients. */
+*{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+#dust{mix-blend-mode:normal;opacity:.12;animation:none;inset:0}
+#ambient{transition:none}
+#fluid-grid{animation:none}
+.orb{filter:none;animation:none;will-change:auto}
+.welcome-art{animation:none}
+.welcome-art::before{filter:none;animation:none;opacity:.35}
+#hero{animation:none}
+#hero::before,#statements::before,#contact::before{animation:none}
+.card{animation:none}
+#hero h1 .grad,.btn-primary{animation:none}
+.win{contain:layout paint;box-sizing:border-box;will-change:auto}
+.win:not(.active){filter:none}
+.win-body{box-sizing:border-box;overflow-y:auto;overflow-x:hidden;max-width:100%;padding-top:96px}
+.win-body img,.win-body video{max-width:100%;height:auto}
+.win-body pre{overflow-x:auto;max-width:100%}
+#canvas{will-change:transform}
+@keyframes arrGlass{from{transform:translateY(10px);opacity:.85}to{transform:none;opacity:1}}
+@keyframes arrDust{from{transform:translateY(-10px);opacity:.85}to{transform:none;opacity:1}}
+@keyframes arrIris{from{transform:scale(.99);opacity:.85}to{transform:none;opacity:1}}
+@media(pointer:coarse){
+  #dust,#ambient{display:none}
+  #light-sphere{width:52px;height:52px;top:64px;left:10px}
+  #light-sphere .sphere-label{display:none}
+  .win.arrive-zoom,.win.arrive-rise,.win.arrive-sweep,.win.arrive-fade,.win.arrive-tilt,
+  .win.arrive-drift,.win.arrive-glass,.win.arrive-dust,.win.arrive-iris{animation-duration:.35s}
+}
+@media(prefers-reduced-motion:reduce){
+  #dust,#ambient,#fluid-grid{display:none}
+  .win[class*="arrive-"]{animation:none}
+}
+</style>
     <!-- build:head — written by tools/build_site.py; do not hand-edit -->
     <style id="canvas-chrome">
     /* Canvas chrome. Written by tools/build_site.py — do not hand-edit. */
@@ -985,7 +1021,7 @@ nav a.active::before{transform:scale(1);opacity:1}
     a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00e57a;outline-offset:2px;}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
     .pagenav{position:static !important;margin:0 auto 26px;max-width:1100px;width:100%;padding:14px;border-radius:22px;
-      background:rgba(255,255,255,.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+      background:rgba(251,248,255,.94);
       border:1px solid rgba(47,107,255,.20);box-shadow:0 24px 50px -30px rgba(47,107,255,.55);}
     .pagenav::after{content:none !important;}
     .pagenav-inner{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;}
@@ -999,7 +1035,7 @@ nav a.active::before{transform:scale(1);opacity:1}
     .crumbs .sep{color:#ff4d9d;font-weight:700;}
     .win .crumbs{display:none;}
     @media(prefers-color-scheme:dark){
-      .pagenav{background:rgba(20,20,43,.55);border-color:rgba(110,168,255,.30);}
+      .pagenav{background:rgba(20,20,43,.94);border-color:rgba(110,168,255,.30);}
       .pagenav-inner .pnav{background:rgba(255,255,255,.08);color:#f4f1ff;border-color:rgba(110,168,255,.35);}
       .pagenav-inner .pnav:hover{background:rgba(255,255,255,.16);}
     }

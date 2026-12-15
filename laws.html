@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <title>Potential Laws Broken — artistso.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <meta name="description" content="Potential laws broken against Steven Owens — a structured list based strictly on the allegations in the report and the Washington State law it references. Not a legal determination." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <style>
       /* ---------- themes ---------- */
       :root {
@@ -63,14 +63,14 @@
         margin: 0;
         background: var(--bg);
         color: var(--ink);
-        font-family: "Spectral", Georgia, serif;
+        font-family: "Inter", Georgia, serif;
         font-size: 18px;
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
         transition: background .45s ease, color .45s ease;
       }
       a { color: var(--accent); }
-      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .mono { font-family: "Space Grotesk", ui-monospace, monospace; }
 
       /* ---------- animated opening ---------- */
       #intro {
@@ -90,7 +90,7 @@
       #intro .intro-word span:nth-child(3n)   { color: var(--accent3); }
       #intro .intro-word span.dot { color: var(--accent); }
       #intro .intro-sub {
-        font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+        font-family: "Space Grotesk", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
         color: var(--ink-soft); opacity: 0; animation: introFade .6s ease .8s forwards; text-align: center; padding: 0 16px;
       }
       #intro .intro-bar { width: min(320px, 60vw); height: 3px; background: var(--line); overflow: hidden; }
@@ -106,7 +106,7 @@
       .hero-inner a, .hero-inner button { pointer-events: auto; }
       .flavors { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
       .flavor {
-        font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+        font-family: "Space Grotesk", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
         padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
         background: var(--bg-raise); color: var(--ink-soft);
       }
@@ -135,24 +135,24 @@
       .hero-sub { font-size: clamp(20px, 3.4vw, 27px); font-weight: 300; max-width: 640px; margin: 14px 0 0; color: var(--ink); }
       .hero-sub em { color: var(--accent2); }
       .hero-meta {
-        margin-top: 30px; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: var(--ink-soft);
+        margin-top: 30px; font-family: "Space Grotesk", monospace; font-size: 13.5px; color: var(--ink-soft);
         display: flex; gap: 22px; flex-wrap: wrap;
       }
       .hero-meta a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
-      .hint { margin-top: 12px; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); opacity: .85; max-width: 640px; }
-      .egg-count { margin-top: 6px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--accent); }
+      .hint { margin-top: 12px; font-family: "Space Grotesk", monospace; font-size: 12px; color: var(--ink-soft); opacity: .85; max-width: 640px; }
+      .egg-count { margin-top: 6px; font-family: "Space Grotesk", monospace; font-size: 12.5px; color: var(--accent); }
       .egg-log { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
       .egg-log span {
-        font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 3px 8px;
+        font-family: "Space Grotesk", monospace; font-size: 11px; padding: 3px 8px;
         border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); background: var(--bg-raise);
         animation: introFade .4s ease both;
       }
 
       /* theme picker */
       .themes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 26px; pointer-events: auto; }
-      .themes .tlabel { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-right: 2px; }
+      .themes .tlabel { font-family: "Space Grotesk", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-right: 2px; }
       .tswatch {
-        font-family: "IBM Plex Mono", monospace; font-size: 12px; cursor: pointer;
+        font-family: "Space Grotesk", monospace; font-size: 12px; cursor: pointer;
         display: inline-flex; align-items: center; gap: 7px;
         padding: 5px 11px 5px 7px; border: 1px solid var(--line); border-radius: 999px;
         background: var(--bg-raise); color: var(--ink);
@@ -167,7 +167,7 @@
       }
       .pagenav-inner { max-width: 1060px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 8px; flex-wrap: wrap; }
       .pnav {
-        font-family: "IBM Plex Mono", monospace; font-size: 13px; cursor: pointer;
+        font-family: "Space Grotesk", monospace; font-size: 13px; cursor: pointer;
         padding: 8px 14px; border-radius: 999px; border: 1px solid transparent;
         background: transparent; color: var(--ink-soft);
       }
@@ -182,14 +182,14 @@
       section { padding: 56px 0 8px; }
       .sec-head { display: flex; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 30px; }
       .sec-head h2 { font-size: clamp(28px, 4.5vw, 38px); font-weight: 800; margin: 0; letter-spacing: -0.01em; }
-      .sec-head .tag { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-soft); margin-left: auto; text-align: right; }
+      .sec-head .tag { font-family: "Space Grotesk", monospace; font-size: 12.5px; color: var(--ink-soft); margin-left: auto; text-align: right; }
       .lede { font-size: 20px; font-weight: 300; max-width: 720px; margin: 0 0 28px; }
 
       /* breadcrumb trail */
       .trail-intro { font-size: 20px; font-weight: 300; max-width: 720px; margin: 0 0 18px; }
       .names-line { font-size: 17px; color: var(--ink-soft); margin: 0 0 14px; max-width: 720px; }
       .names-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 36px; }
-      .names-chips span { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raise); color: var(--ink-soft); }
+      .names-chips span { font-family: "Space Grotesk", monospace; font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raise); color: var(--ink-soft); }
       .trail { list-style: none; margin: 0; padding: 0; position: relative; }
       .trail::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
       .trail li { position: relative; padding: 0 0 22px 36px; }
@@ -197,7 +197,7 @@
       .trail li::before { content: ""; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
       .trail li:nth-child(3n+2)::before { border-color: var(--accent2); }
       .trail li:nth-child(3n)::before { border-color: var(--accent3); }
-      .trail .when { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--ink); display: block; margin-bottom: 2px; }
+      .trail .when { font-family: "Space Grotesk", monospace; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--ink); display: block; margin-bottom: 2px; }
       .trail p { margin: 0; color: var(--ink-soft); font-size: 16.5px; max-width: 640px; }
 
       /* project list — editorial rows, not cards */
@@ -207,10 +207,10 @@
       .proj h3 a { color: var(--ink); text-decoration: none; }
       .proj h3 a:hover { color: var(--accent); }
       .proj p { margin: 0; color: var(--ink-soft); font-size: 16.5px; max-width: 560px; }
-      .proj .status { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; padding: 4px 9px; border-radius: 3px; background: var(--chip); color: var(--ink-soft); justify-self: start; }
+      .proj .status { font-family: "Space Grotesk", monospace; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; padding: 4px 9px; border-radius: 3px; background: var(--chip); color: var(--ink-soft); justify-self: start; }
       .status.live { color: var(--accent2); }
       .status.spec { color: var(--accent3); }
-      .goto-link { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+      .goto-link { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 
       /* two-column notes */
       .cols { display: grid; grid-template-columns: 1fr; gap: 36px; }
@@ -226,10 +226,10 @@
       .about-grid p strong { color: var(--ink); font-weight: 600; }
       .facts { border: 1px solid var(--line); background: var(--bg-raise); padding: 22px 24px; }
       .facts dl { margin: 0; display: grid; gap: 14px; }
-      .facts dt { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
+      .facts dt { font-family: "Space Grotesk", monospace; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
       .facts dd { margin: 2px 0 0; font-size: 16.5px; }
       .facts dd .open { color: var(--accent2); font-weight: 600; }
-      .apk-note { display: block; margin-top: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-soft); }
+      .apk-note { display: block; margin-top: 8px; font-family: "Space Grotesk", monospace; font-size: 12.5px; color: var(--ink-soft); }
       .apk-note b { color: var(--accent3); font-weight: 500; }
 
       /* commissions CTA */
@@ -240,7 +240,7 @@
       .cta ul { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 16.5px; }
       .cta-actions { display: grid; gap: 12px; justify-items: start; }
       @media (min-width: 760px) { .cta-actions { justify-items: end; } }
-      .btn { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 14px; background: var(--ink); color: var(--bg); padding: 13px 22px; text-decoration: none; border-radius: 3px; }
+      .btn { display: inline-block; font-family: "Space Grotesk", monospace; font-size: 14px; background: var(--ink); color: var(--bg); padding: 13px 22px; text-decoration: none; border-radius: 3px; }
       .btn:hover { background: var(--accent); color: #fff; }
       .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
       .btn.ghost:hover { color: var(--accent); border-color: var(--accent); }
@@ -252,7 +252,7 @@
       .substack iframe { width: 100%; height: 320px; border: 1px solid var(--line); background: #fff; display: block; }
       .post-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
       .post-list li { display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; border-top: 1px solid var(--line); padding-top: 8px; }
-      .post-list .k { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
+      .post-list .k { font-family: "Space Grotesk", monospace; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); }
       .post-list a { font-weight: 600; color: var(--ink); text-decoration: none; }
       .post-list a:hover { color: var(--accent); }
 
@@ -260,7 +260,7 @@
       .linkrow { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
       .linkrow a { font-size: 20px; font-weight: 600; color: var(--ink); text-decoration: none; }
       .linkrow a:hover { color: var(--accent); }
-      .linkrow .handle { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent); }
+      .linkrow .handle { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--accent); }
       .linkrow .what { color: var(--ink-soft); font-size: 15.5px; margin-left: auto; text-align: right; }
 
       /* neighborhood directory + platform pages (GeoCities / MySpace layer) */
@@ -268,15 +268,15 @@
       @media (min-width: 760px) { .hood { grid-template-columns: 1fr 1fr 1fr; } }
       .lot { padding: 16px 18px; border-bottom: 1px dashed var(--line); }
       @media (min-width: 760px) { .lot { border-right: 1px dashed var(--line); } }
-      .lot .lot-no { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+      .lot .lot-no { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
       .lot a { font-size: 19px; font-weight: 600; color: var(--ink); text-decoration: none; }
       .lot a:hover { color: var(--accent); }
       .lot p { margin: 4px 0 0; font-size: 14.5px; color: var(--ink-soft); }
       .ticker-wrap { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 28px; }
-      .ticker { display: inline-block; white-space: nowrap; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .06em; color: var(--ink-soft); padding: 8px 0; animation: tickmove 36s linear infinite; }
+      .ticker { display: inline-block; white-space: nowrap; font-family: "Space Grotesk", monospace; font-size: 12.5px; letter-spacing: .06em; color: var(--ink-soft); padding: 8px 0; animation: tickmove 36s linear infinite; }
       @keyframes tickmove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       .embed-slot { border: 2px dashed var(--accent); background: var(--chip); padding: 26px 24px; margin: 8px 0 28px; text-align: center; }
-      .embed-slot .es-k { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px; }
+      .embed-slot .es-k { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px; }
       .embed-slot p { margin: 0 auto; max-width: 520px; color: var(--ink-soft); font-size: 15.5px; }
       .stars { text-align: center; font-size: 18px; letter-spacing: .5em; color: var(--accent3); margin: 6px 0 26px; }
       .status.pending { color: var(--accent); }
@@ -290,18 +290,18 @@
       .f-ink { fill: var(--ink); } .f-chip { fill: var(--chip); } .f-raise { fill: var(--bg-raise); } .f-bg { fill: var(--bg); } .f-line { fill: var(--line); } .f-soft { fill: var(--ink-soft); }
       .s-a { stroke: var(--accent); } .s-b { stroke: var(--accent2); } .s-c { stroke: var(--accent3); }
       .s-ink { stroke: var(--ink); } .s-soft { stroke: var(--ink-soft); } .s-line { stroke: var(--line); }
-      .svg-t { font-family: "IBM Plex Mono", monospace; fill: var(--ink); }
-      .svg-ts { font-family: "IBM Plex Mono", monospace; fill: var(--ink-soft); }
+      .svg-t { font-family: "Space Grotesk", monospace; fill: var(--ink); }
+      .svg-ts { font-family: "Space Grotesk", monospace; fill: var(--ink-soft); }
       .art-note { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--bg-raise); padding: 16px 20px; margin: 0 0 22px; }
-      .art-note .an-k { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+      .art-note .an-k { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
       .art-note p { margin: 0; color: var(--ink-soft); font-size: 15.5px; max-width: 680px; }
       .art-note p strong { color: var(--ink); }
       .art-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 8px; }
-      .art-filters .af-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-right: 2px; }
-      .art-filter { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; cursor: pointer; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raise); color: var(--ink); }
+      .art-filters .af-label { font-family: "Space Grotesk", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-right: 2px; }
+      .art-filter { font-family: "Space Grotesk", monospace; font-size: 12.5px; cursor: pointer; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raise); color: var(--ink); }
       .art-filter:hover { color: var(--accent); border-color: var(--accent); }
       .art-filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
-      .art-count { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-soft); margin: 0 0 18px; }
+      .art-count { font-family: "Space Grotesk", monospace; font-size: 12.5px; color: var(--ink-soft); margin: 0 0 18px; }
       .art-masonry { columns: 1; column-gap: 20px; margin: 0 0 34px; }
       @media (min-width: 560px) { .art-masonry { columns: 2; } }
       @media (min-width: 900px) { .art-masonry { columns: 3; } }
@@ -310,13 +310,13 @@
       .art-tile[hidden] { display: none; }
       .art-media { display: block; position: relative; background: var(--chip); }
       .art-media svg { display: block; width: 100%; height: auto; }
-      .art-badge { position: absolute; top: 10px; left: 10px; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--bg-raise); border: 1px solid var(--accent); color: var(--accent); }
+      .art-badge { position: absolute; top: 10px; left: 10px; font-family: "Space Grotesk", monospace; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--bg-raise); border: 1px solid var(--accent); color: var(--accent); }
       .art-badge::before { content: "▶ "; font-size: 9px; }
       .art-cardfoot { display: block; padding: 13px 16px 15px; }
-      .art-cat { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent2); display: block; margin-bottom: 3px; }
+      .art-cat { font-family: "Space Grotesk", monospace; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent2); display: block; margin-bottom: 3px; }
       .art-title { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; }
       .art-medium { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 3px; line-height: 1.45; }
-      .art-view { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--accent); margin-top: 8px; }
+      .art-view { display: block; font-family: "Space Grotesk", monospace; font-size: 11.5px; color: var(--accent); margin-top: 8px; }
       /* grid animation: paused by default — IntersectionObserver adds .is-playing in view */
       .art-anim-playhead, .art-anim-ring, .art-anim-dash, .art-anim-spin { animation-play-state: paused; }
       .is-playing .art-anim-playhead { animation: artPlayhead 3.6s ease-in-out infinite; animation-play-state: running; }
@@ -332,52 +332,52 @@
       #artLightboxWrap { position: fixed; inset: 0; z-index: 57; background: rgba(10,4,8,.78); display: none; align-items: center; justify-content: center; padding: 18px; }
       #artLightboxWrap.open { display: flex; }
       #artLightbox { background: var(--bg-raise); border: 2px solid var(--accent); border-radius: 12px; max-width: 760px; width: 100%; max-height: calc(100vh - 36px); overflow-y: auto; padding: 22px; position: relative; animation: pageIn .3s ease both; }
-      #artLightbox .lb-k { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+      #artLightbox .lb-k { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
       #artLightbox h4 { margin: 6px 44px 4px 0; font-size: 25px; font-weight: 800; line-height: 1.25; }
-      .lb-medium { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--accent2); margin: 0 0 12px; }
+      .lb-medium { font-family: "Space Grotesk", monospace; font-size: 12.5px; color: var(--accent2); margin: 0 0 12px; }
       .lb-stage { background: var(--chip); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
       .lb-stage svg { display: block; width: 100%; height: auto; max-height: 52vh; }
       .lb-desc { margin: 14px 0 4px; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
-      .lb-note { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-soft); margin: 8px 0 0; }
+      .lb-note { font-family: "Space Grotesk", monospace; font-size: 11.5px; color: var(--ink-soft); margin: 8px 0 0; }
       .lb-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-      .lb-btn { font-family: "IBM Plex Mono", monospace; font-size: 13px; cursor: pointer; padding: 9px 16px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); border-radius: 3px; }
+      .lb-btn { font-family: "Space Grotesk", monospace; font-size: 13px; cursor: pointer; padding: 9px 16px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); border-radius: 3px; }
       .lb-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-      .lb-ind { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-soft); margin-left: auto; }
+      .lb-ind { font-family: "Space Grotesk", monospace; font-size: 12.5px; color: var(--ink-soft); margin-left: auto; }
       #artLightbox .lb-close { position: absolute; top: 10px; right: 14px; background: none; border: 0; font-size: 24px; cursor: pointer; color: var(--ink-soft); line-height: 1; padding: 4px; }
       #artLightbox .lb-close:hover { color: var(--accent); }
 
       /* letter, wiki, forum, shop */
       .letter-paper { border: 1px solid var(--line); background: var(--bg-raise); padding: 30px 28px; }
-      .letter-paper .subj { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 20px; }
+      .letter-paper .subj { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 20px; }
       .letter-paper p { margin: 0 0 14px; color: var(--ink-soft); font-size: 17px; max-width: 680px; }
       .letter-paper p strong, .letter-paper li strong { color: var(--ink); }
       .letter-paper ul, .letter-paper ol { margin: 0 0 14px; padding-left: 22px; color: var(--ink-soft); font-size: 16.5px; }
       .review-log { border-top: 2px solid var(--ink); margin-top: 8px; padding-top: 18px; }
       .review-log li { margin-bottom: 12px; color: var(--ink-soft); font-size: 16px; }
-      .review-log .when { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--accent); display: block; }
+      .review-log .when { font-family: "Space Grotesk", monospace; font-size: 12px; color: var(--accent); display: block; }
       .topic { border: 1px solid var(--line); background: var(--bg-raise); padding: 20px 22px; margin-bottom: 16px; }
       .topic h3 { margin: 0 0 6px; font-size: 20px; }
       .topic p { margin: 0 0 14px; color: var(--ink-soft); font-size: 16px; }
       .vote-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-      .vote-btn { font-family: "IBM Plex Mono", monospace; font-size: 13px; cursor: pointer; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); }
+      .vote-btn { font-family: "Space Grotesk", monospace; font-size: 13px; cursor: pointer; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); }
       .vote-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-      .vote-score { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
+      .vote-score { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--ink-soft); }
       .cmt-box { width: 100%; margin-top: 14px; font: inherit; font-size: 15.5px; padding: 10px 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 4px; resize: vertical; }
       .cmt-meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-      .cmt-count { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); }
+      .cmt-count { font-family: "Space Grotesk", monospace; font-size: 12px; color: var(--ink-soft); }
       .cmt-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
       .cmt-list li { border-top: 1px solid var(--line); padding-top: 8px; font-size: 15px; color: var(--ink-soft); }
 
       .cats { border: 1px solid var(--line); background: var(--bg-raise); padding: 26px 28px; margin-top: 8px; }
       .cats h3 { margin-top: 0; font-size: 21px; }
-      .cat-names { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; }
+      .cat-names { font-family: "Space Grotesk", monospace; font-size: 13px; display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; }
       .cat-names span b { font-weight: 500; }
       .sun { color: var(--accent3); }
       .aki { color: var(--accent2); }
 
       /* SoCreate feature matrix */
       .matrix-stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
-      .matrix-stats span { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raise); color: var(--ink-soft); }
+      .matrix-stats span { font-family: "Space Grotesk", monospace; font-size: 12.5px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-raise); color: var(--ink-soft); }
       .matrix-stats span b { color: var(--ink); font-weight: 500; }
       .matrix-cats { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
       .matrix-note { border: 1px solid var(--line); border-left: 3px solid var(--accent3); background: var(--bg-raise); padding: 20px 22px; margin: 0 0 34px; }
@@ -388,13 +388,13 @@
       .matrix-cat { margin: 0 0 36px; }
       .matrix-cat-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 0; }
       .matrix-cat-head h3 { font-size: 23px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
-      .matrix-cat-head .mc-count { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-soft); margin-left: auto; }
+      .matrix-cat-head .mc-count { font-family: "Space Grotesk", monospace; font-size: 12px; color: var(--ink-soft); margin-left: auto; }
       .matrix-table { width: 100%; border-collapse: collapse; font-size: 16px; }
-      .matrix-table th { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); text-align: left; font-weight: 500; padding: 10px 12px 8px 0; border-bottom: 1px solid var(--line); }
+      .matrix-table th { font-family: "Space Grotesk", monospace; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); text-align: left; font-weight: 500; padding: 10px 12px 8px 0; border-bottom: 1px solid var(--line); }
       .matrix-table td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
       .matrix-table td.f { color: var(--ink); font-weight: 600; min-width: 220px; }
       .matrix-table td.src { font-size: 14.5px; white-space: nowrap; }
-      .badge { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+      .badge { display: inline-block; font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
       .badge.listed { background: var(--chip); color: var(--accent2); border: 1px solid var(--line); }
       .badge.new { background: var(--accent); color: #fff; }
       .not-listed { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 16.5px; display: grid; gap: 6px; }
@@ -406,7 +406,7 @@
         .matrix-table td { border-bottom: 0; padding: 2px 0; }
         .matrix-table td.f { min-width: 0; font-size: 16.5px; }
         .matrix-table td.src { white-space: normal; }
-        .matrix-table td.src::before { content: "Credited in README to: "; font-family: "IBM Plex Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+        .matrix-table td.src::before { content: "Credited in README to: "; font-family: "Space Grotesk", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
         .matrix-table td.src:empty::before { content: ""; }
       }
 
@@ -419,29 +419,29 @@
         transition: transform .45s cubic-bezier(.2,1.2,.4,1);
       }
       #eggToast.show { transform: translate(-50%, 0); }
-      #eggToast .et-k { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+      #eggToast .et-k { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
       #eggToast h4 { margin: 4px 0 6px; font-size: 20px; }
       #eggToast p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
       #eggToast .et-close { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 20px; cursor: pointer; color: var(--ink-soft); line-height: 1; }
       #eggModalWrap { position: fixed; inset: 0; z-index: 56; background: rgba(10,4,8,.55); display: none; align-items: center; justify-content: center; padding: 20px; }
       #eggModalWrap.open { display: flex; }
       #eggModal { background: var(--bg-raise); border: 2px solid var(--accent); border-radius: 12px; max-width: 520px; width: 100%; padding: 28px; position: relative; animation: pageIn .35s ease both; }
-      #eggModal .et-k { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+      #eggModal .et-k { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
       #eggModal h4 { margin: 6px 0 10px; font-size: 26px; font-weight: 800; }
       #eggModal p { margin: 0 0 12px; color: var(--ink-soft); font-size: 16.5px; }
       #eggModal .et-close { position: absolute; top: 10px; right: 14px; background: none; border: 0; font-size: 22px; cursor: pointer; color: var(--ink-soft); }
 
       /* Pi-E Life reader */
       .dedication { border: 1px solid var(--line); background: var(--bg-raise); padding: 28px 30px; text-align: center; margin-bottom: 28px; }
-      .dedication .d-k { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 12px; }
+      .dedication .d-k { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 12px; }
       .dedication p { margin: 0 auto; max-width: 620px; font-size: 19px; font-style: italic; line-height: 1.6; color: var(--ink); }
       .made-note { border-left: 3px solid var(--accent); padding: 6px 0 6px 20px; margin: 0 0 36px; max-width: 720px; }
       .made-note h3 { margin: 0 0 8px; font-size: 20px; }
       .made-note p { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.65; }
       .reader { border: 2px solid var(--ink); background: var(--bg-raise); }
       .reader-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); }
-      .reader-head .r-title { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-      .reader-head .r-ind { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
+      .reader-head .r-title { font-family: "Space Grotesk", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+      .reader-head .r-ind { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--ink-soft); }
       .reader-body { padding: 30px 28px 10px; min-height: 420px; }
       @media (max-width: 600px) { .reader-body { padding: 22px 18px 6px; } }
       .demo-page { display: none; }
@@ -449,22 +449,22 @@
       .demo-page p { margin: 0 0 18px; font-size: 18.5px; line-height: 1.75; color: var(--ink); max-width: 680px; }
       .demo-page p:first-child::first-letter { font-size: 1.4em; font-weight: 600; color: var(--accent); }
       .reader-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px 20px; border-top: 1px solid var(--line); flex-wrap: wrap; }
-      .reader-btn { font-family: "IBM Plex Mono", monospace; font-size: 13.5px; cursor: pointer; padding: 10px 18px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); border-radius: 3px; }
+      .reader-btn { font-family: "Space Grotesk", monospace; font-size: 13.5px; cursor: pointer; padding: 10px 18px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); border-radius: 3px; }
       .reader-btn:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent); }
       .reader-btn:disabled { opacity: .35; cursor: default; }
       .reader-dots { display: flex; gap: 8px; }
-      .reader-dots button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-family: "IBM Plex Mono", monospace; font-size: 12px; cursor: pointer; color: var(--ink-soft); padding: 0; }
+      .reader-dots button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-family: "Space Grotesk", monospace; font-size: 12px; cursor: pointer; color: var(--ink-soft); padding: 0; }
       .reader-dots button[aria-current="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
-      .demo-note { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); text-align: center; margin: 14px 0 0; }
+      .demo-note { font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--ink-soft); text-align: center; margin: 14px 0 0; }
       .coming-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
       @media (min-width: 760px) { .coming-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
       .coming-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
       .coming-item h3 { margin: 0 0 6px; font-size: 20px; }
       .coming-item p { margin: 0; color: var(--ink-soft); font-size: 16px; }
-      .coming-item .c-k { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent3); display: block; margin-bottom: 4px; }
+      .coming-item .c-k { font-family: "Space Grotesk", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent3); display: block; margin-bottom: 4px; }
 
       footer { margin-top: 84px; border-top: 1px solid var(--line); padding: 30px 24px 44px; }
-      .foot-inner { max-width: 1060px; margin: 0 auto; display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--ink-soft); }
+      .foot-inner { max-width: 1060px; margin: 0 auto; display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; font-family: "Space Grotesk", monospace; font-size: 13px; color: var(--ink-soft); }
       .foot-inner .spacer { flex: 1; }
       .foot-inner a, .foot-inner button { color: var(--ink-soft); }
       .foot-inner button { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
@@ -480,11 +480,11 @@
       }
     
       /* ---------- multipage additions ---------- */
-      .crumbs { max-width:1060px; margin:0 auto; padding:14px 24px 0; font-family:"IBM Plex Mono",monospace; font-size:13px; letter-spacing:.06em; color:var(--ink-soft); }
+      .crumbs { max-width:1060px; margin:0 auto; padding:14px 24px 0; font-family:"Space Grotesk",monospace; font-size:13px; letter-spacing:.06em; color:var(--ink-soft); }
       .crumbs a { color:var(--accent); text-decoration:none; }
       .crumbs a:hover { text-decoration:underline; }
       .crumbs .sep { margin:0 8px; color:var(--ink-soft); }
-      .prevnext { max-width:1060px; margin:0 auto; padding:8px 24px 40px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:"IBM Plex Mono",monospace; font-size:14px; }
+      .prevnext { max-width:1060px; margin:0 auto; padding:8px 24px 40px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-family:"Space Grotesk",monospace; font-size:14px; }
       .prevnext a { color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 14px; background:var(--bg-raise); }
       .prevnext a:hover { text-decoration:underline; }
       .prevnext .spacer-x { flex:1; }
@@ -495,7 +495,7 @@
       .dir-item a { font-weight:700; text-decoration:none; }
       .dir-item a:hover { text-decoration:underline; }
       .dir-item p { margin:6px 0 0; font-size:15px; color:var(--ink-soft); }
-      .prov { display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--ink-soft); margin-bottom:10px; }
+      .prov { display:inline-block; font-family:"Space Grotesk",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:999px; border:1px solid var(--line); background:var(--chip); color:var(--ink-soft); margin-bottom:10px; }
       .prov.stated { color:var(--accent); }
       .ledger-cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:14px 0; }
       @media (max-width:700px){ .ledger-cols{ grid-template-columns:1fr; } }
@@ -511,33 +511,61 @@
       .crumbs .sep { font-size:0; } .crumbs .sep::after { content:"\00BB"; font-size:14.5px; color:var(--accent); }
     </style>
     <!-- build:head — written by tools/build_site.py; do not hand-edit -->
-    <style id="nav-organic-ribbon">
-    /* Organic nav upgrade 2026-11-26: story — ribbon. CSS only; links and breadcrumbs unchanged. */
-    .pagenav{padding-bottom:15px;}
-    .pagenav::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:14px;background:url("%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='16'%20viewBox='0%200%20120%2016'%3E%3Cpath%20d='M0%206%20C%2030%2014,%2060%200,%20120%2010'%20fill='none'%20stroke='%237c3aed'%20stroke-width='2'/%3E%3Cpath%20d='M0%2011%20C%2030%2017,%2060%205,%20120%2014'%20fill='none'%20stroke='%23db2777'%20stroke-width='1'%20opacity='.6'/%3E%3C/svg%3E") repeat-x left center;background-size:120px 14px;pointer-events:none;}
-    .pagenav{position:sticky;}
-    .pnav{border-radius:4px 16px 4px 16px;transition:background .18s ease,color .18s ease;}
-    .crumbs .sep{color:var(--accent);font-weight:700;}
+    <style id="canvas-theme">
+    /* Canvas theme for every page. Written by tools/build_site.py — do not hand-edit. */
+    :root{--bg:#fbf8ff;--bg-raise:#ffffff;--ink:#0c0c1c;--ink-soft:#3f3f63;
+      --accent:#c2185b;--accent2:#2f6bff;--accent3:#008f57;
+      --line:rgba(47,107,255,.22);--chip:#ffe1f0;color-scheme:light;}
+    @media (prefers-color-scheme:dark){
+      :root{--bg:#0b0b1d;--bg-raise:#171730;--ink:#fbf8ff;--ink-soft:#c9c9e8;
+        --accent:#ff8ec7;--accent2:#6ea8ff;--accent3:#7dffb8;
+        --line:rgba(110,168,255,.32);--chip:#23234a;color-scheme:dark;}
+    }
+    body{font-family:'Inter',system-ui,-apple-system,sans-serif !important;
+      background-color:var(--bg) !important;color:var(--ink);
+      background-image:
+        radial-gradient(900px 520px at 12% -5%,rgba(255,77,157,.14),transparent 60%),
+        radial-gradient(820px 560px at 88% 0%,rgba(47,107,255,.14),transparent 62%),
+        linear-gradient(rgba(47,107,255,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(47,107,255,.055) 1px,transparent 1px) !important;
+      background-size:auto,auto,48px 48px,48px 48px !important;}
+    h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif !important;letter-spacing:-.02em;}
+    .mono{font-family:'Space Grotesk',sans-serif !important;letter-spacing:.06em;}
+    #intro{background:radial-gradient(900px 600px at 20% 20%,rgba(255,77,157,.20),transparent 60%),radial-gradient(900px 600px at 80% 80%,rgba(47,107,255,.22),transparent 60%),#0a0a18 !important;color:#fff;}
+    #intro .intro-sub{color:rgba(255,255,255,.75) !important;}
+    .hero{border-bottom:1px solid var(--line) !important;}
+    article,section.card,.card{border-radius:22px;}
+    img,video{max-width:100%;height:auto;}
+    pre{overflow-x:auto;max-width:100%;}
+    table{display:block;overflow-x:auto;max-width:100%;}
+    *{box-sizing:border-box;}
+    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}}
     </style>
-    <style id="chrome-a11y">
-    /* Skip link + focus ring. Written by tools/build_site.py — do not hand-edit. */
-    .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;border-radius:0 0 6px 0;text-decoration:none;}
+    <style id="canvas-chrome">
+    /* Canvas chrome. Written by tools/build_site.py — do not hand-edit. */
+    .skip{position:absolute;left:-9999px;top:0;z-index:10000;background:linear-gradient(120deg,#ff4d9d,#2f6bff);color:#fff;padding:10px 16px;font-family:'Space Grotesk',sans-serif;font-size:13px;border-radius:0 0 12px 0;text-decoration:none;}
     .skip:focus{left:0;}
-    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00e57a;outline-offset:2px;}
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-    
-    /* Findable nav (2026-12-14, Steven: "I have no idea where anything is").
-       The old one-row sideways scroll hid most links off-screen on a phone and
-       Blog was not in the chain at all. Now: every link wraps into view, the
-       first eight (Home, Blog, Story, Projects, Apps, Physics, Artwork,
-       Connect) are bold primary doors, tap targets are bigger, and the bar is
-       not sticky so it never eats the screen while reading. */
-    .pagenav{position:static !important;}
-    .pagenav-inner{flex-wrap:wrap;overflow:visible;gap:6px;padding-top:12px;padding-bottom:12px;}
-    .pagenav-inner .pnav{flex:0 1 auto;font-size:14px;padding:10px 14px;border:1px solid var(--line);}
-    .pagenav-inner .pnav-primary{font-weight:700;color:var(--ink);border-color:var(--accent);}
-    .pagenav-inner .pnav[aria-current="page"]{background:var(--accent);color:#fff;}
-    .crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
+    .pagenav{position:static !important;margin:0 auto 26px;max-width:1100px;width:100%;padding:14px;border-radius:22px;
+      background:rgba(251,248,255,.94);
+      border:1px solid rgba(47,107,255,.20);box-shadow:0 24px 50px -30px rgba(47,107,255,.55);}
+    .pagenav::after{content:none !important;}
+    .pagenav-inner{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;}
+    .pagenav-inner .pnav{flex:0 1 auto;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;
+      padding:10px 14px;border:1px solid rgba(47,107,255,.22);border-radius:999px;background:rgba(255,255,255,.65);
+      color:#14142b;text-decoration:none;transition:transform .3s ease,border-color .3s ease,background .3s ease;}
+    .pagenav-inner .pnav:hover{transform:translateY(-2px);border-color:#ff4d9d;background:#fff;}
+    .pagenav-inner .pnav-primary{font-weight:700;border-color:rgba(255,77,157,.45);}
+    .pagenav-inner .pnav[aria-current="page"]{background:linear-gradient(120deg,#ff4d9d,#2f6bff 60%,#00e57a);color:#fff;border-color:transparent;}
+    .crumbs{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.04em;}
+    .crumbs .sep{color:#ff4d9d;font-weight:700;}
+    .win .crumbs{display:none;}
+    @media(prefers-color-scheme:dark){
+      .pagenav{background:rgba(20,20,43,.94);border-color:rgba(110,168,255,.30);}
+      .pagenav-inner .pnav{background:rgba(255,255,255,.08);color:#f4f1ff;border-color:rgba(110,168,255,.35);}
+      .pagenav-inner .pnav:hover{background:rgba(255,255,255,.16);}
+    }
     </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23db2777'/%3E%3Ccircle%20cx='28'%20cy='32'%20r='13'%20fill='none'%20stroke='%23fff'%20stroke-width='6'/%3E%3Ccircle%20cx='48'%20cy='42'%20r='5'%20fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="canonical" href="https://artistso.com/laws.html" />
