@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<!--
+  THE INFINITE CANVAS — a free website template by Steven Owens (artistso.com)
+  Produced through artificial intelligence using psychology, philosophy, and mathematics.
+  Free to use, change, and build on. Credit to artistso.com appreciated, never required.
+  HOW TO MAKE IT YOURS: search this file for EDIT and replace every slot with your own
+  words — first person, verbatim of who you are. One file, no build step.
+-->
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[EDIT: your name] — Philosophies &amp; Statements</title>
+<meta name="description" content="[EDIT: one sentence about your site]" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --pink:#ff4d9d;
+  --pink-2:#ff8ec7;
+  --pink-soft:#ffe1f0;
+  --blue:#2f6bff;
+  --blue-2:#6ea8ff;
+  --blue-soft:#dbe8ff;
+  --green:#00e57a;
+  --green-2:#7dffb8;
+  --ink:#0c0c1c;
+  --ink-2:#171730;
+  --paper:#fbf8ff;
+  --muted:#5e5e7e;
+  --radius:22px;
+  --ease:cubic-bezier(.22,.9,.24,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow:hidden;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif;line-height:1.05;letter-spacing:-.02em}
+::selection{background:var(--green);color:var(--ink)}
+
+/* ============================================================
+   INTRO
+   ============================================================ */
+#intro{
+  position:fixed;inset:0;z-index:9999;
+  background:
+    radial-gradient(900px 600px at 20% 20%, rgba(255,77,157,.16), transparent 60%),
+    radial-gradient(900px 600px at 80% 80%, rgba(47,107,255,.18), transparent 60%),
+    #0a0a18;
+  display:grid;place-items:center;
+  overflow:hidden;
+}
+#intro::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(circle at 50% 50%, #000 10%, transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 10%, transparent 78%);
+  animation:gridDrift 20s linear infinite;
+}
+@keyframes gridDrift{to{background-position:56px 56px,56px 56px}}
+
+.intro-inner{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:34px;
+  transition:transform 1.05s cubic-bezier(.6,0,.2,1), opacity .65s .3s;
+  transform-origin:50% 48%;
+}
+#intro.zoom .intro-inner{transform:scale(4.4);opacity:0}
+#intro.done{opacity:0;pointer-events:none;transition:opacity .7s}
+
+.intro-logo{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(1.5rem,3.6vw,2.2rem);letter-spacing:-.03em;
+  color:#fff;display:flex;align-items:center;gap:10px;
+  opacity:0;animation:logoIn .9s var(--ease) .15s forwards;
+}
+.intro-logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  animation:pulseDot 2s ease-in-out infinite;
+  position:relative;
+}
+.intro-logo .dot::after{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid var(--green);opacity:.6;
+  animation:ringOut 2s ease-out infinite;
+}
+.intro-logo span{color:var(--pink-2)}
+@keyframes logoIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes ringOut{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+
+.intro-tiles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  gap:10px;
+  width:min(72vw,460px);
+  aspect-ratio:3/2.2;
+}
+.tile{
+  border-radius:11px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);
+  display:grid;place-items:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+  opacity:0;
+  transform:scale(.5) translateY(18px);
+  animation:tileIn .75s var(--ease) forwards;
+}
+.tile:nth-child(1){animation-delay:.25s;background:linear-gradient(135deg,rgba(255,77,157,.35),rgba(47,107,255,.35));border-color:rgba(255,255,255,.35);color:#fff}
+.tile:nth-child(2){animation-delay:.4s}
+.tile:nth-child(3){animation-delay:.55s}
+.tile:nth-child(4){animation-delay:.7s}
+.tile:nth-child(5){animation-delay:.85s}
+.tile:nth-child(6){animation-delay:1s}
+@keyframes tileIn{to{opacity:1;transform:scale(1) translateY(0)}}
+
+.tile.hero-tile{position:relative}
+.tile.hero-tile::after{
+  content:'';position:absolute;inset:-5px;border-radius:14px;
+  border:1.5px solid var(--green);
+  opacity:0;
+  animation:heroPulse 1.6s ease-out 1.1s infinite;
+}
+@keyframes heroPulse{
+  0%{transform:scale(.9);opacity:.9}
+  100%{transform:scale(1.22);opacity:0}
+}
+
+.intro-status{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);
+  opacity:0;animation:logoIn .8s var(--ease) .9s forwards;
+}
+.intro-status span{color:var(--green-2)}
+
+/* ============================================================
+   VIEWPORT + WORLD
+   ============================================================ */
+#viewport{
+  position:fixed;inset:0;
+  overflow:hidden;
+  background:#eef0ff;
+  cursor:grab;
+  touch-action:none;
+}
+#viewport.dragging{cursor:grabbing}
+#viewport::after{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(circle at 50% 50%, transparent 42%, rgba(6,6,20,.55));
+  opacity:0;transition:opacity .5s;
+  pointer-events:none;z-index:300;
+}
+#viewport.dragging::after{opacity:.55}
+
+#canvas{
+  position:absolute;top:0;left:0;
+  width:400vw;height:400vh;
+  will-change:transform;
+  transform:translate3d(0,0,0);
+}
+#canvas::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(47,107,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,107,255,.08) 1px, transparent 1px),
+    linear-gradient(rgba(47,107,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,107,255,.035) 1px, transparent 1px);
+  background-size:48px 48px,48px 48px,240px 240px,240px 240px;
+  pointer-events:none;
+}
+
+/* ============================================================
+   FLOATING WINDOWS
+   ============================================================ */
+.win{
+  position:absolute;
+  border-radius:24px;
+  overflow:hidden;
+  background:var(--paper);
+  box-shadow:0 30px 60px -30px rgba(47,107,255,.5), 0 0 0 1px rgba(47,107,255,.14);
+  transition:box-shadow .4s var(--ease);
+}
+.win.active{
+  box-shadow:0 0 0 2px rgba(47,107,255,.55), 0 44px 84px -42px rgba(47,107,255,.75);
+}
+.win.dragging{
+  box-shadow:0 50px 90px -40px rgba(47,107,255,.85), 0 0 0 2px var(--green);
+  transition:box-shadow .2s;
+}
+
+.win-body{
+  position:absolute;inset:0;
+  overflow-y:auto;overflow-x:hidden;
+  padding:82px clamp(22px,5vw,70px) clamp(30px,5vh,60px);
+  display:flex;flex-direction:column;
+  justify-content:flex-start;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(47,107,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47,107,255,.05) 1px, transparent 1px);
+  background-size:48px 48px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(47,107,255,.3) transparent;
+  cursor:grab;
+  touch-action:pan-y;
+}
+.win-body::-webkit-scrollbar{width:6px}
+.win-body::-webkit-scrollbar-thumb{background:rgba(47,107,255,.3);border-radius:3px}
+.win-body::-webkit-scrollbar-track{background:transparent}
+
+/* ---- title bar ---- */
+.win-bar{
+  position:absolute;top:10px;left:10px;right:10px;z-index:30;
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;
+  border-radius:13px;
+  background:rgba(255,255,255,.72);
+  backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 8px 22px -14px rgba(47,107,255,.6);
+  cursor:grab;
+  user-select:none;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+  color:var(--blue);
+  transition:background .3s, border-color .3s, color .3s;
+}
+.win-bar:active{cursor:grabbing}
+.win.dark .win-bar{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.18);
+  color:rgba(255,255,255,.9);
+  box-shadow:0 8px 22px -14px rgba(0,0,0,.6);
+}
+.win-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-spacer{flex:1}
+.win-btn{
+  width:22px;height:22px;border-radius:7px;border:none;cursor:pointer;
+  background:rgba(47,107,255,.12);color:var(--blue);
+  font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;
+  display:grid;place-items:center;padding:0;line-height:1;
+  transition:background .25s, transform .25s var(--ease), color .25s;
+}
+.win-btn:hover{background:rgba(47,107,255,.25);transform:scale(1.1)}
+.win.dark .win-btn{background:rgba(255,255,255,.12);color:#fff}
+.win.dark .win-btn:hover{background:rgba(255,255,255,.25)}
+
+/* ---- resize corner ---- */
+.win-resize{
+  position:absolute;right:0;bottom:0;width:30px;height:30px;z-index:30;
+  cursor:nwse-resize;
+  background:linear-gradient(135deg, transparent 52%, rgba(47,107,255,.55) 52%);
+  opacity:.55;transition:opacity .3s;
+  touch-action:none;
+}
+.win:hover .win-resize{opacity:1}
+.win.dark .win-resize{background:linear-gradient(135deg, transparent 52%, rgba(255,255,255,.55) 52%)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero{
+  background:
+    radial-gradient(1000px 620px at 12% 8%, rgba(255,77,157,.30), transparent 60%),
+    radial-gradient(900px 700px at 88% 22%, rgba(47,107,255,.32), transparent 62%),
+    radial-gradient(800px 600px at 50% 108%, rgba(0,229,122,.18), transparent 60%),
+    linear-gradient(160deg,#0b0b1d 0%,#151535 45%,#0d1226 100%);
+  background-size:200% 200%,200% 200%,200% 200%,200% 200%;
+  animation:heroDrift 18s ease-in-out infinite;
+  align-items:center;text-align:center;
+}
+@keyframes heroDrift{
+  0%,100%{background-position:0% 0%,100% 0%,50% 100%,0% 0%}
+  50%{background-position:40% 30%,60% 40%,30% 70%,100% 100%}
+}
+#hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 45%,#000 5%,transparent 72%);
+  -webkit-mask-image:radial-gradient(circle at 50% 45%,#000 5%,transparent 72%);
+  animation:gridSlide 26s linear infinite;
+  pointer-events:none;
+}
+@keyframes gridSlide{to{background-position:64px 64px,64px 64px}}
+
+.orb{
+  position:absolute;border-radius:50%;filter:blur(50px);
+  pointer-events:none;will-change:transform;z-index:0;
+}
+.orb.a{width:420px;height:420px;top:-90px;left:-80px;
+  background:radial-gradient(circle,rgba(255,77,157,.85),transparent 68%);
+  animation:floatA 13s ease-in-out infinite;}
+.orb.b{width:380px;height:380px;bottom:-70px;right:-60px;
+  background:radial-gradient(circle,rgba(47,107,255,.9),transparent 68%);
+  animation:floatB 16s ease-in-out infinite;}
+.orb.c{width:250px;height:250px;top:58%;left:20%;
+  background:radial-gradient(circle,rgba(0,229,122,.75),transparent 66%);
+  animation:floatC 11s ease-in-out infinite;}
+@keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,50px) scale(1.14)}}
+@keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,-45px) scale(1.1)}}
+@keyframes floatC{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(45px,-55px) scale(1.2)}}
+
+.hero-inner{position:relative;z-index:3;max-width:900px;width:100%;margin:auto;text-align:center}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:8px 18px;border-radius:999px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(10px);
+  color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  margin-bottom:24px;
+  opacity:0;
+}
+body.ready .eyebrow{animation:eyebrowIn .9s var(--ease) .1s both}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 12px var(--green);animation:pulseDot 1.6s ease-in-out infinite;font-style:normal}
+@keyframes eyebrowIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+
+#hero h1{
+  font-size:clamp(2.4rem,7.2vw,5.2rem);
+  font-weight:700;color:#fff;margin-bottom:16px;
+}
+#hero h1 .grad{
+  background:linear-gradient(100deg,var(--pink-2),var(--blue-2) 45%,var(--green-2));
+  background-size:220% 220%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:gradShift 7s ease infinite;
+}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+.letter{
+  display:inline-block;opacity:0;
+  transform:translateY(38px) rotate(9deg) scale(.9);
+  animation:letterIn .85s var(--ease) forwards;
+  animation-play-state:paused;
+}
+body.ready .letter{animation-play-state:running}
+@keyframes letterIn{to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+
+.typewriter{
+  font-size:clamp(1rem,2.2vw,1.28rem);
+  color:rgba(255,255,255,.78);
+  font-weight:300;min-height:1.9em;margin-bottom:30px;
+}
+.typewriter .txt{color:var(--green-2);font-weight:500}
+.typewriter .caret{
+  display:inline-block;width:2px;height:1.1em;background:var(--green);
+  vertical-align:-.18em;margin-left:3px;
+  animation:blink .9s steps(2) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 30px;border-radius:999px;
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  opacity:0;
+}
+body.ready .btn{animation:eyebrowIn .8s var(--ease) .9s both}
+.btn-primary{
+  color:#0b0b1d;
+  background:linear-gradient(120deg,var(--pink-2),var(--green-2));
+  background-size:200% 200%;
+  animation:gradShift 6s ease infinite;
+  box-shadow:0 12px 34px -10px rgba(255,77,157,.85);
+}
+.btn-primary:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 20px 44px -12px rgba(0,229,122,.85)}
+.btn-ghost{
+  color:#fff;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.24);
+  backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{transform:translateY(-4px) scale(1.04);background:rgba(255,255,255,.15);border-color:var(--blue-2)}
+.btn::after{
+  content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-22deg);
+  transition:left .75s var(--ease);
+}
+.btn:hover::after{left:130%}
+
+/* ============================================================
+   SHARED SECTION BITS
+   ============================================================ */
+.section-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:14px;
+}
+.section-tag::before{
+  content:'';width:22px;height:2px;
+  background:linear-gradient(90deg,var(--pink),var(--green));
+  transform-origin:left;
+  animation:linePulse 2.6s ease-in-out infinite;
+}
+@keyframes linePulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.45)}}
+
+h2.title{
+  font-size:clamp(1.8rem,4.4vw,3rem);font-weight:700;margin-bottom:16px;
+}
+h2.title em{
+  font-style:normal;
+  background:linear-gradient(100deg,var(--pink),var(--blue));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.lede{color:var(--muted);font-size:1rem;max-width:620px;font-weight:300}
+
+/* ============================================================
+   WELCOME
+   ============================================================ */
+#welcome .welcome-grid{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;
+  max-width:1100px;margin:auto;width:100%;
+}
+.welcome-copy p{color:var(--muted);font-size:1rem;font-weight:300;margin-top:14px}
+.welcome-copy p strong{color:var(--ink);font-weight:600}
+
+.welcome-art{
+  position:relative;height:min(60vh,380px);
+  border-radius:var(--radius);
+  background:linear-gradient(140deg,var(--pink-soft),var(--blue-soft));
+  overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(47,107,255,.55);
+  animation:artFloat 7s ease-in-out infinite;
+}
+@keyframes artFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-14px) rotate(.6deg)}}
+.welcome-art::before{
+  content:'';position:absolute;inset:-40%;
+  background:conic-gradient(from 0deg,var(--pink),var(--blue),var(--green),var(--pink));
+  opacity:.55;filter:blur(46px);
+  animation:spinSlow 16s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.welcome-art .glass{
+  position:absolute;inset:22px;border-radius:16px;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.8);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:30px;
+}
+.welcome-art .glass .big{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.1;
+}
+.welcome-art .glass .big span{
+  background:linear-gradient(100deg,var(--pink),var(--blue));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.welcome-art .glass small{
+  display:block;margin-top:12px;color:var(--muted);
+  font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+}
+
+/* ============================================================
+   PHILOSOPHIES
+   ============================================================ */
+#philosophies{padding-top:clamp(70px,10vh,110px)}
+#philosophies .head{text-align:center;max-width:720px;margin:0 auto 34px}
+#philosophies .head .lede{margin:0 auto}
+
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  max-width:1100px;margin:0 auto;width:100%;
+}
+.card{
+  position:relative;padding:26px 22px;border-radius:var(--radius);
+  border:2px solid transparent;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(120deg,var(--pink),var(--blue),var(--green),var(--pink)) border-box;
+  background-size:100% 100%,300% 300%;
+  animation:borderShift 8s linear infinite;
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+}
+@keyframes borderShift{to{background-position:0 0,300% 0}}
+.card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 34px 60px -28px rgba(47,107,255,.55)}
+
+.card .icon{
+  width:48px;height:48px;border-radius:14px;margin-bottom:14px;
+  display:grid;place-items:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:#fff;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  box-shadow:0 12px 26px -12px rgba(255,77,157,.9);
+  transition:transform .5s var(--ease),box-shadow .5s;
+}
+.card:hover .icon{transform:rotate(-9deg) scale(1.12);box-shadow:0 16px 32px -12px rgba(47,107,255,.95)}
+.card:nth-child(2n) .icon{background:linear-gradient(135deg,var(--blue),var(--green))}
+.card:nth-child(3n) .icon{background:linear-gradient(135deg,var(--green),var(--pink))}
+
+.card h3{font-size:1.05rem;margin-bottom:8px;font-weight:600}
+.card p{font-size:.88rem;color:var(--muted);font-weight:300}
+
+.sel{
+  position:absolute;inset:-5px;
+  border:1.5px solid var(--blue);
+  border-radius:calc(var(--radius) + 5px);
+  opacity:0;transition:opacity .25s;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,#fff 2.6px,var(--blue) 3px,transparent 4px) top left/9px 9px no-repeat,
+    radial-gradient(circle,#fff 2.6px,var(--blue) 3px,transparent 4px) top right/9px 9px no-repeat,
+    radial-gradient(circle,#fff 2.6px,var(--blue) 3px,transparent 4px) bottom left/9px 9px no-repeat,
+    radial-gradient(circle,#fff 2.6px,var(--blue) 3px,transparent 4px) bottom right/9px 9px no-repeat;
+}
+.card:hover .sel{opacity:1}
+
+/* ============================================================
+   STATEMENTS
+   ============================================================ */
+#statements{
+  background:
+    radial-gradient(circle at 20% 30%,rgba(255,77,157,.30),transparent 45%),
+    radial-gradient(circle at 80% 70%,rgba(47,107,255,.30),transparent 45%),
+    radial-gradient(circle at 50% 90%,rgba(0,229,122,.16),transparent 48%),
+    linear-gradient(125deg,#0b0b1d,#171735 48%,#0d1226);
+  align-items:center;text-align:center;
+}
+#statements::before{
+  content:'';position:absolute;inset:-30%;
+  background:
+    radial-gradient(circle at 20% 30%,rgba(255,77,157,.30),transparent 45%),
+    radial-gradient(circle at 80% 70%,rgba(47,107,255,.30),transparent 45%);
+  animation:spinSlow 30s linear infinite;
+  pointer-events:none;
+}
+.quote-inner{position:relative;z-index:2;max-width:820px;margin:auto;width:100%;text-align:center}
+.quote-mark{
+  font-family:'Space Grotesk',sans-serif;font-size:4.4rem;line-height:.6;
+  color:var(--green);opacity:.85;margin-bottom:10px;
+  animation:floatQuote 4s ease-in-out infinite;
+}
+@keyframes floatQuote{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.quote-text{
+  font-family:'Space Grotesk',sans-serif;font-weight:600;
+  font-size:clamp(1.3rem,3.4vw,2.3rem);
+  color:#fff;line-height:1.28;min-height:3.4em;
+  transition:opacity .55s var(--ease),transform .55s var(--ease);
+}
+.quote-text.out{opacity:0;transform:translateY(18px) scale(.98)}
+.quote-author{
+  margin-top:22px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--green-2);font-weight:600;
+  transition:opacity .55s var(--ease);
+}
+.quote-author.out{opacity:0}
+.quote-dots{display:flex;gap:9px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.quote-dots button{
+  width:9px;height:9px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,.25);
+  transition:all .4s var(--ease);
+}
+.quote-dots button.active{
+  width:30px;border-radius:999px;
+  background:linear-gradient(90deg,var(--pink),var(--green));
+}
+
+/* ============================================================
+   MANIFESTO
+   ============================================================ */
+#manifesto{padding-top:clamp(70px,10vh,110px)}
+#manifesto .head{margin-bottom:26px}
+.manifesto{
+  list-style:none;max-width:1100px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 36px;
+  border-top:1px solid rgba(47,107,255,.16);
+}
+.manifesto li{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;
+  padding:18px 14px;
+  border-bottom:1px solid rgba(47,107,255,.16);
+  transition:color .45s var(--ease);
+}
+.manifesto li::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,var(--pink-soft),var(--blue-soft) 60%,rgba(0,229,122,.16));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .55s var(--ease);
+  z-index:-1;
+}
+.manifesto li:hover::before{transform:scaleX(1)}
+.manifesto li .num{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:1.3rem;color:var(--green);
+  transition:transform .45s var(--ease),color .45s;
+}
+.manifesto li:hover .num{transform:translateX(6px) rotate(-6deg);color:var(--pink)}
+.manifesto li h4{font-size:1rem;font-weight:600;margin-bottom:4px}
+.manifesto li p{font-size:.86rem;color:var(--muted);font-weight:300}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact{
+  align-items:center;text-align:center;
+  background:
+    radial-gradient(circle at 25% 30%,rgba(255,77,157,.45),transparent 42%),
+    radial-gradient(circle at 75% 70%,rgba(47,107,255,.45),transparent 42%),
+    radial-gradient(circle at 50% 90%,rgba(0,229,122,.30),transparent 45%),
+    linear-gradient(125deg,#0b0b1d,#191940 50%,#0d1226);
+}
+#contact::before{
+  content:'';position:absolute;inset:-40%;
+  background:
+    radial-gradient(circle at 25% 30%,rgba(255,77,157,.35),transparent 42%),
+    radial-gradient(circle at 75% 70%,rgba(47,107,255,.35),transparent 42%);
+  animation:spinSlow 22s linear infinite;
+  pointer-events:none;
+}
+.cta-inner{position:relative;z-index:2;max-width:640px;margin:auto;width:100%;text-align:center}
+.cta-inner h2{color:#fff;font-size:clamp(1.8rem,4.2vw,2.8rem);margin-bottom:14px}
+.cta-inner h2 span{
+  background:linear-gradient(100deg,var(--pink-2),var(--green-2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cta-inner p{color:rgba(255,255,255,.72);font-weight:300;margin-bottom:30px}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:800;
+  padding:14px 0;
+  transition:background .45s var(--ease),box-shadow .45s var(--ease),padding .45s var(--ease);
+  opacity:0;
+}
+body.ready header{animation:headerIn .8s var(--ease) .3s both}
+@keyframes headerIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+header.stuck{
+  background:rgba(251,248,255,.78);
+  backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 6px 30px -12px rgba(47,107,255,.28);
+  padding:8px 0;
+}
+.nav{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:1rem;letter-spacing:-.03em;text-decoration:none;color:var(--ink);
+  cursor:pointer;
+}
+.brand .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  animation:pulseDot 2.4s ease-in-out infinite;
+  position:relative;
+}
+.brand .dot::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  border:2px solid var(--green);opacity:.6;
+  animation:ringOut 2.4s ease-out infinite;
+}
+.brand span.tld{color:var(--pink)}
+
+nav ul{display:flex;list-style:none;gap:4px;align-items:center}
+nav a{
+  text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:500;
+  padding:7px 13px;border-radius:999px;position:relative;
+  transition:color .3s;cursor:pointer;
+}
+nav a::before{
+  content:'';position:absolute;inset:0;border-radius:999px;
+  background:linear-gradient(120deg,var(--pink-soft),var(--blue-soft));
+  transform:scale(.6);opacity:0;
+  transition:transform .4s var(--ease),opacity .3s;
+  z-index:-1;
+}
+nav a:hover::before{transform:scale(1);opacity:1}
+nav a:hover,nav a.active{color:var(--blue)}
+nav a.active::before{transform:scale(1);opacity:1}
+
+/* ============================================================
+   HINT
+   ============================================================ */
+.hint{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
+  z-index:600;
+  font-family:'Space Grotesk',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);
+  background:rgba(251,248,255,.85);backdrop-filter:blur(12px);
+  padding:9px 18px;border-radius:999px;
+  border:1px solid rgba(47,107,255,.16);
+  display:flex;align-items:center;gap:10px;
+  opacity:0;
+  transition:opacity .6s;
+  white-space:nowrap;
+}
+.hint.show{opacity:1}
+.hint i{font-style:normal;color:var(--pink);animation:cueBounce 1.8s ease-in-out infinite;display:inline-block}
+@keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ============================================================
+   MINIMAP
+   ============================================================ */
+#minimap{
+  position:fixed;right:22px;bottom:22px;z-index:600;
+  width:132px;height:132px;
+  border-radius:18px;
+  background:rgba(251,248,255,.78);
+  backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(47,107,255,.18);
+  box-shadow:0 18px 40px -20px rgba(47,107,255,.5);
+  overflow:hidden;
+  cursor:crosshair;
+  opacity:0;transition:opacity .5s;
+  touch-action:none;
+}
+#minimap.show{opacity:1}
+#minimap.dragging{cursor:grabbing}
+.mm-view{
+  position:absolute;
+  border:1.5px solid var(--green);
+  border-radius:6px;
+  background:rgba(0,229,122,.10);
+  pointer-events:none;
+  z-index:5;
+}
+.mm-node{
+  position:absolute;
+  border-radius:5px;
+  background:rgba(47,107,255,.22);
+  border:1px solid rgba(47,107,255,.3);
+  cursor:pointer;
+  min-width:7px;min-height:7px;
+  transition:background .3s, box-shadow .3s;
+  z-index:2;
+}
+.mm-node:hover{background:rgba(47,107,255,.4)}
+.mm-node.active{
+  background:linear-gradient(135deg,var(--pink),var(--blue));
+  border-color:transparent;
+  box-shadow:0 0 10px rgba(255,77,157,.7);
+}
+.panel-resize{
+  position:absolute;right:0;bottom:0;width:22px;height:22px;z-index:8;
+  cursor:nwse-resize;
+  background:linear-gradient(135deg, transparent 50%, rgba(47,107,255,.55) 50%);
+  border-bottom-right-radius:16px;
+  opacity:.6;transition:opacity .3s;
+  touch-action:none;
+}
+#minimap:hover .panel-resize{opacity:1}
+
+/* ============================================================
+   HUD
+   ============================================================ */
+#hud{
+  position:fixed;left:24px;bottom:24px;z-index:600;
+  font-family:'Space Grotesk',sans-serif;
+  background:rgba(251,248,255,.78);
+  backdrop-filter:blur(14px) saturate(160%);
+  padding:10px 14px;
+  border-radius:14px;
+  border:1px solid rgba(47,107,255,.16);
+  box-shadow:0 12px 30px -18px rgba(47,107,255,.5);
+  cursor:grab;
+  opacity:0;transition:opacity .5s;
+  user-select:none;
+  touch-action:none;
+}
+#hud.show{opacity:1}
+#hud.dragging{cursor:grabbing}
+.hud-label{
+  font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:4px;
+}
+.hud-name{
+  font-size:1rem;font-weight:700;letter-spacing:-.02em;
+  color:var(--ink);
+  display:flex;align-items:baseline;gap:8px;
+}
+.hud-name .n{
+  font-size:.68rem;color:var(--pink);font-weight:600;letter-spacing:.08em;
+}
+
+/* ============================================================
+   MULTIPLAYER CURSOR
+   ============================================================ */
+#mp-cursor{
+  position:fixed;top:0;left:0;z-index:700;
+  pointer-events:none;
+  opacity:0;
+  transition:transform 2.2s cubic-bezier(.45,0,.2,1),opacity .6s;
+  will-change:transform;
+}
+#mp-cursor.show{opacity:1}
+#mp-cursor svg{display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
+#mp-cursor .tag{
+  position:absolute;left:16px;top:16px;
+  font-family:'Space Grotesk',sans-serif;font-size:.62rem;font-weight:600;
+  letter-spacing:.08em;
+  color:#fff;
+  background:linear-gradient(120deg,var(--pink),var(--blue));
+  padding:3px 9px;border-radius:999px;
+  white-space:nowrap;
+  box-shadow:0 4px 12px -4px rgba(255,77,157,.8);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:960px){
+  #welcome .welcome-grid{grid-template-columns:1fr;gap:32px}
+  #philosophies .cards{grid-template-columns:repeat(2,1fr)}
+  .manifesto{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  nav ul{
+    position:fixed;top:60px;left:14px;right:14px;
+    flex-direction:column;align-items:stretch;gap:2px;
+    background:rgba(251,248,255,.96);
+    backdrop-filter:blur(20px);
+    padding:12px;border-radius:18px;
+    box-shadow:0 24px 60px -22px rgba(47,107,255,.5);
+    transform:translateY(-14px) scale(.97);opacity:0;pointer-events:none;
+    transition:.4s var(--ease);
+  }
+  nav ul.open{transform:none;opacity:1;pointer-events:auto}
+  nav a{display:block;padding:11px 14px}
+  #philosophies .cards{grid-template-columns:1fr}
+  .win-body{padding:74px 18px 26px}
+  #minimap{width:100px;height:100px;bottom:16px;right:16px}
+  #hud{bottom:16px;left:16px;padding:8px 11px}
+  .hint{display:none}
+  #mp-cursor{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     INTRO
+     ============================================================ -->
+<div id="intro">
+  <div class="intro-inner">
+    <div class="intro-logo">
+      <span class="dot"></span>
+      [EDIT: yoursite]<span>.com</span>
+    </div>
+
+    <div class="intro-tiles">
+      <div class="tile hero-tile" style="grid-area:2/2">Hero</div>
+      <div class="tile" style="grid-area:2/3">Welcome</div>
+      <div class="tile" style="grid-area:3/3">Philosophies</div>
+      <div class="tile" style="grid-area:3/2">Statements</div>
+      <div class="tile" style="grid-area:3/1">Manifesto</div>
+      <div class="tile" style="grid-area:2/1">Contact</div>
+    </div>
+
+    <div class="intro-status">initializing <span>canvas</span>…</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     VIEWPORT / WORLD
+     ============================================================ -->
+<div id="viewport">
+  <div id="canvas">
+
+    <!-- ================= HERO ================= -->
+    <div class="win dark" data-id="hero">
+      <div class="win-bar">
+        <span class="win-title">Hero</span>
+        <span class="win-spacer"></span>
+        <button class="win-btn" data-act="min" aria-label="Minimize">–</button>
+        <button class="win-btn" data-act="max" aria-label="Restore">⤢</button>
+      </div>
+      <div class="win-body" id="hero">
+        <div class="orb a" data-parallax="0.06"></div>
+        <div class="orb b" data-parallax="0.09"></div>
+        <div class="orb c" data-parallax="0.14"></div>
+
+        <div class="hero-inner">
+          <div class="eyebrow"><i></i> [EDIT: welcome line — first person, your words]</div>
+
+          <h1>
+            <span data-split>[EDIT: Headline]</span><br>
+            <span class="grad" data-split>[EDIT: &amp; Statements]</span>
+          </h1>
+
+          <p class="typewriter">
+            I believe in <span class="txt" id="tw"></span><span class="caret"></span>
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" data-goto="philosophies">Explore the ideas →</a>
+            <a class="btn btn-ghost" data-goto="manifesto">Read the manifesto</a>
+          </div>
+        </div>
+      </div>
+      <div class="win-resize" aria-hidden="true"></div>
+    </div>
+
+    <!-- ================= WELCOME ================= -->
+    <div class="win" data-id="welcome">
+      <div class="win-bar">
+        <span class="win-title">Welcome</span>
+        <span class="win-spacer"></span>
+        <button class="win-btn" data-act="min" aria-label="Minimize">–</button>
+        <button class="win-btn" data-act="max" aria-label="Restore">⤢</button>
+      </div>
+      <div class="win-body" id="welcome">
+        <div class="welcome-grid">
+          <div class="welcome-copy">
+            <div class="section-tag">01 — Welcome</div>
+            <h2 class="title">Hello, and <em>welcome</em> to my corner of the internet.</h2>
+            <p>
+              [EDIT: your welcome — who you are, first person, your words verbatim. The example on artistso.com reads: I work in four media at once, and everything here runs at $0.]
+            </p>
+            <p>
+              [EDIT: yoursite.com] is my home base. [EDIT: one line about what lives here.]
+            </p>
+          </div>
+
+          <div class="welcome-art">
+            <div class="glass">
+              <div class="big">[EDIT: your short version]<br><span>first person, always.</span></div>
+              <small>— the short version</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="win-resize" aria-hidden="true"></div>
+    </div>
+
+    <!-- ================= PHILOSOPHIES ================= -->
+    <div class="win" data-id="philosophies">
+      <div class="win-bar">
+        <span class="win-title">Philosophies</span>
+        <span class="win-spacer"></span>
+        <button class="win-btn" data-act="min" aria-label="Minimize">–</button>
+        <button class="win-btn" data-act="max" aria-label="Restore">⤢</button>
+      </div>
+      <div class="win-body" id="philosophies">
+        <div class="head">
+          <div class="section-tag">02 — Philosophies</div>
+          <h2 class="title">Six ideas I keep <em>coming back to</em>.</h2>
+          <p class="lede">Not rules. Not laws. Just the beliefs that have survived the most testing.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon">01</div>
+            <h3>The Ultramile</h3>
+            <p>I call that whole walk the Ultramile — a mile walked a long time, and meant to be walked forever. [EDIT: your first idea]</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">02</div>
+            <h3>Funny versus hilarious</h3>
+            <p>Funny is tragedy that should never have been — salt in the wound. Hilarious is positivity that never creates a wound. [EDIT: your second idea]</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">03</div>
+            <h3>Needs over wants</h3>
+            <p>I do not live in absolutisms, but I respect needs — water, lava, air. Wants are fantasy. Needs over wants. [EDIT: your third idea]</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">04</div>
+            <h3>Every language is cartography</h3>
+            <p>Every language is a map — a game world with characters, rule sets, and a legend built in layers. [EDIT: your fourth idea]</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">05</div>
+            <h3>Referee honesty</h3>
+            <p>Do not inflate claims. Label what is established, what is new, what is conjecture. Fix errors directly. [EDIT: your fifth idea]</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">06</div>
+            <h3>First person, always</h3>
+            <p>My stuff is verbatim of who I am. First person, always — it sounds weird any other way. [EDIT: your sixth idea]</p>
+          </article>
+        </div>
+      </div>
+      <div class="win-resize" aria-hidden="true"></div>
+    </div>
+
+    <!-- ================= STATEMENTS ================= -->
+    <div class="win dark" data-id="statements">
+      <div class="win-bar">
+        <span class="win-title">Statements</span>
+        <span class="win-spacer"></span>
+        <button class="win-btn" data-act="min" aria-label="Minimize">–</button>
+        <button class="win-btn" data-act="max" aria-label="Restore">⤢</button>
+      </div>
+      <div class="win-body" id="statements">
+        <div class="quote-inner">
+          <div class="quote-mark">“</div>
+          <div class="quote-text" id="quoteText"></div>
+          <div class="quote-author" id="quoteAuthor"></div>
+          <div class="quote-dots" id="quoteDots"></div>
+        </div>
+      </div>
+      <div class="win-resize" aria-hidden="true"></div>
+    </div>
+
+    <!-- ================= MANIFESTO ================= -->
+    <div class="win" data-id="manifesto">
+      <div class="win-bar">
+        <span class="win-title">Manifesto</span>
+        <span class="win-spacer"></span>
+        <button class="win-btn" data-act="min" aria-label="Minimize">–</button>
+        <button class="win-btn" data-act="max" aria-label="Restore">⤢</button>
+      </div>
+      <div class="win-body" id="manifesto">
+        <div class="head">
+          <div class="section-tag">03 — Manifesto</div>
+          <h2 class="title">The <em>statement</em> I keep taped to the wall.</h2>
+          <p class="lede">Ten lines. Read them slow. Argue with them if you need to.</p>
+        </div>
+
+        <ul class="manifesto">
+          <li>
+            <div class="num">01</div>
+            <div>
+              <h4>[EDIT: manifesto line 1]</h4>
+              <p>[EDIT: the sentence under line 1 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">02</div>
+            <div>
+              <h4>[EDIT: manifesto line 2]</h4>
+              <p>[EDIT: the sentence under line 2 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">03</div>
+            <div>
+              <h4>[EDIT: manifesto line 3]</h4>
+              <p>[EDIT: the sentence under line 3 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">04</div>
+            <div>
+              <h4>[EDIT: manifesto line 4]</h4>
+              <p>[EDIT: the sentence under line 4 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">05</div>
+            <div>
+              <h4>[EDIT: manifesto line 5]</h4>
+              <p>[EDIT: the sentence under line 5 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">06</div>
+            <div>
+              <h4>[EDIT: manifesto line 6]</h4>
+              <p>[EDIT: the sentence under line 6 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">07</div>
+            <div>
+              <h4>[EDIT: manifesto line 7]</h4>
+              <p>[EDIT: the sentence under line 7 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">08</div>
+            <div>
+              <h4>[EDIT: manifesto line 8]</h4>
+              <p>[EDIT: the sentence under line 8 — your words.]</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">09</div>
+            <div>
+              <h4>The Ultramile is meant to be walked forever</h4>
+              <p>A mile walked a long time, and meant to be walked forever.</p>
+            </div>
+          </li>
+          <li>
+            <div class="num">10</div>
+            <div>
+              <h4>A fart by any other name smells like shit</h4>
+              <p>Plain speech is a courtesy. Call things what they are — and let the poetry happen anyway.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="win-resize" aria-hidden="true"></div>
+    </div>
+
+    <!-- ================= CONTACT ================= -->
+    <div class="win dark" data-id="contact">
+      <div class="win-bar">
+        <span class="win-title">Contact</span>
+        <span class="win-spacer"></span>
+        <button class="win-btn" data-act="min" aria-label="Minimize">–</button>
+        <button class="win-btn" data-act="max" aria-label="Restore">⤢</button>
+      </div>
+      <div class="win-body" id="contact">
+        <div class="cta-inner">
+          <h2>Let's <span>talk about it</span>.</h2>
+          <p>
+            Disagree with something here? Good — that's the point. Send me a note,
+            start a conversation, or just say hello.
+          </p>
+          <div class="cta-actions">
+            <a href="[EDIT: your contact link]" class="btn btn-primary" style="opacity:1;animation:none">[EDIT: your contact]</a>
+            <a class="btn btn-ghost" data-goto="hero" style="opacity:1;animation:none">Back to the start ↑</a>
+          </div>
+        </div>
+      </div>
+      <div class="win-resize" aria-hidden="true"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header id="header">
+  <div class="nav">
+    <a class="brand" data-goto="hero">
+      <span class="dot"></span>
+      artistso<span class="tld">.com</span>
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a data-goto="hero">Hero</a></li>
+        <li><a data-goto="welcome">Welcome</a></li>
+        <li><a data-goto="philosophies">Philosophies</a></li>
+        <li><a data-goto="statements">Statements</a></li>
+        <li><a data-goto="manifesto">Manifesto</a></li>
+        <li><a data-goto="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HUD / MINIMAP / HINT / CURSOR
+     ============================================================ -->
+<div id="hud" class="float-panel">
+  <div class="hud-label">Canvas position</div>
+  <div class="hud-name"><span id="hudName">Hero</span><span class="n" id="hudNum">01 / 06</span></div>
+</div>
+
+<div id="minimap" class="float-panel show-none">
+  <div class="mm-view" id="mmView"></div>
+  <div class="mm-node" data-id="hero" data-goto="hero"></div>
+  <div class="mm-node" data-id="welcome" data-goto="welcome"></div>
+  <div class="mm-node" data-id="philosophies" data-goto="philosophies"></div>
+  <div class="mm-node" data-id="statements" data-goto="statements"></div>
+  <div class="mm-node" data-id="manifesto" data-goto="manifesto"></div>
+  <div class="mm-node" data-id="contact" data-goto="contact"></div>
+  <div class="panel-resize" aria-hidden="true"></div>
+</div>
+
+<div class="hint" id="hint">
+  <span>scroll / drag to pan · drag bars · scale corners</span><i>↓</i>
+</div>
+
+<div id="mp-cursor">
+  <svg width="20" height="20" viewBox="0 0 20 20">
+    <path d="M2 2 L2 15 L6 11 L9 17.5 L11.2 16.4 L8.2 10 L14 10 Z"
+          fill="#2f6bff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>
+  </svg>
+  <span class="tag">guest</span>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const NODES = [
+  { id:'hero',         name:'Hero',         gx:1, gy:1 },
+  { id:'welcome',      name:'Welcome',      gx:2, gy:1 },
+  { id:'philosophies', name:'Philosophies', gx:2, gy:2 },
+  { id:'statements',   name:'Statements',   gx:1, gy:2 },
+  { id:'manifesto',    name:'Manifesto',    gx:0, gy:2 },
+  { id:'contact',      name:'Contact',      gx:0, gy:1 },
+];
+
+const WORLD = 400;   // canvas size in vw/vh units
+const VIEW  = 100;   // viewport size in vw/vh units
+
+const viewport = document.getElementById('viewport');
+const canvas   = document.getElementById('canvas');
+const header   = document.getElementById('header');
+const intro    = document.getElementById('intro');
+const mm       = document.getElementById('minimap');
+const hud      = document.getElementById('hud');
+
+const state = {};
+const winEls = {};
+const mmNodeEls = {};
+
+NODES.forEach(n => {
+  winEls[n.id] = document.querySelector('.win[data-id="' + n.id + '"]');
+});
+document.querySelectorAll('.mm-node').forEach(el => {
+  mmNodeEls[el.dataset.id] = el;
+});
+
+let currentIndex = 0;
+const camU = { x: 0, y: 0 };   // camera position in vw/vh units
+let camRaf = null;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function viewW(){ return window.innerWidth; }
+function viewH(){ return window.innerHeight; }
+
+function applyNodeStyle(id){
+  const s = state[id];
+  const el = winEls[id];
+  if (!s || !el) return;
+  el.style.left   = s.ux + 'vw';
+  el.style.top    = s.uy + 'vh';
+  el.style.width  = s.uw + 'vw';
+  el.style.height = s.uh + 'vh';
+  updateMinimap();
+}
+
+function applyCam(){
+  const w = viewW(), h = viewH();
+  canvas.style.transform =
+    'translate3d(' + (-(camU.x * w / 100)) + 'px, ' + (-(camU.y * h / 100)) + 'px, 0)';
+  updateMinimapView();
+}
+
+function camCenterFor(id){
+  const s = state[id];
+  return {
+    x: clamp(s.ux + s.uw / 2 - VIEW / 2, 0, WORLD - VIEW),
+    y: clamp(s.uy + s.uh / 2 - VIEW / 2, 0, WORLD - VIEW)
+  };
+}
+
+function animateCam(tx, ty, dur){
+  dur = (typeof dur === 'number') ? dur : 420;
+  if (camRaf) cancelAnimationFrame(camRaf);
+  const sx = camU.x, sy = camU.y;
+  const t0 = performance.now();
+
+  function step(now){
+    const p = Math.min((now - t0) / dur, 1);
+    const e = 1 - Math.pow(1 - p, 3);   // ease-out cubic — snappy
+    camU.x = sx + (tx - sx) * e;
+    camU.y = sy + (ty - sy) * e;
+    applyCam();
+    if (p < 1){
+      camRaf = requestAnimationFrame(step);
+    } else {
+      camU.x = tx; camU.y = ty;
+      applyCam();
+      camRaf = null;
+    }
+  }
+  camRaf = requestAnimationFrame(step);
+}
+
+function nearestIndexAt(cx, cy){
+  let best = 0, bd = Infinity;
+  NODES.forEach((n, i) => {
+    const s = state[n.id];
+    const d = Math.hypot(s.ux + s.uw / 2 - cx, s.uy + s.uh / 2 - cy);
+    if (d < bd){ bd = d; best = i; }
+  });
+  return best;
+}
+
+function updateMinimap(){
+  NODES.forEach(n => {
+    const s = state[n.id];
+    const el = mmNodeEls[n.id];
+    if (!s || !el) return;
+    el.style.left   = (s.ux / WORLD * 100) + '%';
+    el.style.top    = (s.uy / WORLD * 100) + '%';
+    el.style.width  = Math.max(s.uw / WORLD * 100, 5) + '%';
+    el.style.height = Math.max(s.uh / WORLD * 100, 5) + '%';
+  });
+}
+
+function updateMinimapView(){
+  const v = document.getElementById('mmView');
+  if (!v) return;
+  v.style.left   = (camU.x / WORLD * 100) + '%';
+  v.style.top    = (camU.y / WORLD * 100) + '%';
+  v.style.width  = (VIEW / WORLD * 100) + '%';
+  v.style.height = (VIEW / WORLD * 100) + '%';
+}
+
+function updateUI(){
+  const n = NODES[currentIndex];
+  const nameEl = document.getElementById('hudName');
+  const numEl  = document.getElementById('hudNum');
+  if (nameEl) nameEl.textContent = n.name;
+  if (numEl) numEl.textContent =
+    String(currentIndex + 1).padStart(2,'0') + ' / ' +
+    String(NODES.length).padStart(2,'0');
+
+  document.querySelectorAll('nav a[data-goto]').forEach(a => {
+    a.classList.toggle('active', a.dataset.goto === n.id);
+  });
+  document.querySelectorAll('.mm-node').forEach(m => {
+    m.classList.toggle('active', m.dataset.id === n.id);
+  });
+  NODES.forEach(node => {
+    if (winEls[node.id]) winEls[node.id].classList.toggle('active', node.id === n.id);
+  });
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function goTo(i){
+  i = ((i % NODES.length) + NODES.length) % NODES.length;
+  currentIndex = i;
+  const t = camCenterFor(NODES[i].id);
+  animateCam(t.x, t.y);
+  updateUI();
+}
+function next(){ goTo(currentIndex + 1); }
+function prev(){ goTo(currentIndex - 1); }
+
+/* ============================================================
+   INIT STATE
+   ============================================================ */
+NODES.forEach(n => {
+  state[n.id] = {
+    ux: (n.gx + 1) * 100,
+    uy: (n.gy + 1) * 100,
+    uw: 100,
+    uh: 100,
+    mini: false
+  };
+});
+NODES.forEach(n => applyNodeStyle(n.id));
+
+const heroCam = camCenterFor('hero');
+camU.x = heroCam.x;
+camU.y = heroCam.y;
+applyCam();
+updateMinimap();
+updateMinimapView();
+updateUI();
+
+/* ============================================================
+   WHEEL NAVIGATION (low latency)
+   ============================================================ */
+let wheelAcc = 0, wheelAt = 0, wheelLocked = false;
+
+viewport.addEventListener('wheel', (e) => {
+  e.preventDefault();
+
+  // let a scrollable window body scroll first
+  const body = e.target.closest ? e.target.closest('.win-body') : null;
+  if (body && body.scrollHeight > body.clientHeight + 2){
+    const atTop = body.scrollTop <= 0;
+    const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 2;
+    if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)){
+      body.scrollTop += e.deltaY;
+      return;
+    }
+  }
+
+  if (wheelLocked) return;
+
+  wheelAcc += e.deltaY;
+  const now = performance.now();
+
+  if (Math.abs(wheelAcc) > 24 && now - wheelAt > 90){
+    if (wheelAcc > 0) next(); else prev();
+    wheelAcc = 0;
+    wheelAt = now;
+    wheelLocked = true;
+    setTimeout(() => { wheelLocked = false; }, 180);
+  }
+}, { passive: false });
+
+/* ============================================================
+   KEYBOARD
+   ============================================================ */
+window.addEventListener('keydown', (e) => {
+  if (['ArrowDown','ArrowRight','PageDown'].includes(e.key)){
+    e.preventDefault(); next();
+  } else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){
+    e.preventDefault(); prev();
+  }
+});
+
+/* ============================================================
+   PAN + WINDOW DRAG + RESIZE
+   ============================================================ */
+let pan = null;
+
+viewport.addEventListener('pointerdown', (e) => {
+  if (e.target.closest && e.target.closest('a,button')) return;
+
+  const bar = e.target.closest ? e.target.closest('.win-bar') : null;
+  if (bar){ startWinDrag(e, bar.closest('.win')); return; }
+
+  const res = e.target.closest ? e.target.closest('.win-resize') : null;
+  if (res){ startResize(e, res.closest('.win')); return; }
+
+  if (e.button !== 0) return;
+  e.preventDefault();
+
+  if (camRaf){ cancelAnimationFrame(camRaf); camRaf = null; }
+
+  pan = {
+    id: e.pointerId,
+    sx: e.clientX,
+    sy: e.clientY,
+    cx: camU.x,
+    cy: camU.y
+  };
+  viewport.classList.add('dragging');
+  try { viewport.setPointerCapture(e.pointerId); } catch(_){}
+});
+
+viewport.addEventListener('pointermove', (e) => {
+  if (!pan || e.pointerId !== pan.id) return;
+  const w = viewW(), h = viewH();
+  const dx = (e.clientX - pan.sx) / w * 100;
+  const dy = (e.clientY - pan.sy) / h * 100;
+  camU.x = clamp(pan.cx - dx, 0, WORLD - VIEW);
+  camU.y = clamp(pan.cy - dy, 0, WORLD - VIEW);
+  applyCam();
+});
+
+function endPan(e){
+  if (!pan) return;
+  if (e && e.pointerId !== pan.id) return;
+
+  const p = pan;
+  pan = null;
+  viewport.classList.remove('dragging');
+
+  if (e && e.type === 'pointercancel'){
+    const t = camCenterFor(NODES[currentIndex].id);
+    animateCam(t.x, t.y, 280);
+    return;
+  }
+
+  const dist = e ? Math.hypot(e.clientX - p.sx, e.clientY - p.sy) : 0;
+
+  if (dist < 45){
+    // tap — re-center current
+    const t = camCenterFor(NODES[currentIndex].id);
+    animateCam(t.x, t.y, 280);
+  } else {
+    // snap to nearest node
+    const idx = nearestIndexAt(camU.x + VIEW / 2, camU.y + VIEW / 2);
+    currentIndex = idx;
+    const t = camCenterFor(NODES[idx].id);
+    animateCam(t.x, t.y, 340);
+    updateUI();
+  }
+}
+viewport.addEventListener('pointerup', endPan);
+viewport.addEventListener('pointercancel', endPan);
+
+/* ---- window drag ---- */
+function startWinDrag(e, winEl){
+  if (!winEl) return;
+  if (e.button !== 0) return;
+  e.preventDefault();
+
+  const id = winEl.dataset.id;
+  const s = state[id];
+  const startX = e.clientX, startY = e.clientY;
+  const ux0 = s.ux, uy0 = s.uy;
+  const w = viewW(), h = viewH();
+
+  winEl.classList.add('dragging');
+
+  function move(ev){
+    const dx = (ev.clientX - startX) / w * 100;
+    const dy = (ev.clientY - startY) / h * 100;
+    s.ux = clamp(ux0 + dx, 0, WORLD - s.uw);
+    s.uy = clamp(uy0 + dy, 0, WORLD - s.uh);
+    applyNodeStyle(id);
+  }
+  function up(){
+    winEl.classList.remove('dragging');
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  }
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+}
+
+/* ---- resize ---- */
+function startResize(e, winEl){
+  if (!winEl) return;
+  if (e.button !== 0) return;
+  e.preventDefault();
+
+  const id = winEl.dataset.id;
+  const s = state[id];
+  const startX = e.clientX, startY = e.clientY;
+  const uw0 = s.uw, uh0 = s.uh;
+  const w = viewW(), h = viewH();
+
+  function move(ev){
+    const dx = (ev.clientX - startX) / w * 100;
+    const dy = (ev.clientY - startY) / h * 100;
+    s.uw = clamp(uw0 + dx, 36, WORLD - s.ux);
+    s.uh = clamp(uh0 + dy, 40, WORLD - s.uy);
+    applyNodeStyle(id);
+  }
+  function up(){
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+  }
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+}
+
+/* ---- window buttons ---- */
+document.querySelectorAll('.win-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const win = btn.closest('.win');
+    const id = win.dataset.id;
+    const act = btn.dataset.act;
+    if (act === 'min') toggleMini(id);
+    else if (act === 'max') restoreDefault(id);
+  });
+});
+
+document.querySelectorAll('.win-bar').forEach(bar => {
+  bar.addEventListener('dblclick', (e) => {
+    if (e.target.closest('.win-btn')) return;
+    const win = bar.closest('.win');
+    restoreDefault(win.dataset.id);
+  });
+});
+
+function restoreDefault(id){
+  const n = NODES.find(x => x.id === id);
+  const s = state[id];
+  s.ux = (n.gx + 1) * 100;
+  s.uy = (n.gy + 1) * 100;
+  s.uw = 100;
+  s.uh = 100;
+  s.mini = false;
+  applyNodeStyle(id);
+  if (NODES[currentIndex].id === id){
+    const t = camCenterFor(id);
+    animateCam(t.x, t.y, 360);
+  }
+}
+
+function toggleMini(id){
+  const s = state[id];
+  if (s.mini){
+    if (s.saved){
+      s.ux = s.saved.ux; s.uy = s.saved.uy;
+      s.uw = s.saved.uw; s.uh = s.saved.uh;
+    }
+    s.mini = false;
+  } else {
+    s.saved = { ux: s.ux, uy: s.uy, uw: s.uw, uh: s.uh };
+    const cx = s.ux + s.uw / 2;
+    const cy = s.uy + s.uh / 2;
+    s.uw = 58;
+    s.uh = 64;
+    s.ux = clamp(cx - s.uw / 2, 0, WORLD - s.uw);
+    s.uy = clamp(cy - s.uh / 2, 0, WORLD - s.uh);
+    s.mini = true;
+  }
+  applyNodeStyle(id);
+  if (NODES[currentIndex].id === id){
+    const t = camCenterFor(id);
+    animateCam(t.x, t.y, 340);
+  }
+}
+
+/* ============================================================
+   CLICK NAVIGATION
+   ============================================================ */
+document.querySelectorAll('[data-goto]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const id = el.dataset.goto;
+    const idx = NODES.findIndex(n => n.id === id);
+    if (idx >= 0) goTo(idx);
+    const menu = document.getElementById('menu');
+    if (menu) menu.classList.remove('open');
+  });
+});
+
+/* ============================================================
+   MINIMAP
+   ============================================================ */
+if (mm){
+  mm.addEventListener('click', (e) => {
+    if (e.target.closest('.mm-node')) return;
+    if (e.target.closest('.panel-resize')) return;
+
+    const rect = mm.getBoundingClientRect();
+    if (!rect.width) return;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+
+    const ux = clamp(px * WORLD, 0, WORLD);
+    const uy = clamp(py * WORLD, 0, WORLD);
+
+    const tx = clamp(ux - VIEW / 2, 0, WORLD - VIEW);
+    const ty = clamp(uy - VIEW / 2, 0, WORLD - VIEW);
+
+    animateCam(tx, ty, 460);
+    currentIndex = nearestIndexAt(ux, uy);
+    updateUI();
+  });
+}
+
+/* minimap resize */
+const mmResize = document.querySelector('#minimap .panel-resize');
+if (mmResize){
+  mmResize.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const startX = e.clientX;
+    const w0 = mm.offsetWidth;
+
+    function move(ev){
+      const nw = Math.max(84, Math.min(260, w0 + (ev.clientX - startX)));
+      mm.style.width = nw + 'px';
+      mm.style.height = nw + 'px';
+    }
+    function up(){
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+    }
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  });
+}
+
+/* ============================================================
+   DRAGGABLE FLOAT PANELS (HUD + MINIMAP)
+   ============================================================ */
+document.querySelectorAll('.float-panel').forEach(panel => {
+  let drag = null;
+  let moved = false;
+
+  panel.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.panel-resize')) return;
+    if (e.target.closest('button')) return;
+    if (e.button !== 0) return;
+
+    const rect = panel.getBoundingClientRect();
+    drag = {
+      sx: e.clientX,
+      sy: e.clientY,
+      left: rect.left,
+      top: rect.top
+    };
+    moved = false;
+    panel.classList.add('dragging');
+    try { panel.setPointerCapture(e.pointerId); } catch(_){}
+  });
+
+  panel.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.sx;
+    const dy = e.clientY - drag.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+
+    let nl = drag.left + dx;
+    let nt = drag.top + dy;
+    nl = Math.max(8, Math.min(window.innerWidth - panel.offsetWidth - 8, nl));
+    nt = Math.max(8, Math.min(window.innerHeight - panel.offsetHeight - 8, nt));
+
+    panel.style.left = nl + 'px';
+    panel.style.top = nt + 'px';
+    panel.style.right = 'auto';
+    panel.style.bottom = 'auto';
+  });
+
+  function end(){
+    if (!drag) return;
+    drag = null;
+    panel.classList.remove('dragging');
+    setTimeout(() => { moved = false; }, 60);
+  }
+  panel.addEventListener('pointerup', end);
+  panel.addEventListener('pointercancel', end);
+
+  panel.addEventListener('click', (e) => {
+    if (moved){
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }, true);
+});
+
+/* ============================================================
+   HEADER STATE
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  header.classList.toggle('stuck', window.scrollY > 10);
+}, { passive: true });
+
+/* ============================================================
+   RESIZE
+   ============================================================ */
+window.addEventListener('resize', () => {
+  applyCam();
+  updateMinimapView();
+});
+
+/* ============================================================
+   INTRO TIMELINE
+   ============================================================ */
+function finishIntro(){
+  document.body.classList.add('ready');
+  intro.classList.add('zoom');
+
+  setTimeout(() => {
+    intro.classList.add('done');
+    startTypewriter();
+
+    if (mm) mm.classList.add('show');
+    if (hud) hud.classList.add('show');
+
+    setTimeout(() => {
+      const hint = document.getElementById('hint');
+      if (hint){
+        hint.classList.add('show');
+        setTimeout(() => hint.classList.remove('show'), 5600);
+      }
+    }, 1400);
+
+    setTimeout(() => { if (intro) intro.remove(); }, 800);
+  }, 1100);
+}
+
+setTimeout(finishIntro, 2700);
+
+/* ============================================================
+   TYPEWRITER
+   ============================================================ */
+const phrases = [
+  '[EDIT: phrase one].',
+  'the Ultramile.',
+  'needs over wants.',
+  'every language is cartography.',
+  '[EDIT: phrase five].'
+];
+const tw = document.getElementById('tw');
+let pIndex = 0, cIndex = 0, deleting = false, twStarted = false;
+
+function type(){
+  const current = phrases[pIndex];
+  if (!deleting){
+    cIndex++;
+    tw.textContent = current.slice(0, cIndex);
+    if (cIndex === current.length){
+      deleting = true;
+      return setTimeout(type, 1900);
+    }
+    setTimeout(type, 62);
+  } else {
+    cIndex--;
+    tw.textContent = current.slice(0, cIndex);
+    if (cIndex === 0){
+      deleting = false;
+      pIndex = (pIndex + 1) % phrases.length;
+      return setTimeout(type, 320);
+    }
+    setTimeout(type, 30);
+  }
+}
+
+function startTypewriter(){
+  if (twStarted) return;
+  twStarted = true;
+  setTimeout(type, 450);
+}
+
+/* ============================================================
+   LETTER SPLIT
+   ============================================================ */
+document.querySelectorAll('[data-split]').forEach(el => {
+  const text = el.textContent;
+  el.textContent = '';
+  [...text].forEach((ch, i) => {
+    const span = document.createElement('span');
+    span.className = 'letter';
+    span.textContent = ch === ' ' ? '\u00A0' : ch;
+    span.style.animationDelay = (i * 0.036 + 0.15) + 's';
+    el.appendChild(span);
+  });
+});
+
+/* ============================================================
+   QUOTE ROTATOR
+   ============================================================ */
+const quotes = [
+  { text:'The Ultramile is meant to be walked forever.', author:'[EDIT: label]' },
+  { text:'Funny is tragedy that should never have been. Hilarious is positivity with no wound.', author:'[EDIT: label]' },
+  { text:'Needs over wants. Wants are fantasy.', author:'[EDIT: label]' },
+  { text:'Every language is cartography.', author:'[EDIT: label]' },
+  { text:'A fart by any other name smells like shit.', author:'On plain speech' }
+];
+
+const quoteText = document.getElementById('quoteText');
+const quoteAuthor = document.getElementById('quoteAuthor');
+const quoteDots = document.getElementById('quoteDots');
+let qIndex = 0, qTimer = null;
+
+quotes.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Quote ' + (i + 1));
+  b.addEventListener('click', () => { showQuote(i); resetQuoteTimer(); });
+  quoteDots.appendChild(b);
+});
+
+function showQuote(i){
+  qIndex = i;
+  quoteText.classList.add('out');
+  quoteAuthor.classList.add('out');
+
+  setTimeout(() => {
+    quoteText.textContent = quotes[i].text;
+    quoteAuthor.textContent = quotes[i].author;
+    quoteText.classList.remove('out');
+    quoteAuthor.classList.remove('out');
+    [...quoteDots.children].forEach((d, di) => d.classList.toggle('active', di === i));
+  }, 380);
+}
+
+function resetQuoteTimer(){
+  clearInterval(qTimer);
+  qTimer = setInterval(() => showQuote((qIndex + 1) % quotes.length), 5200);
+}
+
+showQuote(0);
+resetQuoteTimer();
+
+/* ============================================================
+   FIGMA SELECTION BOXES ON CARDS
+   ============================================================ */
+document.querySelectorAll('.card').forEach(card => {
+  const sel = document.createElement('div');
+  sel.className = 'sel';
+  card.appendChild(sel);
+});
+
+/* ============================================================
+   MULTIPLAYER CURSOR
+   ============================================================ */
+const mpCursor = document.getElementById('mp-cursor');
+let mpTimer = null;
+
+function moveMpCursor(){
+  const pad = 80;
+  const x = pad + Math.random() * (window.innerWidth - pad * 2);
+  const y = pad + Math.random() * (window.innerHeight - pad * 2);
+  mpCursor.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+  mpTimer = setTimeout(moveMpCursor, 2200 + Math.random() * 2600);
+}
+
+function startMpCursor(){
+  if (window.matchMedia('(pointer:coarse)').matches) return;
+  mpCursor.classList.add('show');
+  mpCursor.style.transform =
+    'translate(' + (window.innerWidth * 0.7) + 'px, ' + (window.innerHeight * 0.4) + 'px)';
+  mpTimer = setTimeout(moveMpCursor, 1800);
+}
+
+setTimeout(startMpCursor, 4200);
+
+/* ============================================================
+   HERO PARALLAX
+   ============================================================ */
+const parallaxEls = document.querySelectorAll('[data-parallax]');
+if (window.matchMedia('(pointer:fine)').matches){
+  window.addEventListener('mousemove', (e) => {
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    parallaxEls.forEach(el => {
+      const s = parseFloat(el.dataset.parallax) * 100;
+      el.style.marginLeft = (nx * s) + 'px';
+      el.style.marginTop  = (ny * s) + 'px';
+    });
+  });
+}
+
+/* ============================================================
+   MOBILE MENU
+   ============================================================ */
+(function addBurger(){
+  const nav = document.querySelector('.nav');
+  const btn = document.createElement('button');
+  btn.className = 'burger';
+  btn.id = 'burger';
+  btn.setAttribute('aria-label', 'Menu');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  btn.style.cssText = 'display:none;background:none;border:none;cursor:pointer;padding:8px';
+  nav.appendChild(btn);
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;border-radius:2px;transition:.35s var(--ease)}
+    .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    @media(max-width:680px){ .burger{display:block !important} }
+  `;
+  document.head.appendChild(style);
+
+  const menu = document.getElementById('menu');
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+  });
+})();
+
+/* ============================================================
+   INITIALISE
+   ============================================================ */
+applyCam();
+updateMinimap();
+updateMinimapView();
+updateUI();
+</script>
+</body>
+</html>

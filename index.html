@@ -854,6 +854,7 @@ nav a.active::before{transform:scale(1);opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  #dust,#fluid-grid{animation:none !important}
 }
 
 /* ===== artistso content additions ===== */
@@ -888,6 +889,66 @@ nav a.active::before{transform:scale(1);opacity:1}
 .hero-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .hero-links a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;font-size:.85rem;background:rgba(255,255,255,.07)}
 .hero-links a:hover{border-color:var(--green-2)}
+
+/* ===== Dec 14 late: cinematic nodes, fluid grid, frosted/dusty, light sphere ===== */
+:root{--lx:30%;--ly:25%;--light-angle:135deg;--shadow-x:18px;--shadow-y:26px}
+#fluid-grid{position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+   repeating-linear-gradient(0deg,transparent 0 118px,rgba(47,107,255,.16) 118px 120px),
+   repeating-linear-gradient(90deg,transparent 0 118px,rgba(255,77,157,.14) 118px 120px),
+   linear-gradient(var(--light-angle),rgba(255,77,157,.10),transparent 35%,rgba(0,229,122,.08) 65%,rgba(47,107,255,.12));
+  background-size:120px 120px,120px 120px,300% 300%;
+  animation:fluidGrid 14s ease-in-out infinite}
+@keyframes fluidGrid{0%,100%{background-position:0 0,0 0,0% 50%}50%{background-position:60px 30px,-30px 60px,100% 50%}}
+.win{z-index:1;backdrop-filter:blur(7px) saturate(150%);-webkit-backdrop-filter:blur(7px) saturate(150%);
+  box-shadow:var(--shadow-x) var(--shadow-y) 60px -30px rgba(47,107,255,.55),0 0 0 1px rgba(47,107,255,.14),inset 0 0 80px rgba(255,255,255,.18)}
+.win-body{background-color:rgba(251,248,255,.93)}
+.win.dark .win-body{background-color:transparent}
+.win-bar{backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
+#dust{position:fixed;inset:-20%;z-index:650;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+  background:
+   radial-gradient(circle at 18% 30%,rgba(255,255,255,.20) 0 1.5px,transparent 2.5px),
+   radial-gradient(circle at 72% 62%,rgba(255,236,200,.18) 0 1.5px,transparent 2.5px),
+   radial-gradient(circle at 44% 82%,rgba(255,255,255,.14) 0 1px,transparent 2px),
+   linear-gradient(var(--light-angle),transparent 30%,rgba(255,244,214,.13) 48%,transparent 66%);
+  background-size:340px 340px,460px 460px,260px 260px,260% 260%;
+  animation:dustSweep 18s ease-in-out infinite}
+@keyframes dustSweep{0%,100%{transform:translate3d(-2%,-1%,0);background-position:0 0,0 0,0 0,0% 50%}
+  50%{transform:translate3d(2%,1.5%,0);background-position:60px 40px,-50px 70px,40px -30px,100% 50%}}
+#ambient{position:fixed;inset:0;z-index:640;pointer-events:none;transition:background 1.1s ease;
+  background:radial-gradient(900px 620px at var(--lx) var(--ly),rgba(255,214,170,.20),transparent 55%),
+             linear-gradient(var(--light-angle),rgba(255,77,157,.06),transparent 45%,rgba(47,107,255,.07))}
+#light-sphere{position:fixed;top:76px;left:18px;z-index:900;width:64px;height:64px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);cursor:pointer;padding:0;
+  background:radial-gradient(circle at var(--lx) var(--ly),#fff 0%,#ffe1f0 18%,var(--pink-2) 42%,var(--blue) 78%,#10102a 100%);
+  box-shadow:var(--shadow-x) var(--shadow-y) 34px -12px rgba(47,107,255,.75),inset -10px -12px 24px rgba(6,6,24,.45),inset 6px 8px 18px rgba(255,255,255,.5);
+  backdrop-filter:blur(4px);transition:box-shadow 1.1s ease,transform .35s var(--ease)}
+#light-sphere:hover{transform:scale(1.07)}
+#light-sphere:active{transform:scale(.96)}
+#light-sphere .sphere-label{position:absolute;left:72px;top:50%;transform:translateY(-50%);white-space:nowrap;
+  font-family:'Space Grotesk',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink);background:rgba(251,248,255,.82);backdrop-filter:blur(12px);padding:6px 10px;border-radius:999px;
+  border:1px solid rgba(47,107,255,.18);opacity:0;transition:opacity .3s;pointer-events:none}
+#light-sphere:hover .sphere-label,#light-sphere:focus-visible .sphere-label{opacity:1}
+/* per-node cinematic arrivals — same essence, different entrance */
+.win.arrive-zoom .win-body{animation:arrZoom 1.05s var(--ease)}
+.win.arrive-rise .win-body{animation:arrRise 1.05s var(--ease)}
+.win.arrive-sweep .win-body{animation:arrSweep 1.05s var(--ease)}
+.win.arrive-fade .win-body{animation:arrFade 1.15s var(--ease)}
+.win.arrive-tilt .win-body{animation:arrTilt 1.05s var(--ease)}
+.win.arrive-drift .win-body{animation:arrDrift 1.15s var(--ease)}
+.win.arrive-glass .win-body{animation:arrGlass 1.15s var(--ease)}
+.win.arrive-dust .win-body{animation:arrDust 1.15s var(--ease)}
+.win.arrive-iris .win-body{animation:arrIris 1.05s var(--ease)}
+@keyframes arrZoom{from{transform:scale(1.045);filter:blur(7px) saturate(1.3)}to{transform:none;filter:none}}
+@keyframes arrRise{from{transform:translateY(34px);opacity:.35;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+@keyframes arrSweep{from{transform:translateX(46px);opacity:.3;filter:blur(5px)}to{transform:none;opacity:1;filter:none}}
+@keyframes arrFade{from{opacity:.15;filter:blur(10px) brightness(1.25)}to{opacity:1;filter:none}}
+@keyframes arrTilt{from{transform:perspective(1100px) rotateY(-4deg) scale(.985);opacity:.45}to{transform:none;opacity:1}}
+@keyframes arrDrift{from{transform:translate(-30px,22px) rotate(-.5deg);opacity:.4;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+@keyframes arrGlass{from{filter:blur(14px) saturate(1.6);opacity:.55}to{filter:none;opacity:1}}
+@keyframes arrDust{from{filter:sepia(.45) blur(6px) brightness(1.18);opacity:.5}to{filter:none;opacity:1}}
+@keyframes arrIris{from{clip-path:circle(18% at 50% 45%);filter:brightness(1.3)}to{clip-path:circle(120% at 50% 45%);filter:none}}
 /* ===== mobile fallback: plain scroll, no canvas trap ===== */
 @media(max-width:760px){
   body{overflow:auto}
@@ -902,6 +963,10 @@ nav a.active::before{transform:scale(1);opacity:1}
   .dirlist{columns:1}
   .eyebrow,.btn{opacity:1;animation:none}
   .letter{opacity:1;transform:none;animation:none}
+  #light-sphere{width:42px;height:42px;top:auto;bottom:16px;left:14px;opacity:.92}
+  #light-sphere .sphere-label{display:none}
+  #dust,#ambient{display:none}
+  #fluid-grid{display:none}
 }
 </style>
 <noscript><style>#intro{display:none}body{overflow:auto}#viewport{position:static;overflow:visible}#canvas{position:static;width:auto;height:auto;transform:none}.win{position:static;width:auto;height:auto;margin:14px}.win-body{position:static;overflow:visible}#minimap,#hud,.hint{display:none}.eyebrow,.btn,.letter{opacity:1;transform:none;animation:none}</style></noscript>
@@ -960,6 +1025,7 @@ nav a.active::before{transform:scale(1);opacity:1}
 </div>
 <div id="viewport">
   <div id="canvas">
+    <div id="fluid-grid" aria-hidden="true"></div>
     <section class="win dark" data-id="hero" aria-label="Home">
       <div class="win-bar"><span class="win-title">Home</span><span class="win-spacer"></span>
         <button class="win-btn" data-act="min" aria-label="Minimize Home">–</button>
@@ -979,7 +1045,7 @@ nav a.active::before{transform:scale(1);opacity:1}
           <div class="hero-links">
             <a href="https://story.artistso.com/">Story</a><a href="projects.html">Projects</a>
             <a href="https://physics.artistso.com/">Physics</a><a href="artwork.html">Artwork</a>
-            <a href="connect.html">Connect</a><a href="https://github.com/artistso">github.com/artistso</a>
+            <a href="connect.html">Connect</a><a href="templates.html">Website Templates</a><a href="https://github.com/artistso">github.com/artistso</a>
           </div>
         </div></div>
       <div class="win-resize" aria-hidden="true"></div>
@@ -1037,6 +1103,7 @@ nav a.active::before{transform:scale(1);opacity:1}
           <a class="door" href="https://physics.artistso.com/"><h3>Quadrature Time &amp; physics</h3><p>The Hilbert-Space Quadrature Conjecture — REVTeX manuscript plus Python package, verified bundle passing 24/24 tests. Claims labelled established, new, model-dependent, or conjecture.</p><span class="go">physics page →</span></a>
           <a class="door" href="https://story.artistso.com/"><h3>ALUMELA &amp; the Ultramile</h3><p>A language whose words are wave functions, and the memoir of the walk back — memory from age 3, the 2018 break, and everything rebuilt since.</p><span class="go">story page →</span></a>
           <a class="door" href="projects.html"><h3>Projects</h3><p>The full project index — socreate, quadrature-time, and the drawing, research, and games families.</p><span class="go">projects page →</span></a>
+          <a class="door" href="templates.html"><h3>Website Templates</h3><p>Free website templates I produced myself through artificial intelligence using psychology, philosophy, and mathematics. Take one, put your words in it.</p><span class="go">templates page →</span></a>
           <a class="door" href="artwork.html"><h3>Artwork</h3><p>The gallery wall — my artwork, embedded from where I publish it.</p><span class="go">artwork page →</span></a>
         </div></div>
       <div class="win-resize" aria-hidden="true"></div>
@@ -1085,7 +1152,7 @@ nav a.active::before{transform:scale(1);opacity:1}
           <div class="section-tag">05 — The Neighborhood</div>
           <h2 class="title">Every subject gets <em>its own lot</em>.</h2>
           <p class="lede" style="margin:0 auto">Built the old way — the Dreamweaver way: a page for everything, and everything on its page. Pick a door.</p></div>
-        <div class="lots"><a class="lot" href="facebook.html"><small>Lot 01 · social</small><h3>Facebook</h3><p>Posts, artwork drops, and the Page feed.</p></a><a class="lot" href="twitch.html"><small>Lot 02 · streaming</small><h3>Twitch</h3><p>Stream home base — live drawing, animation, and build-alongs.</p></a><a class="lot" href="kick.html"><small>Lot 03 · streaming</small><h3>Kick</h3><p>Live now at kick.com/soquarkly.</p></a><a class="lot" href="reddit.html"><small>Lot 04 · social</small><h3>Reddit</h3><p>Posts and threads across the subs.</p></a><a class="lot" href="youtube.html"><small>Lot 05 · video</small><h3>YouTube</h3><p>The video shelf.</p></a><a class="lot" href="xpage.html"><small>Lot 06 · social</small><h3>X</h3><p>@soquarky — posts, and the fastest way to reach me.</p></a><a class="lot" href="gsite.html"><small>Lot 07 · the other house</small><h3>Google Site</h3><p>soquarky.click — the Google Sites edition of the house.</p></a><a class="lot" href="artwork.html"><small>Lot 08 · gallery</small><h3>Artwork</h3><p>The gallery wall.</p></a><a class="lot" href="reviews.html"><small>Lot 09 · the screening room</small><h3>Movie reviews</h3><p>I review films. No star ratings.</p></a><a class="lot" href="calendar.html"><small>Lot 10 · time</small><h3>Calendar</h3><p>Streams, releases, and open commission slots.</p></a><a class="lot" href="github.html"><small>Lot 11 · code</small><h3>GitHub</h3><p>artistso — repositories, manuscripts, releases.</p></a><a class="lot" href="docs.html"><small>Lot 12 · the library</small><h3>Docs</h3><p>The document library — papers, manuscripts, and suites, linked.</p></a><a class="lot" href="notebooks.html"><small>Lot 13 · the library</small><h3>NotebookLM</h3><p>Ask-the-notebook links for each body of work.</p></a><a class="lot" href="apps.html"><small>Lot 14 · demos</small><h3>Apps &amp; the demo lab</h3><p>InkFrame, Kravation, FoggerZ, Milkberry, SoCreate.</p></a><a class="lot" href="projects.html"><small>Lot 15 · index</small><h3>Projects</h3><p>The full project index.</p></a><a class="lot" href="connect.html"><small>Lot 16 · work</small><h3>Work &amp; links</h3><p>Commissions, instruction, and the full link hub.</p></a><a class="lot" href="letter.html"><small>Lot 17 · the letter</small><h3>The Letter</h3><p>The thank-you letter to the Muse team, with my continuing review.</p></a><a class="lot" href="wiki.html"><small>Lot 18 · reference</small><h3>Wiki</h3><p>ALUMELA, zero-rings, the apps — the shared reference.</p></a><a class="lot" href="forum.html"><small>Lot 19 · discussion</small><h3>Forum</h3><p>Upvote, downvote, comment in 250 characters.</p></a><a class="lot" href="shop.html"><small>Lot 20 · shop</small><h3>Shop &amp; free</h3><p>Ebooks, apps, and donations — and a lot given away free.</p></a><a class="lot" href="pie.html"><small>Lot 21 · the book</small><h3>It's a Pi-E Life</h3><p>Demo read — pages 1–3 of the novella, free.</p></a></div></div>
+        <div class="lots"><a class="lot" href="facebook.html"><small>Lot 01 · social</small><h3>Facebook</h3><p>Posts, artwork drops, and the Page feed.</p></a><a class="lot" href="twitch.html"><small>Lot 02 · streaming</small><h3>Twitch</h3><p>Stream home base — live drawing, animation, and build-alongs.</p></a><a class="lot" href="kick.html"><small>Lot 03 · streaming</small><h3>Kick</h3><p>Live now at kick.com/soquarkly.</p></a><a class="lot" href="reddit.html"><small>Lot 04 · social</small><h3>Reddit</h3><p>Posts and threads across the subs.</p></a><a class="lot" href="youtube.html"><small>Lot 05 · video</small><h3>YouTube</h3><p>The video shelf.</p></a><a class="lot" href="xpage.html"><small>Lot 06 · social</small><h3>X</h3><p>@soquarky — posts, and the fastest way to reach me.</p></a><a class="lot" href="gsite.html"><small>Lot 07 · the other house</small><h3>Google Site</h3><p>soquarky.click — the Google Sites edition of the house.</p></a><a class="lot" href="artwork.html"><small>Lot 08 · gallery</small><h3>Artwork</h3><p>The gallery wall.</p></a><a class="lot" href="reviews.html"><small>Lot 09 · the screening room</small><h3>Movie reviews</h3><p>I review films. No star ratings.</p></a><a class="lot" href="calendar.html"><small>Lot 10 · time</small><h3>Calendar</h3><p>Streams, releases, and open commission slots.</p></a><a class="lot" href="github.html"><small>Lot 11 · code</small><h3>GitHub</h3><p>artistso — repositories, manuscripts, releases.</p></a><a class="lot" href="docs.html"><small>Lot 12 · the library</small><h3>Docs</h3><p>The document library — papers, manuscripts, and suites, linked.</p></a><a class="lot" href="notebooks.html"><small>Lot 13 · the library</small><h3>NotebookLM</h3><p>Ask-the-notebook links for each body of work.</p></a><a class="lot" href="apps.html"><small>Lot 14 · demos</small><h3>Apps &amp; the demo lab</h3><p>InkFrame, Kravation, FoggerZ, Milkberry, SoCreate.</p></a><a class="lot" href="projects.html"><small>Lot 15 · index</small><h3>Projects</h3><p>The full project index.</p></a><a class="lot" href="connect.html"><small>Lot 16 · work</small><h3>Work &amp; links</h3><p>Commissions, instruction, and the full link hub.</p></a><a class="lot" href="letter.html"><small>Lot 17 · the letter</small><h3>The Letter</h3><p>The thank-you letter to the Muse team, with my continuing review.</p></a><a class="lot" href="wiki.html"><small>Lot 18 · reference</small><h3>Wiki</h3><p>ALUMELA, zero-rings, the apps — the shared reference.</p></a><a class="lot" href="forum.html"><small>Lot 19 · discussion</small><h3>Forum</h3><p>Upvote, downvote, comment in 250 characters.</p></a><a class="lot" href="shop.html"><small>Lot 20 · shop</small><h3>Shop &amp; free</h3><p>Ebooks, apps, and donations — and a lot given away free.</p></a><a class="lot" href="pie.html"><small>Lot 21 · the book</small><h3>It's a Pi-E Life</h3><p>Demo read — pages 1–3 of the novella, free.</p></a><a class="lot" href="templates.html"><small>Lot 22 · free templates</small><h3>Website Templates</h3><p>Free templates I produced through AI — psychology, philosophy, mathematics.</p></a></div></div>
       <div class="win-resize" aria-hidden="true"></div>
     </section>
     <section class="win" data-id="directory" aria-label="Directory">
@@ -1111,6 +1178,7 @@ nav a.active::before{transform:scale(1);opacity:1}
         <a class="pnav" href="pie.html">It&#x27;s a Pi-E Life</a>
         <a class="pnav" href="letter.html">The Letter</a>
         <a class="pnav" href="shop.html">Shop &amp; free</a>
+        <a class="pnav" href="templates.html">Website Templates</a>
         <a class="pnav" href="affiliates.html">Affiliates &amp; referrals</a>
         <a class="pnav" href="https://work.artistso.com/">Work &amp; links</a>
         <a class="pnav" href="facebook.html">Facebook</a>
@@ -1136,7 +1204,7 @@ nav a.active::before{transform:scale(1);opacity:1}
           <div class="section-tag">06 — Directory</div>
           <h2 class="title">Every section is <em>its own page</em>.</h2>
           <p class="lede">artistso — read as <strong>artist-so</strong>: artist + S.O., Steven Owens. Everything that used to live behind tabs on one long page now has its own page, with breadcrumbs at the top and a way onward at the bottom.</p></div>
-        <div class="dirlist"><a href="physics.html"><strong>Physics &amp; maths</strong> <span>— manuscripts, conjectures, ongoing work</span></a><a href="apps.html"><strong>Apps &amp; code</strong> <span>— drawing and animation software</span></a><a href="projects.html"><strong>Projects</strong> <span>— code, games, and research</span></a><a href="story.html"><strong>Story &amp; writing</strong> <span>— the Breadcrumb Trail</span></a><a href="blog.html"><strong>Blog</strong> <span>— my entries, newest first</span></a><a href="jokes.html"><strong>Jokes &amp; philosophies</strong> <span>— in my own words</span></a><a href="career.html"><strong>Career &amp; trades</strong> <span>— the record before the record</span></a><a href="bench.html"><strong>The bench</strong> <span>— seventeen apps, honest state of each</span></a><a href="ledger.html"><strong>Analytical Ledger</strong> <span>— language as cartography</span></a><a href="artwork.html"><strong>Artwork</strong> <span>— the artwork wall</span></a><a href="pie.html"><strong>It's a Pi-E Life</strong> <span>— the novella, 3-page demo</span></a><a href="letter.html"><strong>The Letter</strong> <span>— Muse thank-you letter + review</span></a><a href="shop.html"><strong>Shop &amp; free</strong> <span>— what is free now</span></a><a href="affiliates.html"><strong>Affiliates &amp; referrals</strong> <span>— programs I am signed up for</span></a><a href="connect.html"><strong>Work &amp; links</strong> <span>— commissions and contact routes</span></a><a href="friends.html"><strong>Friends &amp; family</strong> <span>— the people I remember</span></a><a href="https://principalia.artistso.com/"><strong>Principalia</strong> <span>— the Ultramile — my principles</span></a><a href="wiki.html"><strong>Wiki</strong> <span>— shared reference, with sources</span></a><a href="forum.html"><strong>Forum</strong> <span>— vote, comment in 250 characters</span></a><a href="muse-meta.html"><strong>Muse &amp; Meta</strong> <span>— my current and constant reviews</span></a><a href="partners.html"><strong>Working papers</strong> <span>— papers and partners</span></a><a href="statement.html"><strong>Statement of record</strong> <span>— my own account, my own words</span></a></div>
+        <div class="dirlist"><a href="physics.html"><strong>Physics &amp; maths</strong> <span>— manuscripts, conjectures, ongoing work</span></a><a href="apps.html"><strong>Apps &amp; code</strong> <span>— drawing and animation software</span></a><a href="projects.html"><strong>Projects</strong> <span>— code, games, and research</span></a><a href="story.html"><strong>Story &amp; writing</strong> <span>— the Breadcrumb Trail</span></a><a href="blog.html"><strong>Blog</strong> <span>— my entries, newest first</span></a><a href="jokes.html"><strong>Jokes &amp; philosophies</strong> <span>— in my own words</span></a><a href="career.html"><strong>Career &amp; trades</strong> <span>— the record before the record</span></a><a href="bench.html"><strong>The bench</strong> <span>— seventeen apps, honest state of each</span></a><a href="ledger.html"><strong>Analytical Ledger</strong> <span>— language as cartography</span></a><a href="artwork.html"><strong>Artwork</strong> <span>— the artwork wall</span></a><a href="pie.html"><strong>It's a Pi-E Life</strong> <span>— the novella, 3-page demo</span></a><a href="letter.html"><strong>The Letter</strong> <span>— Muse thank-you letter + review</span></a><a href="shop.html"><strong>Shop &amp; free</strong> <span>— what is free now</span></a><a href="templates.html"><strong>Website Templates</strong> <span>— free templates I produced through AI</span></a><a href="affiliates.html"><strong>Affiliates &amp; referrals</strong> <span>— programs I am signed up for</span></a><a href="connect.html"><strong>Work &amp; links</strong> <span>— commissions and contact routes</span></a><a href="friends.html"><strong>Friends &amp; family</strong> <span>— the people I remember</span></a><a href="https://principalia.artistso.com/"><strong>Principalia</strong> <span>— the Ultramile — my principles</span></a><a href="wiki.html"><strong>Wiki</strong> <span>— shared reference, with sources</span></a><a href="forum.html"><strong>Forum</strong> <span>— vote, comment in 250 characters</span></a><a href="muse-meta.html"><strong>Muse &amp; Meta</strong> <span>— my current and constant reviews</span></a><a href="partners.html"><strong>Working papers</strong> <span>— papers and partners</span></a><a href="statement.html"><strong>Statement of record</strong> <span>— my own account, my own words</span></a></div>
         <p style="max-width:1100px;margin:26px auto 0;color:var(--muted);font-weight:300">Built by me, with Atlas — my assistant and collaborator in building this site. Our website.</p></div>
       <div class="win-resize" aria-hidden="true"></div>
     </section>
@@ -1166,9 +1234,12 @@ nav a.active::before{transform:scale(1);opacity:1}
 <header id="header">
   <div class="nav">
     <a class="brand" data-goto="hero"><span class="dot"></span>artistso<span class="tld">.com</span></a>
-    <nav aria-label="Canvas windows"><ul id="menu"><li><a data-goto="hero">Home</a></li><li><a data-goto="welcome">About</a></li><li><a data-goto="start">Start</a></li><li><a data-goto="philosophies">Philosophies</a></li><li><a data-goto="statements">Statements</a></li><li><a data-goto="manifesto">Manifesto</a></li><li><a data-goto="neighborhood">Neighborhood</a></li><li><a data-goto="directory">Directory</a></li><li><a data-goto="connect">Connect</a></li></ul></nav>
+    <nav aria-label="Canvas windows"><ul id="menu"><li><a data-goto="hero">Home</a></li><li><a data-goto="welcome">About</a></li><li><a data-goto="start">Start</a></li><li><a data-goto="philosophies">Philosophies</a></li><li><a data-goto="statements">Statements</a></li><li><a data-goto="manifesto">Manifesto</a></li><li><a data-goto="neighborhood">Neighborhood</a></li><li><a data-goto="directory">Directory</a></li><li><a data-goto="connect">Connect</a></li><li><a href="templates.html">Website Templates</a></li></ul></nav>
   </div>
 </header>
+<div id="ambient" aria-hidden="true"></div>
+<div id="dust" aria-hidden="true"></div>
+<button id="light-sphere" type="button" aria-label="Tap to change the lighting angle"><span class="sphere-label" id="sphereLabel">light · dawn</span></button>
 <div id="hud" class="float-panel">
   <div class="hud-label">Canvas position</div>
   <div class="hud-name"><span id="hudName">Home</span><span class="n" id="hudNum">01 / 09</span></div>
@@ -1178,7 +1249,7 @@ nav a.active::before{transform:scale(1);opacity:1}
   <div class="mm-node" data-id="hero" data-goto="hero"></div><div class="mm-node" data-id="welcome" data-goto="welcome"></div><div class="mm-node" data-id="start" data-goto="start"></div><div class="mm-node" data-id="philosophies" data-goto="philosophies"></div><div class="mm-node" data-id="statements" data-goto="statements"></div><div class="mm-node" data-id="manifesto" data-goto="manifesto"></div><div class="mm-node" data-id="neighborhood" data-goto="neighborhood"></div><div class="mm-node" data-id="directory" data-goto="directory"></div><div class="mm-node" data-id="connect" data-goto="connect"></div>
   <div class="panel-resize" aria-hidden="true"></div>
 </div>
-<div class="hint" id="hint"><span>scroll / drag to pan · drag bars · scale corners</span><i>↓</i></div>
+<div class="hint" id="hint"><span>scroll / drag to pan · drag bars · scale corners · tap the sphere, change the light</span><i>↓</i></div>
 <div id="mp-cursor" aria-hidden="true">
   <svg width="20" height="20" viewBox="0 0 20 20"><path d="M2 2 L2 15 L6 11 L9 17.5 L11.2 16.4 L8.2 10 L14 10 Z" fill="#2f6bff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
   <span class="tag">guest</span>
@@ -1259,15 +1330,28 @@ function camCenterFor(id){
   };
 }
 
-function animateCam(tx, ty, dur){
+const NODE_FX = ['zoom','rise','sweep','fade','tilt','drift','glass','dust','iris'];
+const NODE_EASE = [
+  p => 1 - Math.pow(1 - p, 4),
+  p => 1 - Math.pow(1 - p, 3),
+  p => p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2,
+  p => p*p*(3 - 2*p),
+  p => 1 - Math.pow(1 - p, 5),
+  p => Math.sin(p * Math.PI / 2),
+  p => 1 - Math.pow(1 - p, 2),
+  p => p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2,
+  p => 1 - Math.pow(1 - p, 6)
+];
+function animateCam(tx, ty, dur, ease){
   dur = (typeof dur === 'number') ? dur : 420;
+  ease = ease || (p => 1 - Math.pow(1 - p, 3));
   if (camRaf) cancelAnimationFrame(camRaf);
   const sx = camU.x, sy = camU.y;
   const t0 = performance.now();
 
   function step(now){
     const p = Math.min((now - t0) / dur, 1);
-    const e = 1 - Math.pow(1 - p, 3);   // ease-out cubic — snappy
+    const e = ease(p);   // per-node cinematic easing
     camU.x = sx + (tx - sx) * e;
     camU.y = sy + (ty - sy) * e;
     applyCam();
@@ -1340,7 +1424,15 @@ function goTo(i){
   i = ((i % NODES.length) + NODES.length) % NODES.length;
   currentIndex = i;
   const t = camCenterFor(NODES[i].id);
-  animateCam(t.x, t.y);
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  animateCam(t.x, t.y, reduced ? 60 : 760, NODE_EASE[i % NODE_EASE.length]);
+  if (!reduced && !isMobile() && winEls[NODES[i].id]){
+    const el = winEls[NODES[i].id];
+    NODE_FX.forEach(f => el.classList.remove('arrive-' + f));
+    void el.offsetWidth;
+    el.classList.add('arrive-' + NODE_FX[i % NODE_FX.length]);
+    setTimeout(() => el.classList.remove('arrive-' + NODE_FX[i % NODE_FX.length]), 1300);
+  }
   updateUI();
 }
 function next(){ goTo(currentIndex + 1); }
@@ -1968,6 +2060,40 @@ applyCam();
 updateMinimap();
 updateMinimapView();
 updateUI();
+
+/* ============================================================
+   LIGHT SPHERE — tap cycles the lighting angle; sphere,
+   ambient gradients, fluid grid, dust and window shadows relight
+   ============================================================ */
+const LIGHTS = [
+  { name:'dawn',    lx:'30%', ly:'25%', angle:'135deg', sx:'18px',  sy:'26px' },
+  { name:'noon',    lx:'50%', ly:'12%', angle:'180deg', sx:'0px',   sy:'34px' },
+  { name:'dusk',    lx:'72%', ly:'28%', angle:'225deg', sx:'-18px', sy:'26px' },
+  { name:'ember',   lx:'80%', ly:'62%', angle:'270deg', sx:'-26px', sy:'6px' },
+  { name:'midnight',lx:'50%', ly:'85%', angle:'0deg',   sx:'0px',   sy:'-22px' },
+  { name:'frost',   lx:'18%', ly:'60%', angle:'90deg',  sx:'26px',  sy:'6px' }
+];
+let lightIndex = 0;
+const sphere = document.getElementById('light-sphere');
+const sphereLabel = document.getElementById('sphereLabel');
+function applyLight(i){
+  const L = LIGHTS[i % LIGHTS.length];
+  const root = document.documentElement.style;
+  root.setProperty('--lx', L.lx);
+  root.setProperty('--ly', L.ly);
+  root.setProperty('--light-angle', L.angle);
+  root.setProperty('--shadow-x', L.sx);
+  root.setProperty('--shadow-y', L.sy);
+  if (sphereLabel) sphereLabel.textContent = 'light · ' + L.name;
+  if (sphere) sphere.setAttribute('aria-label', 'Lighting: ' + L.name + '. Tap to change the lighting angle');
+  try { localStorage.setItem('artistso-light', String(i % LIGHTS.length)); } catch (e) {}
+}
+try {
+  const saved = parseInt(localStorage.getItem('artistso-light') || '0', 10);
+  if (!isNaN(saved)) lightIndex = saved % LIGHTS.length;
+} catch (e) {}
+applyLight(lightIndex);
+if (sphere) sphere.addEventListener('click', () => { lightIndex = (lightIndex + 1) % LIGHTS.length; applyLight(lightIndex); });
 </script>
 </body>
 </html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="pink">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Website Templates — artistso.com · Steven Owens</title>
+    <meta name="description" content="Free website templates I produced myself through artificial intelligence, using psychology, philosophy, and mathematics — take them, they are yours to build on." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{--pink:#ff4d9d;--pink2:#ff8ec7;--blue:#2f6bff;--blue2:#6ea8ff;--green:#00e57a;--green2:#7dffb8;--ink:#14142b;--muted:#5e5e7e;--paper:#fbf8ff;--line:rgba(47,107,255,.18);--accent:#db2777}
+      @media(prefers-color-scheme:dark){:root{--ink:#f4f1ff;--muted:#b9b4d6;--paper:#0d0d20;--line:rgba(110,168,255,.25)}}
+      *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;
+        background-image:radial-gradient(800px 500px at 12% 0%,rgba(255,77,157,.16),transparent 60%),radial-gradient(800px 500px at 88% 20%,rgba(47,107,255,.16),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(0,229,122,.12),transparent 60%)}
+      h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.08;letter-spacing:-.02em}
+      .wrap{max-width:1060px;margin:0 auto;padding:24px 22px 80px}
+      .crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--blue)}
+      .tag{display:inline-flex;gap:10px;align-items:center;font-family:'Space Grotesk',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--blue)}
+      .tag::before{content:'';width:22px;height:2px;background:linear-gradient(90deg,var(--pink),var(--green))}
+      h1{font-size:clamp(2.2rem,6vw,4rem);margin:14px 0}
+      h1 em{font-style:normal;background:linear-gradient(100deg,var(--pink),var(--blue) 55%,var(--green));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      .lede{color:var(--muted);font-weight:300;font-size:1.08rem;max-width:720px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:36px 0}
+      .card{border:2px solid transparent;border-radius:22px;padding:26px;background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(120deg,var(--pink),var(--blue),var(--green)) border-box;backdrop-filter:blur(8px)}
+      .card h3{margin:.2em 0 .5em}.card p{color:var(--muted);font-weight:300}
+      .btn{display:inline-flex;padding:12px 24px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-weight:600;text-decoration:none;margin:6px 8px 6px 0}
+      .btn-primary{color:#0b0b1d;background:linear-gradient(120deg,var(--pink2),var(--green2))}
+      .btn-ghost{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.08)}
+      .note{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+      .note p{color:var(--muted);font-weight:300}
+      footer{margin-top:50px;color:var(--muted);font-weight:300}
+      @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    </style>
+    <!-- build:head — written by tools/build_site.py; do not hand-edit -->
+    <style id="nav-organic-gallery">
+    /* Organic nav upgrade 2026-11-26: artwork — gallery. CSS only; links and breadcrumbs unchanged. */
+    .pagenav{padding-bottom:15px;}
+    .pagenav::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:14px;background:url("%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='16'%20viewBox='0%200%20120%2016'%3E%3Crect%20x='6'%20y='4'%20width='20'%20height='9'%20rx='1.5'%20fill='none'%20stroke='%23db2777'%20stroke-width='1.3'/%3E%3Crect%20x='36'%20y='3'%20width='22'%20height='11'%20rx='1.5'%20fill='none'%20stroke='%23f472b6'%20stroke-width='1.3'/%3E%3Crect%20x='68'%20y='5'%20width='18'%20height='8'%20rx='1.5'%20fill='none'%20stroke='%23db2777'%20stroke-width='1.3'/%3E%3Crect%20x='96'%20y='3'%20width='20'%20height='11'%20rx='1.5'%20fill='none'%20stroke='%23f472b6'%20stroke-width='1.3'/%3E%3C/svg%3E") repeat-x left center;background-size:120px 14px;pointer-events:none;}
+    .pagenav{position:sticky;}
+    .pnav{border-radius:3px;transition:background .18s ease,color .18s ease;}
+    .crumbs .sep{color:var(--accent);font-weight:700;}
+    </style>
+    <style id="chrome-a11y">
+    /* Skip link + focus ring. Written by tools/build_site.py — do not hand-edit. */
+    .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;border-radius:0 0 6px 0;text-decoration:none;}
+    .skip:focus{left:0;}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+    
+    /* Findable nav (2026-12-14, Steven: "I have no idea where anything is").
+       The old one-row sideways scroll hid most links off-screen on a phone and
+       Blog was not in the chain at all. Now: every link wraps into view, the
+       first eight (Home, Blog, Story, Projects, Apps, Physics, Artwork,
+       Connect) are bold primary doors, tap targets are bigger, and the bar is
+       not sticky so it never eats the screen while reading. */
+    .pagenav{position:static !important;}
+    .pagenav-inner{flex-wrap:wrap;overflow:visible;gap:6px;padding-top:12px;padding-bottom:12px;}
+    .pagenav-inner .pnav{flex:0 1 auto;font-size:14px;padding:10px 14px;border:1px solid var(--line);}
+    .pagenav-inner .pnav-primary{font-weight:700;color:var(--ink);border-color:var(--accent);}
+    .pagenav-inner .pnav[aria-current="page"]{background:var(--accent);color:#fff;}
+    .crumbs{font-size:14px;padding:8px 24px;max-width:1060px;margin:0 auto;}
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23db2777'/%3E%3Ccircle%20cx='28'%20cy='32'%20r='13'%20fill='none'%20stroke='%23fff'%20stroke-width='6'/%3E%3Ccircle%20cx='48'%20cy='42'%20r='5'%20fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="canonical" href="https://artistso.com/templates.html" />
+    <meta name="theme-color" content="#fff5f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#170d12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="artistso.com" />
+    <meta property="og:title" content="Website Templates — artistso.com · Steven Owens" />
+    <meta property="og:description" content="Free website templates I produced myself through artificial intelligence, using psychology, philosophy, and mathematics — take them, they are yours to build on." />
+    <meta property="og:url" content="https://artistso.com/templates.html" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Website Templates — artistso.com · Steven Owens" />
+    <meta name="twitter:description" content="Free website templates I produced myself through artificial intelligence, using psychology, philosophy, and mathematics — take them, they are yours to build on." />
+    <!-- /build:head -->
+  </head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+<main id="main-content" class="wrap">
+  <div class="crumbs"><a href="/">Home</a> <span class="sep">›</span> Website Templates</div>
+    <nav class="pagenav" aria-label="Pages">
+      <div class="pagenav-inner">
+        <a class="pnav pnav-primary" href="https://artistso.com/">Home</a>
+        <a class="pnav pnav-primary" href="blog.html">Blog</a>
+        <a class="pnav pnav-primary" href="https://story.artistso.com/">Story &amp; writing</a>
+        <a class="pnav pnav-primary" href="projects.html">Projects</a>
+        <a class="pnav pnav-primary" href="https://apps.artistso.com/">Apps &amp; code</a>
+        <a class="pnav pnav-primary" href="https://physics.artistso.com/">Physics &amp; maths</a>
+        <a class="pnav pnav-primary" href="artwork.html">Artwork</a>
+        <a class="pnav pnav-primary" href="connect.html">Connect</a>
+        <a class="pnav" href="career.html">Career &amp; trades</a>
+        <a class="pnav" href="bench.html">The bench</a>
+        <a class="pnav" href="https://ledger.artistso.com/">Analytical Ledger</a>
+        <a class="pnav" href="https://principalia.artistso.com/">Principalia</a>
+        <a class="pnav" href="pie.html">It&#x27;s a Pi-E Life</a>
+        <a class="pnav" href="letter.html">The Letter</a>
+        <a class="pnav" href="shop.html">Shop &amp; free</a>
+        <a class="pnav" href="templates.html" aria-current="page">Website Templates</a>
+        <a class="pnav" href="affiliates.html">Affiliates &amp; referrals</a>
+        <a class="pnav" href="https://work.artistso.com/">Work &amp; links</a>
+        <a class="pnav" href="facebook.html">Facebook</a>
+        <a class="pnav" href="twitch.html">Twitch</a>
+        <a class="pnav" href="kick.html">Kick</a>
+        <a class="pnav" href="reddit.html">Reddit</a>
+        <a class="pnav" href="youtube.html">YouTube</a>
+        <a class="pnav" href="xpage.html">X</a>
+        <a class="pnav" href="gsite.html">Google Site</a>
+        <a class="pnav" href="calendar.html">Calendar</a>
+        <a class="pnav" href="github.html">GitHub</a>
+        <a class="pnav" href="docs.html">Docs</a>
+        <a class="pnav" href="notebooks.html">NotebookLM</a>
+        <a class="pnav" href="reviews.html">Movie reviews</a>
+        <a class="pnav" href="jokes.html">Jokes &amp; philosophies</a>
+        <a class="pnav" href="muse-meta.html">Muse &amp; Meta</a>
+        <a class="pnav" href="partners.html">Working papers</a>
+        <a class="pnav" href="wiki.html">Wiki</a>
+        <a class="pnav" href="forum.html">Forum</a>
+      </div>
+    </nav>
+  <div class="tag">Free · mine · yours now</div>
+  <h1>Website <em>Templates</em></h1>
+  <p class="lede">On this page I will be giving away free website templates that I have produced myself through artificial intelligence using psychology, philosophy, and mathematics. I built them the way I build everything — framework first, then the fluid parts, then my own words in my own voice. Take one. Put your words in it. Make it yours.</p>
+  <p class="lede">Psychology is how the eye lands and where the hand wants to go. Philosophy is what the page believes before it says anything. Mathematics is the grid underneath — the ratios, the spacing, the transitions timed like music. That is the whole recipe, and I am not keeping it to myself.</p>
+
+  <div class="grid">
+    <article class="card">
+      <div class="tag">Template 01 · free</div>
+      <h3>The Infinite Canvas</h3>
+      <p>My cinematic homepage design: floating windows on an endless canvas, drag them, scale the corners, a minimap and a position readout, an intro that zooms you into the world. Pink, blue, and green prismatic light on dark cosmic glass. On a phone it stops being a canvas and just scrolls, plain and honest, so nobody gets trapped.</p>
+      <p>One single HTML file. No build step, no framework, nothing to install. The words inside are marked as editable slots with my own statements kept in as the example — search the file for EDIT and replace them with yours.</p>
+      <a class="btn btn-primary" href="templates/infinite-canvas.html" download>Download the template ↓</a>
+      <a class="btn btn-ghost" href="templates/infinite-canvas.html">Preview it live →</a>
+    </article>
+    <article class="card">
+      <div class="tag">How I make them</div>
+      <h3>Framework first</h3>
+      <p>I do not start from a blank binary and I do not start from boilerplate. I lay the framework out first so the back-and-forth becomes advanced features instead of constant tweaking of basics. Then I work the transitions until moving through the page feels cinematic — each block node with its own way of arriving, all of it retaining one core essence and theme.</p>
+      <p>Between the nodes: a separated grid with fluid animation running through it, window blurring, ambient effects, hazy frosted glass, and a dusty sweeping light over the whole thing. That is the texture I am after.</p>
+    </article>
+    <article class="card">
+      <div class="tag">The terms</div>
+      <h3>Free means free</h3>
+      <p>Use it for your site, your project, your company. Change every word, change every color, tear the windows out and keep the grid. If it helps you build the thing you have been meaning to build, it did its job. A credit back to artistso.com is appreciated, never required.</p>
+      <p>More templates land here as I produce them. This page is the shelf.</p>
+    </article>
+  </div>
+
+  <div class="note">
+    <h3>Putting your words in</h3>
+    <p>Open the downloaded file in any text editor. Every slot I left for you is marked EDIT in plain sight — your name, your headline, your statements, your links. The statements in there now are mine: the Ultramile, funny versus hilarious, needs over wants, every language is cartography. They are the example, not the requirement. Your stuff should be verbatim of who you are, first person, always. It sounds weird any other way.</p>
+    <p><a href="/">See it running as my homepage →</a> · <a href="blog.html">My blog, newest first →</a> · <a href="connect.html">Work with me →</a></p>
+  </div>
+
+  <footer>Built by me, with Atlas — my assistant and collaborator in building this site. Our website. Washington.</footer>
+</main>
+</body>
+</html>

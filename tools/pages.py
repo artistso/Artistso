@@ -37,6 +37,7 @@ NAV = [
     ("It's a Pi-E Life", "/pie.html"),
     ("The Letter", "/letter.html"),
     ("Shop & free", "/shop.html"),
+    ("Website Templates", "/templates.html"),
     ("Affiliates & referrals", "/affiliates.html"),
     ("Work & links", "https://work.artistso.com/"),
     ("Facebook", "/facebook.html"),
@@ -77,6 +78,7 @@ SECTIONS = {
     "pie": "/pie.html",
     "letter": "/letter.html",
     "shop": "/shop.html",
+    "templates": "/templates.html",
     "affiliates": "/affiliates.html",
     "work": "https://work.artistso.com/",
     "social": None,          # each social page is its own section
@@ -192,6 +194,10 @@ PAGES = {
     "shop.html": dict(
         section="shop", motif="shelf", theme="pink",
         desc="Shop and free — ebooks and apps I sell directly, and the lot I give away free alongside them. Sales start when a real compiled build exists.",
+    ),
+    "templates.html": dict(
+        section="templates", motif="gallery", theme="pink",
+        desc="Free website templates I produced myself through artificial intelligence, using psychology, philosophy, and mathematics — take them, they are yours to build on.",
     ),
     "affiliates.html": dict(
         section="affiliates", motif="shelf", theme="pink",
