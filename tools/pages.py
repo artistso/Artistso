@@ -38,6 +38,7 @@ NAV = [
     ("The Letter", "/letter.html"),
     ("Shop & free", "/shop.html"),
     ("Website Templates", "/templates.html"),
+    ("Games", "/games.html"),
     ("Affiliates & referrals", "/affiliates.html"),
     ("Work & links", "https://work.artistso.com/"),
     ("Facebook", "/facebook.html"),
@@ -79,6 +80,7 @@ SECTIONS = {
     "letter": "/letter.html",
     "shop": "/shop.html",
     "templates": "/templates.html",
+    "games": "/games.html",
     "affiliates": "/affiliates.html",
     "work": "https://work.artistso.com/",
     "social": None,          # each social page is its own section
@@ -198,6 +200,10 @@ PAGES = {
     "templates.html": dict(
         section="templates", motif="gallery", theme="pink",
         desc="Free website templates I produced myself through artificial intelligence, using psychology, philosophy, and mathematics — take them, they are yours to build on.",
+    ),
+    "games.html": dict(
+        section="games", motif="gallery", theme="pink",
+        desc="My games — The Long Bridge, the yarn adventure, Zero Rings, and the rest of what I built on Google Playground, balls to the wall original.",
     ),
     "affiliates.html": dict(
         section="affiliates", motif="shelf", theme="pink",
