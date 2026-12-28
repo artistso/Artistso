@@ -1,0 +1,178 @@
+{
+  "schema": "plasma.gene/1",
+  "note": "Mirror of the DOM-backed genes in plasma.html (single source: #plasma-fallback articles). Web/APK/launcher consume this shape; runtime state stays separate. Upstream: Blood by Anomaly (MIT), Blood Browser by Context.dev (MIT).",
+  "genes": [
+    {
+      "id": "blood",
+      "kind": "cell",
+      "label": "Blood",
+      "tag": "Gene 00 · Lang",
+      "orbit": {
+        "x": 0,
+        "y": -640,
+        "r": 180
+      },
+      "action": {
+        "type": "url",
+        "target": "https://github.com/anomalyco/blood",
+        "label": "anomalyco/blood"
+      },
+      "children": [
+        "type",
+        "dna",
+        "root"
+      ],
+      "meta": {
+        "status": "established",
+        "caps": [
+          "language",
+          "upstream"
+        ],
+        "color": "rose",
+        "desc": "The upstream systems language by Anomaly, MIT. Small, explicit, built so a whole system fits in one head. Everything on this canvas descends from it."
+      }
+    },
+    {
+      "id": "root",
+      "kind": "cell",
+      "label": "Square → Circle",
+      "tag": "Cell 01 · Web",
+      "orbit": {
+        "x": 0,
+        "y": 0,
+        "r": 215
+      },
+      "action": {
+        "type": "url",
+        "target": "https://github.com/artistso/Plasma-browser",
+        "label": "Plasma-browser"
+      },
+      "children": [
+        "blood",
+        "engine"
+      ],
+      "meta": {
+        "status": "new",
+        "caps": [
+          "browser",
+          "canvas",
+          "drawing"
+        ],
+        "color": "cyan",
+        "desc": "A full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it."
+      }
+    },
+    {
+      "id": "type",
+      "kind": "cell",
+      "label": "bloodtype",
+      "tag": "Cell 02 · Media",
+      "orbit": {
+        "x": -640,
+        "y": -120,
+        "r": 160
+      },
+      "action": {
+        "type": "url",
+        "target": "https://github.com/artistso/bloodtype",
+        "label": "bloodtype"
+      },
+      "children": [
+        "dna"
+      ],
+      "meta": {
+        "status": "new",
+        "caps": [
+          "fork",
+          "language"
+        ],
+        "color": "fuchsia",
+        "desc": "My fork of Blood, the pre-alpha systems language (upstream Anomaly, MIT). Improve it first, make it ours eventually."
+      }
+    },
+    {
+      "id": "dna",
+      "kind": "cell",
+      "label": "Blood-DNA",
+      "tag": "Cell 03 · Engine",
+      "orbit": {
+        "x": 640,
+        "y": -140,
+        "r": 160
+      },
+      "action": {
+        "type": "url",
+        "target": "https://github.com/artistso/Blood-DNA",
+        "label": "Blood-DNA"
+      },
+      "children": [
+        "rna",
+        "engine"
+      ],
+      "meta": {
+        "status": "scaffold",
+        "caps": [
+          "compiler",
+          "android-arm64"
+        ],
+        "color": "emerald",
+        "desc": "DNA generates. My compiler direction for Blood, android-arm64 first — scaffolded, building. Proven so far with upstream Blood 0.0.24: hello runs, android-arm64 hello is a 91 KB executable."
+      }
+    },
+    {
+      "id": "rna",
+      "kind": "cell",
+      "label": "Blood-RNA",
+      "tag": "Cell 04 · Studio",
+      "orbit": {
+        "x": -600,
+        "y": 360,
+        "r": 160
+      },
+      "action": {
+        "type": "url",
+        "target": "https://github.com/artistso/Blood-RNA",
+        "label": "Blood-RNA"
+      },
+      "children": [],
+      "meta": {
+        "status": "scaffold",
+        "caps": [
+          "runtime",
+          "editor",
+          "drawing"
+        ],
+        "color": "violet",
+        "desc": "RNA executes. My transcription and runtime layer — scaffolded, building: editor, runner, drawing space on the back of the canvas."
+      }
+    },
+    {
+      "id": "engine",
+      "kind": "cell",
+      "label": "The Engine",
+      "tag": "Cell 05 · Engine",
+      "orbit": {
+        "x": 600,
+        "y": 350,
+        "r": 170
+      },
+      "action": {
+        "type": "url",
+        "target": "https://bloodbrowser.context.dev/",
+        "label": "bloodbrowser.context.dev"
+      },
+      "children": [],
+      "meta": {
+        "status": "established",
+        "caps": [
+          "engine",
+          "html",
+          "css",
+          "javascript"
+        ],
+        "color": "amber",
+        "desc": "The headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it."
+      }
+    }
+  ]
+}

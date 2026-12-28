@@ -495,16 +495,28 @@ body.palette-open #palette{display:flex}
   font-family:var(--mono);font-size:10px;color:var(--muted);
 }
 
-/* No-JS fallback: static Cell list (also the SEO-readable copy) */
-.noscript-cells{
+/* DOM-backed genes: static fallback is the single gene source.
+   Visible without JS; runtime hides it after hydration. */
+#plasma-fallback{
   position:fixed;inset:0;z-index:50;overflow:auto;
   background:var(--cyto);padding:180px 24px 48px;
 }
-.noscript-cells h2{font-family:var(--display);font-size:20px;text-transform:uppercase;margin-bottom:14px}
-.noscript-cells ul{list-style:none;max-width:640px}
-.noscript-cells li{margin-bottom:16px;color:var(--muted);line-height:1.55;font-size:14px}
-.noscript-cells b{color:var(--ink)}
-.noscript-cells a{color:var(--cyan)}
+html.plasma-ready #plasma-fallback{display:none}
+#plasma-fallback h2{font-family:var(--display);font-size:20px;text-transform:uppercase;margin-bottom:14px}
+#plasma-fallback .gene{max-width:640px;margin-bottom:16px;color:var(--muted);line-height:1.55;font-size:14px}
+#plasma-fallback .gene h3{color:var(--ink);font-size:15px}
+#plasma-fallback .gene a{color:var(--cyan)}
+#plasma-fallback figure{max-width:640px;margin:28px 0}
+#plasma-fallback figure img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+#plasma-fallback figcaption{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.55}
+#dedication{
+  position:fixed;left:20px;bottom:86px;z-index:14;width:190px;
+  pointer-events:none;opacity:.92;
+}
+#dedication img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+#dedication figcaption{margin-top:5px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+html.perf-coarse #dedication{display:none}
+@media (max-width:760px){#dedication{display:none}}
 
 /* Coarse-pointer perf profile (touch devices): synapse wires stay
    visible — they are the visual identity — only their pulse animation
@@ -603,9 +615,11 @@ html.perf-coarse #minimap{
     <meta property="og:title" content="Plasma Browser — artistso.com · Steven Owens" />
     <meta property="og:description" content="Plasma Browser — my infinite canvas testbed. Every page is a Cell. Built on a fork of Blood; Blood-DNA and Blood-RNA are scaffolds, not finished products." />
     <meta property="og:url" content="https://artistso.com/plasma.html" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://artistso.com/plasma-key-art.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Plasma Browser — artistso.com · Steven Owens" />
     <meta name="twitter:description" content="Plasma Browser — my infinite canvas testbed. Every page is a Cell. Built on a fork of Blood; Blood-DNA and Blood-RNA are scaffolds, not finished products." />
+    <meta name="twitter:image" content="https://artistso.com/plasma-key-art.jpg" />
     <!-- /build:head -->
   </head>
 <body>
@@ -659,23 +673,52 @@ html.perf-coarse #minimap{
   <p class="crumbs"><a href="/">Home</a><span class="sep">›</span>Plasma Browser</p>
   <div class="k">ARTISTSO.COM · BLOOD → PLASMA</div>
   <h1>Plasma<br><span>Browser</span></h1>
-  <p class="lede">I'm Steven Owens. I forked Blood into bloodtype and I'm scaffolding Blood-DNA and Blood-RNA around it, then turned the browser written in Blood into this: an infinite circular canvas where every page is a Cell.</p>
+  <p class="lede">I'm Steven Owens. I forked Blood into bloodtype and I'm scaffolding Blood-DNA and Blood-RNA around it, then turned the browser written in Blood into this: an infinite circular canvas where every page is a Cell. Long-run direction, conjecture: the Plasma Infinity Engine under it all.</p>
 </header>
 
 <main id="main-content" tabindex="-1">
-  <noscript>
-    <div class="noscript-cells">
+  <section id="plasma-fallback" aria-label="Plasma Cells">
       <h2>The Cells</h2>
-      <ul>
-        <li><b>Blood</b> — the upstream systems language by Anomaly, MIT. Small, explicit, built so a whole system fits in one head. Everything on this canvas descends from it. <a href="https://github.com/anomalyco/blood">anomalyco/blood</a></li>
-        <li><b>Square → Circle</b> — a full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it. <a href="https://github.com/artistso/Plasma-browser">Plasma-browser</a></li>
-        <li><b>bloodtype</b> — my fork of Blood, the pre-alpha systems language (upstream Anomaly, MIT). Improve it first, make it ours eventually. <a href="https://github.com/artistso/bloodtype">bloodtype</a></li>
-        <li><b>Blood-DNA</b> — DNA generates. My compiler direction for Blood, android-arm64 first — scaffolded, building. Proven so far with upstream Blood 0.0.24: hello runs, android-arm64 hello is a 91 KB executable. <a href="https://github.com/artistso/Blood-DNA">Blood-DNA</a></li>
-        <li><b>Blood-RNA</b> — RNA executes. My transcription and runtime layer — scaffolded, building: editor, runner, drawing space on the back of the canvas. <a href="https://github.com/artistso/Blood-RNA">Blood-RNA</a></li>
-        <li><b>The Engine</b> — the headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it. <a href="https://bloodbrowser.context.dev/">bloodbrowser.context.dev</a></li>
-      </ul>
-    </div>
-  </noscript>
+      <article class="gene" data-id="blood" data-x="0" data-y="-640" data-d="360" data-c="rose" data-tag="Gene 00 · Lang" data-caps="language,upstream" data-status="established" data-links="type,dna,root" data-link-label="anomalyco/blood">
+        <h3>Blood</h3>
+        <p>The upstream systems language by Anomaly, MIT. Small, explicit, built so a whole system fits in one head. Everything on this canvas descends from it.</p>
+        <a href="https://github.com/anomalyco/blood">anomalyco/blood</a>
+      </article>
+      <article class="gene" data-id="root" data-x="0" data-y="0" data-d="430" data-c="cyan" data-tag="Cell 01 · Web" data-caps="browser,canvas,drawing" data-status="new" data-links="blood,engine" data-link-label="Plasma-browser">
+        <h3>Square → Circle</h3>
+        <p>A full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it.</p>
+        <a href="https://github.com/artistso/Plasma-browser">Plasma-browser</a>
+      </article>
+      <article class="gene" data-id="type" data-x="-640" data-y="-120" data-d="320" data-c="fuchsia" data-tag="Cell 02 · Media" data-caps="fork,language" data-status="new" data-links="dna" data-link-label="bloodtype">
+        <h3>bloodtype</h3>
+        <p>My fork of Blood, the pre-alpha systems language (upstream Anomaly, MIT). Improve it first, make it ours eventually.</p>
+        <a href="https://github.com/artistso/bloodtype">bloodtype</a>
+      </article>
+      <article class="gene" data-id="dna" data-x="640" data-y="-140" data-d="320" data-c="emerald" data-tag="Cell 03 · Engine" data-caps="compiler,android-arm64" data-status="scaffold" data-links="rna,engine" data-link-label="Blood-DNA">
+        <h3>Blood-DNA</h3>
+        <p>DNA generates. My compiler direction for Blood, android-arm64 first — scaffolded, building. Proven so far with upstream Blood 0.0.24: hello runs, android-arm64 hello is a 91 KB executable.</p>
+        <a href="https://github.com/artistso/Blood-DNA">Blood-DNA</a>
+      </article>
+      <article class="gene" data-id="rna" data-x="-600" data-y="360" data-d="320" data-c="violet" data-tag="Cell 04 · Studio" data-caps="runtime,editor,drawing" data-status="scaffold" data-links="" data-link-label="Blood-RNA">
+        <h3>Blood-RNA</h3>
+        <p>RNA executes. My transcription and runtime layer — scaffolded, building: editor, runner, drawing space on the back of the canvas.</p>
+        <a href="https://github.com/artistso/Blood-RNA">Blood-RNA</a>
+      </article>
+      <article class="gene" data-id="engine" data-x="600" data-y="350" data-d="340" data-c="amber" data-tag="Cell 05 · Engine" data-caps="engine,html,css,javascript" data-status="established" data-links="" data-link-label="bloodbrowser.context.dev">
+        <h3>The Engine</h3>
+        <p>The headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it.</p>
+        <a href="https://bloodbrowser.context.dev/">bloodbrowser.context.dev</a>
+      </article>
+      <figure>
+        <img src="sunshine-universe.jpg" alt="Sunshine curled golden in one glowing Cell, the Universe violet and galaxy-stretched in another, synapse wires between them" width="900" height="507">
+        <figcaption>For SonShine and The Universe. My cats, my children. Everything here builds on itself in their regard.</figcaption>
+      </figure>
+  </section>
+
+  <figure id="dedication">
+    <img src="sunshine-universe.jpg" alt="SonShine and The Universe in their Cells" width="900" height="507">
+    <figcaption>SONSHINE · THE UNIVERSE</figcaption>
+  </figure>
 
   <div id="world">
     <canvas id="plasma" aria-hidden="true"></canvas>
@@ -847,56 +890,21 @@ html.perf-coarse #minimap{
     amber: '#f59e0b',
   };
 
-  const GENES = [
-    {
-      id: 'blood', x: 0, y: -640, d: 360, c: 'rose',
-      tag: 'Gene 00 · Lang', h: 'Blood',
-      p: 'The upstream systems language by Anomaly, MIT. Small, explicit, built so a whole system fits in one head. Everything on this canvas descends from it.',
-      link: ['anomalyco/blood', 'https://github.com/anomalyco/blood'],
-      caps: ['language', 'upstream'], status: 'established',
-      links: ['type', 'dna', 'root'],
-    },
-    {
-      id: 'root', x: 0, y: 0, d: 430, c: 'cyan',
-      tag: 'Cell 01 · Web', h: 'Square → Circle',
-      p: 'A full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it.',
-      link: ['Plasma-browser', 'https://github.com/artistso/Plasma-browser'],
-      caps: ['browser', 'canvas', 'drawing'], status: 'new',
-      links: ['blood', 'engine'],
-    },
-    {
-      id: 'type', x: -640, y: -120, d: 320, c: 'fuchsia',
-      tag: 'Cell 02 · Media', h: 'bloodtype',
-      p: 'My fork of Blood, the pre-alpha systems language (upstream Anomaly, MIT). Improve it first, make it ours eventually.',
-      link: ['bloodtype', 'https://github.com/artistso/bloodtype'],
-      caps: ['fork', 'language'], status: 'new',
-      links: ['dna'],
-    },
-    {
-      id: 'dna', x: 640, y: -140, d: 320, c: 'emerald',
-      tag: 'Cell 03 · Engine', h: 'Blood-DNA',
-      p: 'DNA generates. My compiler direction for Blood, android-arm64 first — scaffolded, building. Proven so far with upstream Blood 0.0.24: hello runs, android-arm64 hello is a 91 KB executable.',
-      link: ['Blood-DNA', 'https://github.com/artistso/Blood-DNA'],
-      caps: ['compiler', 'android-arm64'], status: 'scaffold',
-      links: ['rna', 'engine'],
-    },
-    {
-      id: 'rna', x: -600, y: 360, d: 320, c: 'violet',
-      tag: 'Cell 04 · Studio', h: 'Blood-RNA',
-      p: 'RNA executes. My transcription and runtime layer — scaffolded, building: editor, runner, drawing space on the back of the canvas.',
-      link: ['Blood-RNA', 'https://github.com/artistso/Blood-RNA'],
-      caps: ['runtime', 'editor', 'drawing'], status: 'scaffold',
-      links: [],
-    },
-    {
-      id: 'engine', x: 600, y: 350, d: 340, c: 'amber',
-      tag: 'Cell 05 · Engine', h: 'The Engine',
-      p: 'The headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it.',
-      link: ['bloodbrowser.context.dev', 'https://bloodbrowser.context.dev/'],
-      caps: ['engine', 'html', 'css', 'javascript'], status: 'established',
-      links: [],
-    },
-  ];
+  /* Single source: the static fallback articles above. Runtime reads
+     the DOM; no second gene list to drift. plasma.genes.json mirrors
+     this data in plasma.gene/1 shape for APK/launcher hosts. */
+  const GENES = [...document.querySelectorAll('#plasma-fallback .gene')].map((el) => ({
+    id: el.dataset.id,
+    x: Number(el.dataset.x), y: Number(el.dataset.y), d: Number(el.dataset.d),
+    c: el.dataset.c, tag: el.dataset.tag,
+    h: el.querySelector('h3').textContent.trim(),
+    p: el.querySelector('p').textContent.trim(),
+    link: [el.dataset.linkLabel, el.querySelector('a').href],
+    caps: el.dataset.caps ? el.dataset.caps.split(',') : [],
+    status: el.dataset.status || 'new',
+    links: el.dataset.links ? el.dataset.links.split(',') : [],
+  }));
+  document.documentElement.classList.add('plasma-ready');
 
   /* Snapshot defaults before restoring user layout. */
   const DEFAULTS = GENES.map((g) => ({ id: g.id, x: g.x, y: g.y, d: g.d }));

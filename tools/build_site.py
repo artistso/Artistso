@@ -461,10 +461,20 @@ def head_meta(rel: str, rec: dict, title: str, desc: str) -> list:
         f'<meta property="og:title" content="{t}" />',
         f'<meta property="og:description" content="{d}" />',
         f'<meta property="og:url" content="{url}" />',
-        '<meta name="twitter:card" content="summary" />',
+    ]
+    image = rec.get("image")
+    if image:
+        tags.append(f'<meta property="og:image" content="{esc(image)}" />')
+    tags.append(
+        '<meta name="twitter:card" content="summary_large_image" />'
+        if image else '<meta name="twitter:card" content="summary" />'
+    )
+    tags += [
         f'<meta name="twitter:title" content="{t}" />',
         f'<meta name="twitter:description" content="{d}" />',
     ]
+    if image:
+        tags.append(f'<meta name="twitter:image" content="{esc(image)}" />')
     if rec.get("noindex"):
         tags.append('<meta name="robots" content="noindex, follow" />')
     return tags
