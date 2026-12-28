@@ -213,7 +213,7 @@ PAGES = {
     ),
     "plasma.html": dict(
         section="plasma", motif="circuit", theme="purple",
-        desc="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA.",
+        desc="Plasma Browser — my infinite canvas testbed. Every page is a Cell. Built on a fork of Blood; Blood-DNA and Blood-RNA are scaffolds, not finished products.",
     ),
     "affiliates.html": dict(
         section="affiliates", motif="shelf", theme="pink",

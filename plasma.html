@@ -4,54 +4,568 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Plasma Browser — artistso.com · Steven Owens</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <meta name="description" content="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA." />
+    <meta name="description" content="Plasma Browser — my infinite canvas testbed. Every page is a Cell. Built on a fork of Blood; Blood-DNA and Blood-RNA are scaffolds, not finished products." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--cyto:#07060F;--cyan:#22d3ee;--magenta:#f0f;--amber:#f59e0b;--emerald:#10b981;--violet:#8b5cf6;--ink:#f4f2ff;--muted:#a7a3c7}
+/* ============================================================
+   PLASMA RUNTIME — tokens
+   ============================================================ */
+:root{
+  --cyto:#07060F;
+  --ink:#f4f2ff;
+  --muted:#a7a3c7;
+  --cyan:#22d3ee;
+  --magenta:#f0f;
+  --amber:#f59e0b;
+  --emerald:#10b981;
+  --violet:#8b5cf6;
+  --rose:#f43f5e;
+  --fuchsia:#e879f9;
+  --line:rgba(167,163,199,.16);
+  --panel:rgba(7,6,15,.88);
+  --mono:'Share Tech Mono',ui-monospace,monospace;
+  --display:Orbitron,system-ui,sans-serif;
+  color-scheme:dark;
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
-body{background:var(--cyto);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#world{position:fixed;inset:0;cursor:grab;touch-action:none;background:
- radial-gradient(700px 500px at 18% 22%,rgba(139,92,246,.20),transparent 60%),
- radial-gradient(800px 560px at 82% 78%,rgba(34,211,238,.14),transparent 60%),
- radial-gradient(500px 400px at 70% 15%,rgba(255,0,255,.10),transparent 60%),var(--cyto)}
+body{
+  background:var(--cyto);color:var(--ink);
+  font-family:Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:rgba(34,211,238,.3)}
+
+/* ============================================================
+   WORLD / PLASMA / STAGE
+   ============================================================ */
+#world{
+  position:fixed;inset:0;z-index:0;
+  cursor:grab;touch-action:none;overflow:hidden;
+  background:
+    radial-gradient(700px 500px at 18% 22%,rgba(139,92,246,.20),transparent 60%),
+    radial-gradient(800px 560px at 82% 78%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(500px 400px at 70% 15%,rgba(255,0,255,.10),transparent 60%),
+    var(--cyto);
+}
 #world:active{cursor:grabbing}
-#stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
-.ring{position:absolute;border:1px solid rgba(167,163,199,.14);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.cell{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:11%;cursor:grab;
- background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.20),rgba(255,255,255,.04) 42%,rgba(0,0,0,.34) 100%);
- border:2px solid var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 16%,transparent),0 24px 70px rgba(0,0,0,.55),inset 0 0 44px color-mix(in srgb,var(--c) 22%,transparent);
- backdrop-filter:blur(3px);transition:box-shadow .25s}
-.cell:hover{box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 24%,transparent),0 28px 80px rgba(0,0,0,.6),inset 0 0 54px color-mix(in srgb,var(--c) 30%,transparent)}
-.cell h2{font-family:Orbitron,sans-serif;font-size:clamp(15px,2.2vw,26px);letter-spacing:.06em;text-transform:uppercase}
-.cell p{color:var(--muted);font-size:clamp(11px,1.25vw,14px);line-height:1.55;margin-top:.55em}
-.cell a{color:var(--c);font-family:'Share Tech Mono',monospace;font-size:12px;margin-top:.8em;text-decoration:none;border:1px solid var(--c);border-radius:999px;padding:.35em .9em}
+body.drawing #world{cursor:crosshair}
+
+#plasma{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:0;opacity:.95;
+  image-rendering:auto;
+}
+
+#stage{
+  position:absolute;left:50%;top:50%;width:0;height:0;
+  transform-origin:0 0;z-index:2;
+  will-change:transform;
+}
+
+#wires{
+  position:absolute;left:-3000px;top:-3000px;
+  width:6000px;height:6000px;
+  overflow:visible;pointer-events:none;z-index:0;
+}
+.wire-base{
+  fill:none;stroke:rgba(167,163,199,.20);stroke-width:1.4;
+}
+.wire-pulse{
+  fill:none;stroke:rgba(34,211,238,.72);
+  stroke-width:1.8;stroke-linecap:round;
+  stroke-dasharray:3 24;
+  animation:wireFlow 4s linear infinite;
+}
+@keyframes wireFlow{to{stroke-dashoffset:-270}}
+
+.ring{
+  position:absolute;left:0;top:0;
+  border:1px solid rgba(167,163,199,.09);
+  border-radius:50%;transform:translate(-50%,-50%);
+  pointer-events:none;z-index:0;
+}
+
+/* ============================================================
+   CELL (a page)
+   ============================================================ */
+.cell{
+  position:absolute;z-index:2;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  border:2px solid var(--c);
+  cursor:grab;
+  user-select:none;-webkit-user-select:none;
+  touch-action:none;
+  container-type:size;
+  will-change:transform;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(255,255,255,.22),rgba(255,255,255,.04) 42%,rgba(0,0,0,.36) 100%);
+  box-shadow:
+    0 0 0 6px rgba(255,255,255,.06),
+    0 24px 70px rgba(0,0,0,.55),
+    inset 0 0 44px rgba(255,255,255,.06);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb,var(--c) 16%,transparent),
+    0 24px 70px rgba(0,0,0,.55),
+    inset 0 0 44px color-mix(in srgb,var(--c) 22%,transparent);
+  /* No backdrop-filter on Cells: large transformed blurred surfaces are
+     the known Android tearing/ghosting suspect on this site. The glass
+     read comes from the radial gradient + inset shadow instead. */
+  transition:box-shadow .25s ease,border-color .25s ease;
+}
+.cell:active{cursor:grabbing}
+.cell::before{
+  content:"";position:absolute;inset:-12px;border-radius:50%;
+  border:1px solid var(--c);opacity:.32;pointer-events:none;
+  animation:breathe 7s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1);opacity:.30}
+  50%{transform:scale(1.055);opacity:.10}
+}
+.cell:hover{
+  box-shadow:
+    0 0 0 9px color-mix(in srgb,var(--c) 24%,transparent),
+    0 28px 80px rgba(0,0,0,.62),
+    inset 0 0 54px color-mix(in srgb,var(--c) 30%,transparent);
+}
+.cell.selected{
+  border-color:#fff;
+  box-shadow:
+    0 0 0 10px color-mix(in srgb,var(--c) 30%,transparent),
+    0 30px 90px rgba(0,0,0,.68),
+    inset 0 0 60px color-mix(in srgb,var(--c) 36%,transparent);
+}
+.cell:focus-visible{
+  outline:2px solid #fff;outline-offset:10px;
+}
+
+.cell-inner{
+  width:100%;height:100%;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:12%;overflow:hidden;
+  pointer-events:none;
+}
+.cell-inner > *{pointer-events:auto}
+
+.cell .tag{
+  font-family:var(--mono);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--c);
+  font-size:10px;
+  font-size:clamp(8px,2.1cqw,11px);
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
+}
+.cell h2{
+  font-family:var(--display);font-weight:700;
+  letter-spacing:.04em;line-height:1.05;text-transform:uppercase;
+  margin-top:.22em;
+  font-size:clamp(15px,2.2vw,26px);
+  font-size:clamp(13px,6.6cqw,26px);
+  text-wrap:balance;
+}
+.cell p{
+  color:var(--muted);line-height:1.5;margin-top:.5em;
+  font-size:clamp(11px,1.25vw,14px);
+  font-size:clamp(10px,3.1cqw,14px);
+  max-width:92%;
+}
+.cell a{
+  display:inline-block;margin-top:.7em;
+  font-family:var(--mono);text-decoration:none;
+  color:var(--c);border:1px solid var(--c);border-radius:999px;
+  padding:.34em .9em;
+  font-size:11px;
+  font-size:clamp(9px,2.6cqw,12px);
+  transition:background .2s ease,color .2s ease;
+  max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
 .cell a:hover{background:var(--c);color:#07060F}
-.cell .tag{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--c);text-transform:uppercase}
-.quad{position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid var(--c);background:rgba(7,6,15,.82);color:var(--c);
- font-family:'Share Tech Mono',monospace;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
-.quad:hover{background:var(--c);color:#07060F}
-header{position:fixed;left:20px;top:18px;z-index:10;pointer-events:none}
-header .k{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.34em;color:var(--cyan)}
-header h1{font-family:Orbitron,sans-serif;font-size:clamp(30px,5vw,58px);font-weight:900;line-height:1;text-transform:uppercase}
-header h1 span{color:transparent;-webkit-text-stroke:1.5px var(--magenta)}
-header p{color:var(--muted);max-width:420px;margin-top:8px;font-size:14px;line-height:1.55}
-#pucks{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;gap:10px}
-.puck{width:58px;height:58px;border-radius:50%;border:2px solid var(--c);color:var(--ink);cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.08em;
- background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(0,0,0,.4));box-shadow:inset 0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
-.puck:hover{background:var(--c);color:#07060F}
-#hint{position:fixed;left:20px;bottom:18px;z-index:10;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted)}
-#draw{position:fixed;inset:0;z-index:5;display:none;touch-action:none}
-body.drawing #draw{display:block}
-body nav.pagenav{position:fixed !important;right:16px;top:16px;z-index:20;width:228px;max-height:52vh;overflow:auto;margin:0 !important;padding:10px !important;border-radius:22px;background:rgba(7,6,15,.88) !important;border:1px solid rgba(34,211,238,.45) !important;box-shadow:0 24px 60px rgba(0,0,0,.6) !important}
-body nav.pagenav .pagenav-inner{display:flex;flex-wrap:wrap;gap:5px}
-body nav.pagenav .pnav{font-size:11px !important;padding:6px 9px !important;background:rgba(255,255,255,.07) !important;color:#f4f2ff !important;border-color:rgba(139,92,246,.5) !important}
-body nav.pagenav .pnav:hover{background:rgba(34,211,238,.25) !important}
-.crumbs{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:8px}
-.crumbs a{color:var(--cyan);text-decoration:none}
-@media(max-width:700px){body nav.pagenav{width:168px;max-height:38vh}}{header p{display:none}.cell p{display:none}}
+
+/* Container-driven detail levels: content adapts to intrinsic cell size */
+@container (max-width:300px){
+  .cell p{display:none}
+}
+@container (max-width:210px){
+  .cell a{display:none}
+  .cell .tag{display:none}
+}
+@container (max-width:165px){
+  .cell h2{font-size:12px;letter-spacing:.02em}
+}
+
+.quad{
+  position:absolute;bottom:-13px;
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--c);
+  background:rgba(7,6,15,.9);color:var(--c);
+  font-family:var(--mono);font-size:15px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:3;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.quad:hover{background:var(--c);color:#07060F;transform:scale(1.1)}
+.quad[data-act="minus"]{left:calc(50% - 34px)}
+.quad[data-act="plus"]{left:calc(50% + 6px)}
+
+/* ============================================================
+   CHROME
+   ============================================================ */
+header{
+  position:fixed;left:20px;top:18px;z-index:15;
+  pointer-events:none;
+}
+header a{pointer-events:auto}
+header .crumbs{
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;
+  color:var(--muted);margin-bottom:10px;
+}
+header .crumbs a{color:var(--cyan);text-decoration:none}
+header .crumbs a:hover{text-decoration:underline}
+header .crumbs .sep{color:var(--magenta);margin:0 .35em}
+header .k{
+  font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--cyan);
+}
+header h1{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(30px,5vw,58px);line-height:.95;
+  text-transform:uppercase;margin-top:4px;
+}
+header h1 span{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--magenta);
+}
+@supports not (-webkit-text-stroke:1px #000){
+  header h1 span{color:var(--magenta)}
+}
+header .lede{
+  color:var(--muted);max-width:420px;margin-top:10px;
+  font-size:14px;line-height:1.55;
+}
+
+/* Nav */
+body nav.pagenav{
+  position:fixed !important;
+  right:16px;top:58px;z-index:30;
+  width:236px;max-height:calc(100vh - 220px);
+  overflow:auto;margin:0 !important;padding:10px !important;
+  border-radius:20px;
+  background:var(--panel) !important;
+  border:1px solid rgba(34,211,238,.42) !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.62) !important;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  scrollbar-width:thin;
+}
+body.nav-closed nav.pagenav{display:none}
+body nav.pagenav .pagenav-inner{
+  display:flex;flex-wrap:wrap;gap:5px;
+}
+body nav.pagenav .pnav{
+  font-family:var(--mono) !important;
+  font-size:11px !important;letter-spacing:.02em;
+  padding:6px 9px !important;
+  background:rgba(255,255,255,.06) !important;
+  color:var(--ink) !important;
+  border:1px solid rgba(139,92,246,.42) !important;
+  border-radius:999px;text-decoration:none;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+body nav.pagenav .pnav:hover{
+  background:rgba(34,211,238,.22) !important;
+  border-color:rgba(34,211,238,.7) !important;
+  transform:none;
+}
+body nav.pagenav .pnav[aria-current="page"]{
+  background:linear-gradient(120deg,rgba(34,211,238,.32),rgba(240,0,255,.28)) !important;
+  border-color:rgba(34,211,238,.8) !important;
+  color:#fff !important;
+}
+
+.nav-toggle{
+  position:fixed;right:16px;top:18px;z-index:31;
+  height:32px;padding:0 12px;border-radius:999px;
+  background:var(--panel);border:1px solid rgba(34,211,238,.45);
+  color:var(--cyan);font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  cursor:pointer;backdrop-filter:blur(8px);
+  transition:background .2s ease,color .2s ease;
+}
+.nav-toggle:hover{background:rgba(34,211,238,.18)}
+.nav-toggle:focus-visible{outline:2px solid #00e57a;outline-offset:2px}
+
+/* Pucks */
+#pucks{
+  position:fixed;right:18px;bottom:18px;z-index:20;
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;
+  max-width:calc(100vw - 36px);
+}
+.puck{
+  width:54px;height:54px;border-radius:50%;
+  border:2px solid var(--c);
+  color:var(--ink);cursor:pointer;
+  font-family:var(--mono);font-size:9px;letter-spacing:.06em;line-height:1.15;
+  text-decoration:none;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(0,0,0,.42));
+  box-shadow:inset 0 0 18px color-mix(in srgb,var(--c) 35%,transparent),0 10px 26px rgba(0,0,0,.45);
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.puck:hover{
+  background:var(--c);color:#07060F;transform:translateY(-2px);
+}
+.puck[aria-pressed="true"]{
+  background:var(--c);color:#07060F;
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent),0 10px 26px rgba(0,0,0,.45);
+}
+
+/* Minimap */
+#minimap{
+  position:fixed;right:18px;bottom:86px;z-index:20;
+  width:180px;height:120px;border-radius:14px;
+  background:rgba(7,6,15,.72);
+  border:1px solid rgba(34,211,238,.28);
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  cursor:crosshair;touch-action:none;
+}
+
+/* Hint + status */
+#hint{
+  position:fixed;left:20px;bottom:18px;z-index:20;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  max-width:46vw;line-height:1.6;pointer-events:none;
+}
+#status{
+  position:fixed;left:20px;bottom:58px;z-index:20;
+  font-family:var(--mono);font-size:11px;color:var(--cyan);
+  opacity:.82;pointer-events:none;
+}
+
+/* Draw canvas */
+#draw{
+  position:fixed;inset:0;z-index:8;
+  width:100%;height:100%;
+  pointer-events:none;touch-action:none;
+}
+body.drawing #draw{pointer-events:auto}
+
+/* Drawbar */
+#drawbar{
+  position:fixed;left:50%;bottom:18px;z-index:40;
+  transform:translateX(-50%);
+  display:none;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:999px;
+  background:var(--panel);
+  border:1px solid rgba(240,0,255,.42);
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);
+  max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;
+}
+body.drawing #drawbar{display:flex}
+.swatches{display:flex;gap:6px}
+.swatch{
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid var(--c);background:var(--c);
+  cursor:pointer;opacity:.55;transition:opacity .2s ease,transform .2s ease;
+}
+.swatch:hover{opacity:.9}
+.swatch.active{opacity:1;transform:scale(1.15);box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+#brush{width:90px;accent-color:var(--magenta)}
+.db{
+  background:rgba(255,255,255,.06);border:1px solid rgba(167,163,199,.25);
+  color:var(--ink);font-family:var(--mono);font-size:11px;
+  padding:6px 10px;border-radius:999px;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease;
+}
+.db:hover{background:rgba(34,211,238,.18);border-color:rgba(34,211,238,.6)}
+.db-primary{border-color:rgba(16,185,129,.6);color:#10b981}
+.db-primary:hover{background:rgba(16,185,129,.22)}
+
+/* Inspector */
+#inspector{
+  position:fixed;left:20px;bottom:84px;z-index:35;
+  width:300px;max-height:46vh;overflow:auto;
+  display:none;padding:16px;border-radius:20px;
+  background:var(--panel);
+  border:1px solid rgba(139,92,246,.42);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);
+  animation:panelIn .25s ease;
+}
+body.has-selection #inspector{display:block}
+@keyframes panelIn{
+  from{opacity:0;transform:translateY(8px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.ins-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ins-tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cyan);
+}
+#ins-title{
+  font-family:var(--display);font-size:20px;line-height:1.1;
+  text-transform:uppercase;margin-top:4px;
+}
+.icon-btn{
+  width:28px;height:28px;border-radius:50%;flex:none;
+  background:rgba(255,255,255,.06);border:1px solid rgba(167,163,199,.3);
+  color:var(--ink);cursor:pointer;font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.icon-btn:hover{background:rgba(255,255,255,.14)}
+.ins-desc{color:var(--muted);font-size:13px;line-height:1.55;margin-top:10px}
+.ins-link{
+  display:inline-block;margin-top:10px;
+  font-family:var(--mono);font-size:11px;color:var(--cyan);
+  text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.5);
+}
+.ins-link:hover{color:#fff}
+.ins-row{
+  display:flex;align-items:center;gap:10px;margin-top:14px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+}
+.ins-row input[type="range"]{flex:1;accent-color:var(--cyan)}
+.ins-row output{min-width:42px;text-align:right;color:var(--ink)}
+.ins-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--muted);
+}
+.ins-meta b{color:var(--ink);font-weight:400}
+.ins-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--c);border:1px solid rgba(255,255,255,.3);
+}
+.ins-actions{display:flex;gap:8px;margin-top:14px}
+.btn{
+  flex:1;padding:8px 10px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(167,163,199,.3);
+  color:var(--ink);font-family:var(--mono);font-size:11px;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease;
+}
+.btn:hover{background:rgba(34,211,238,.18);border-color:rgba(34,211,238,.6)}
+.btn-primary{border-color:rgba(16,185,129,.6);color:#10b981}
+.btn-primary:hover{background:rgba(16,185,129,.22)}
+
+/* Command palette */
+#palette{
+  position:fixed;inset:0;z-index:60;
+  display:none;align-items:flex-start;justify-content:center;
+  padding-top:12vh;
+  background:rgba(7,6,15,.6);
+  backdrop-filter:blur(8px);
+}
+body.palette-open #palette{display:flex}
+.palette-box{
+  width:min(560px,92vw);
+  background:rgba(13,11,26,.97);
+  border:1px solid rgba(34,211,238,.38);
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.75);
+  animation:paletteIn .2s ease;
+}
+@keyframes paletteIn{
+  from{opacity:0;transform:translateY(-10px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+#palette-input{
+  width:100%;padding:16px 18px;
+  background:transparent;border:0;
+  border-bottom:1px solid rgba(167,163,199,.16);
+  color:var(--ink);font-size:16px;font-weight:500;
+  outline:none;
+}
+#palette-list{max-height:52vh;overflow:auto;padding:6px}
+.palette-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;
+}
+.palette-item[aria-selected="true"],
+.palette-item:hover{background:rgba(34,211,238,.14)}
+.pi-label{font-size:14px}
+.pi-hint{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+.palette-empty{padding:18px;color:var(--muted);font-size:13px;text-align:center}
+.palette-foot{
+  padding:8px 14px;border-top:1px solid rgba(167,163,199,.12);
+  font-family:var(--mono);font-size:10px;color:var(--muted);
+}
+
+/* No-JS fallback: static Cell list (also the SEO-readable copy) */
+.noscript-cells{
+  position:fixed;inset:0;z-index:50;overflow:auto;
+  background:var(--cyto);padding:180px 24px 48px;
+}
+.noscript-cells h2{font-family:var(--display);font-size:20px;text-transform:uppercase;margin-bottom:14px}
+.noscript-cells ul{list-style:none;max-width:640px}
+.noscript-cells li{margin-bottom:16px;color:var(--muted);line-height:1.55;font-size:14px}
+.noscript-cells b{color:var(--ink)}
+.noscript-cells a{color:var(--cyan)}
+
+/* Coarse-pointer perf profile (touch devices): synapse wires stay
+   visible — they are the visual identity — only their pulse animation
+   stops. data-perf="low" is set by the runtime after sustained slow
+   frames; the shader then holds a static frame. */
+html.perf-coarse .wire-pulse,
+html[data-perf="low"] .wire-pulse{animation:none}
+html.perf-coarse .cell::before,
+html[data-perf="low"] .cell::before{animation:none}
+html.perf-coarse #inspector,
+html.perf-coarse body nav.pagenav,
+html.perf-coarse #drawbar,
+html.perf-coarse #minimap{
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+
+/* Inspector capability chips */
+.ins-caps{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ins-caps:empty{display:none}
+.ins-caps span{
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+  padding:3px 8px;border-radius:999px;color:var(--cyan);
+  border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:760px){
+  header h1{font-size:34px}
+  header .lede{display:none}
+  header .k{font-size:9px;letter-spacing:.24em}
+  header .crumbs{font-size:10px}
+
+  #minimap{display:none}
+  #hint{display:none}
+  #status{display:none}
+
+  .puck{width:44px;height:44px;font-size:8px}
+  #pucks{gap:6px;bottom:12px;right:12px}
+
+  body nav.pagenav{
+    width:190px;max-height:48vh;top:56px;right:12px;
+  }
+
+  #inspector{
+    left:12px;right:12px;bottom:12px;top:auto;
+    width:auto;max-height:46vh;
+  }
+
+  .cell{backdrop-filter:none;-webkit-backdrop-filter:none}
+  #drawbar{bottom:66px}
+
+  .nav-toggle{right:12px;top:14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cell::before,.wire-pulse{animation:none !important}
+  #inspector,.palette-box{animation:none !important}
+  *{transition-duration:.01ms !important}
+}
 </style>
     <!-- build:head — written by tools/build_site.py; do not hand-edit -->
     <style id="canvas-chrome">
@@ -87,16 +601,16 @@ body nav.pagenav .pnav:hover{background:rgba(34,211,238,.25) !important}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="artistso.com" />
     <meta property="og:title" content="Plasma Browser — artistso.com · Steven Owens" />
-    <meta property="og:description" content="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA." />
+    <meta property="og:description" content="Plasma Browser — my infinite canvas testbed. Every page is a Cell. Built on a fork of Blood; Blood-DNA and Blood-RNA are scaffolds, not finished products." />
     <meta property="og:url" content="https://artistso.com/plasma.html" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Plasma Browser — artistso.com · Steven Owens" />
-    <meta name="twitter:description" content="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA." />
+    <meta name="twitter:description" content="Plasma Browser — my infinite canvas testbed. Every page is a Cell. Built on a fork of Blood; Blood-DNA and Blood-RNA are scaffolds, not finished products." />
     <!-- /build:head -->
   </head>
 <body>
     <a class="skip" href="#main-content">Skip to content</a>
-<main id="main-content">
+
     <nav class="pagenav" aria-label="Pages">
       <div class="pagenav-inner">
         <a class="pnav pnav-primary" href="https://artistso.com/">Home</a>
@@ -138,73 +652,1550 @@ body nav.pagenav .pnav:hover{background:rgba(34,211,238,.25) !important}
         <a class="pnav" href="forum.html">Forum</a>
       </div>
     </nav>
-<div id="world"><div id="stage"></div></div>
-<canvas id="draw"></canvas>
+
+<button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="pages-nav">PAGES ▸</button>
+
 <header>
- <p class="crumbs"><a href="/">Home</a> <span class="sep">›</span> Plasma Browser</p>
- <div class="k">ARTISTSO.COM · BLOOD → PLASMA</div>
- <h1>Plasma<br><span>Browser</span></h1>
- <p>I'm Steven Owens. I forked Blood into bloodtype, built Blood-DNA and Blood-RNA around it, then turned the browser written in Blood into this: an infinite circular canvas where every page is a Cell.</p>
+  <p class="crumbs"><a href="/">Home</a><span class="sep">›</span>Plasma Browser</p>
+  <div class="k">ARTISTSO.COM · BLOOD → PLASMA</div>
+  <h1>Plasma<br><span>Browser</span></h1>
+  <p class="lede">I'm Steven Owens. I forked Blood into bloodtype and I'm scaffolding Blood-DNA and Blood-RNA around it, then turned the browser written in Blood into this: an infinite circular canvas where every page is a Cell.</p>
 </header>
-<div id="pucks">
- <button class="puck" style="--c:var(--cyan)" id="zin">ZOOM+</button>
- <button class="puck" style="--c:var(--violet)" id="drawb">DRAW</button>
- <button class="puck" style="--c:var(--emerald)" id="reset">HOME</button>
- <button class="puck" style="--c:var(--amber)" onclick="location.href='apps.html'">APPS</button>
-</div>
-<div id="hint">drag space to pan · wheel / pinch to zoom · drag a Cell rim to move it · +/− quadrant scales</div>
-<script>
-const cells=[
- {x:0,y:0,d:430,c:'var(--cyan)',tag:'Cell 01 · Web',h:'Square → Circle',p:'A full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it.',a:['github.com/artistso/Plasma-browser','https://github.com/artistso/Plasma-browser']},
- {x:-560,y:-190,d:320,c:'var(--magenta)',tag:'Cell 02 · Media',h:'bloodtype',p:'My fork of Blood, the pre-alpha systems language. Improve it first, make it ours eventually.',a:['bloodtype','https://github.com/artistso/bloodtype']},
- {x:560,y:-210,d:320,c:'var(--emerald)',tag:'Cell 03 · Engine',h:'Blood-DNA',p:'DNA generates. My compiler for Blood, android-arm64 first. Hello already compiles to a 91 KB Android executable.',a:['Blood-DNA','https://github.com/artistso/Blood-DNA']},
- {x:-520,y:300,d:320,c:'var(--violet)',tag:'Cell 04 · Studio',h:'Blood-RNA',p:'RNA executes. The transcription and runtime layer: editor, runner, drawing space on the back of the canvas.',a:['Blood-RNA','https://github.com/artistso/Blood-RNA']},
- {x:540,y:290,d:340,c:'var(--amber)',tag:'Cell 05 · Engine',h:'The Engine',p:'The headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it.',a:['bloodbrowser.context.dev','https://bloodbrowser.context.dev/']},
-];
-const stage=document.getElementById('stage'),world=document.getElementById('world');
-[300,560,840,1140].forEach(d=>{const r=document.createElement('div');r.className='ring';r.style.width=r.style.height=d+'px';stage.appendChild(r)});
-let pan={x:0,y:0},zoom=Math.min(1,innerWidth/1500);
-function view(){stage.style.transform=`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}
-cells.forEach(cell=>{
- const el=document.createElement('section');el.className='cell';
- el.style.cssText=`left:${cell.x}px;top:${cell.y}px;width:${cell.d}px;height:${cell.d}px;--c:${cell.c}`;
- el.innerHTML=`<div class="tag">${cell.tag}</div><h2>${cell.h}</h2><p>${cell.p}</p><a href='${cell.a[1]}'>${cell.a[0]}</a>`;
- const plus=document.createElement('button');plus.className='quad';plus.textContent='+';plus.title='Scale up (bottom quadrant)';
- plus.style.cssText=`left:calc(50% - 40px);bottom:-14px;--c:${cell.c}`;
- const minus=document.createElement('button');minus.className='quad';minus.textContent='−';minus.title='Scale down (bottom quadrant)';
- minus.style.cssText=`left:calc(50% + 6px);bottom:-14px;--c:${cell.c}`;
- plus.onclick=e=>{e.stopPropagation();cell.d*=1.15;el.style.width=el.style.height=cell.d+'px'};
- minus.onclick=e=>{e.stopPropagation();cell.d/=1.15;el.style.width=el.style.height=cell.d+'px'};
- el.append(plus,minus);stage.appendChild(el);
- el.addEventListener('pointerdown',e=>{
-  if(e.target.closest('a,button'))return;
-  const sx=e.clientX,sy=e.clientY,ox=cell.x,oy=cell.y;el.setPointerCapture(e.pointerId);
-  const mv=ev=>{cell.x=ox+(ev.clientX-sx)/zoom;cell.y=oy+(ev.clientY-sy)/zoom;el.style.left=cell.x+'px';el.style.top=cell.y+'px'};
-  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};
-  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);e.stopPropagation();
- });
-});
-world.addEventListener('pointerdown',e=>{
- const sx=e.clientX,sy=e.clientY,ox=pan.x,oy=pan.y;world.setPointerCapture(e.pointerId);
- const mv=ev=>{pan.x=ox+ev.clientX-sx;pan.y=oy+ev.clientY-sy;view()};
- const up=()=>{world.removeEventListener('pointermove',mv);world.removeEventListener('pointerup',up)};
- world.addEventListener('pointermove',mv);world.addEventListener('pointerup',up);
-});
-world.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.25,Math.min(2.4,zoom*(e.deltaY<0?1.09:.92)));view()},{passive:false});
-let pinch=0;
-world.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoom=Math.max(.25,Math.min(2.4,zoom*d/pinch));pinch=d;view()}},{passive:true});
-world.addEventListener('touchend',()=>pinch=0);
-document.getElementById('zin').onclick=()=>{zoom=Math.min(2.4,zoom*1.25);view()};
-document.getElementById('reset').onclick=()=>{pan={x:0,y:0};zoom=Math.min(1,innerWidth/1500);view()};
-const cv=document.getElementById('draw'),ctx=cv.getContext('2d');
-function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
-document.getElementById('drawb').onclick=()=>document.body.classList.toggle('drawing');
-let drawing=false;
-cv.addEventListener('pointerdown',e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.clientX,e.clientY);ctx.strokeStyle='#f0f';ctx.lineWidth=3;ctx.lineCap='round'});
-cv.addEventListener('pointermove',e=>{if(drawing){ctx.lineTo(e.clientX,e.clientY);ctx.stroke()}});
-cv.addEventListener('pointerup',()=>drawing=false);
-view();
-</script>
+
+<main id="main-content" tabindex="-1">
+  <noscript>
+    <div class="noscript-cells">
+      <h2>The Cells</h2>
+      <ul>
+        <li><b>Blood</b> — the upstream systems language by Anomaly, MIT. Small, explicit, built so a whole system fits in one head. Everything on this canvas descends from it. <a href="https://github.com/anomalyco/blood">anomalyco/blood</a></li>
+        <li><b>Square → Circle</b> — a full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it. <a href="https://github.com/artistso/Plasma-browser">Plasma-browser</a></li>
+        <li><b>bloodtype</b> — my fork of Blood, the pre-alpha systems language (upstream Anomaly, MIT). Improve it first, make it ours eventually. <a href="https://github.com/artistso/bloodtype">bloodtype</a></li>
+        <li><b>Blood-DNA</b> — DNA generates. My compiler direction for Blood, android-arm64 first — scaffolded, building. Proven so far with upstream Blood 0.0.24: hello runs, android-arm64 hello is a 91 KB executable. <a href="https://github.com/artistso/Blood-DNA">Blood-DNA</a></li>
+        <li><b>Blood-RNA</b> — RNA executes. My transcription and runtime layer — scaffolded, building: editor, runner, drawing space on the back of the canvas. <a href="https://github.com/artistso/Blood-RNA">Blood-RNA</a></li>
+        <li><b>The Engine</b> — the headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it. <a href="https://bloodbrowser.context.dev/">bloodbrowser.context.dev</a></li>
+      </ul>
+    </div>
+  </noscript>
+
+  <div id="world">
+    <canvas id="plasma" aria-hidden="true"></canvas>
+    <div id="stage">
+      <svg id="wires" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <canvas id="draw" aria-hidden="true"></canvas>
+
+  <aside id="inspector" aria-label="Cell inspector">
+    <div class="ins-head">
+      <div>
+        <div class="ins-tag" id="ins-tag"></div>
+        <h3 id="ins-title"></h3>
+      </div>
+      <button class="icon-btn" id="ins-close" aria-label="Close inspector">×</button>
+    </div>
+    <p class="ins-desc" id="ins-desc"></p>
+    <a class="ins-link" id="ins-link" target="_blank" rel="noopener"></a>
+    <div class="ins-caps" id="ins-caps" aria-label="Capabilities"></div>
+    <div class="ins-meta">
+      <span>STATUS <b id="ins-status"></b></span>
+      <span>LIFECYCLE <b id="ins-lifecycle"></b></span>
+    </div>
+    <div class="ins-row">
+      <label for="ins-size">SIZE</label>
+      <input id="ins-size" type="range" min="140" max="900" step="10">
+      <output id="ins-size-val"></output>
+    </div>
+    <div class="ins-meta">
+      <span>POS <b id="ins-pos"></b></span>
+      <span class="ins-dot" id="ins-color"></span>
+    </div>
+    <div class="ins-actions">
+      <button class="btn" id="ins-focus">FOCUS</button>
+      <button class="btn btn-primary" id="ins-open">OPEN</button>
+    </div>
+  </aside>
+
+  <canvas id="minimap" aria-hidden="true"></canvas>
+
+  <div id="pucks">
+    <button class="puck" style="--c:var(--cyan)" id="zin">ZOOM+</button>
+    <button class="puck" style="--c:var(--violet)" id="zout">ZOOM−</button>
+    <button class="puck" style="--c:var(--emerald)" id="reset">HOME</button>
+    <button class="puck" style="--c:var(--magenta)" id="drawb" aria-pressed="false">DRAW</button>
+    <button class="puck" style="--c:var(--amber)" id="searchb">⌘K</button>
+    <a class="puck" style="--c:var(--rose)" href="https://apps.artistso.com/">APPS</a>
+  </div>
+
+  <div id="status" aria-hidden="true"></div>
+  <div id="hint">drag to pan · wheel / pinch to zoom · drag a Cell to move it · +/− scale · double‑click to focus · ⌘K commands</div>
+
+  <div id="drawbar" role="toolbar" aria-label="Drawing tools">
+    <div class="swatches" id="swatches">
+      <button class="swatch active" data-color="#f0f" style="--c:#f0f" aria-label="Magenta"></button>
+      <button class="swatch" data-color="#22d3ee" style="--c:#22d3ee" aria-label="Cyan"></button>
+      <button class="swatch" data-color="#10b981" style="--c:#10b981" aria-label="Emerald"></button>
+      <button class="swatch" data-color="#f59e0b" style="--c:#f59e0b" aria-label="Amber"></button>
+      <button class="swatch" data-color="#f4f2ff" style="--c:#f4f2ff" aria-label="White"></button>
+    </div>
+    <input id="brush" type="range" min="1" max="14" value="3" aria-label="Brush size">
+    <button class="db" id="db-undo">UNDO</button>
+    <button class="db" id="db-redo">REDO</button>
+    <button class="db" id="db-clear">CLEAR</button>
+    <button class="db" id="db-export">EXPORT</button>
+    <button class="db db-primary" id="db-exit">DONE</button>
+  </div>
+
+  <div id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-box">
+      <input id="palette-input" type="text" placeholder="Jump to a Cell or run a command…" aria-label="Search commands" autocomplete="off" spellcheck="false">
+      <div id="palette-list" role="listbox"></div>
+      <div class="palette-foot">↑↓ navigate · ⏎ run · esc close</div>
+    </div>
+  </div>
 </main>
+
+<script>
+/* ============================================================
+   PLASMA RUNTIME
+   ------------------------------------------------------------
+   Blood-DNA: genes compile to Cells (declarative definitions)
+   Blood-RNA: this runtime transcribes them into the DOM, wires,
+              viewport, inspector and drawing surface.
+   ============================================================ */
+(() => {
+  'use strict';
+
+  /* ---------------- utilities ---------------- */
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const lerp  = (a, b, t) => a + (b - a) * t;
+  const finite = (v) => typeof v === 'number' && Number.isFinite(v);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[m]));
+  const safeHref = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '#');
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  if (coarse) document.documentElement.classList.add('perf-coarse');
+  const W = () => innerWidth;
+  const H = () => innerHeight;
+  const MINZ = 0.18;
+  const MAXZ = 2.6;
+  const KEY = 'plasma.browser.v2';
+
+  /* Fit-all initial framing: the six Cells span roughly
+     x -800..800, y -820..560 (center y ≈ -130). Zoom so the whole
+     constellation is visible on first load, phone included. */
+  const SPAN_X = 1700;
+  const SPAN_Y = 1420;
+  const CENTER_Y = -130;
+  function fitZoom() {
+    return clamp(Math.min(W() / SPAN_X, H() / SPAN_Y) * 0.98, MINZ, 1);
+  }
+  function fitPan(z) {
+    return { x: 0, y: -CENTER_Y * z };
+  }
+
+  /* Defensive stroke validation: restored/imported data must never
+     crash render, whatever is sitting in localStorage. */
+  function sanitizeStrokes(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    for (const s of raw.slice(0, 2000)) {
+      if (!s || typeof s !== 'object' || !Array.isArray(s.pts)) continue;
+      const pts = [];
+      for (const p of s.pts.slice(0, 5000)) {
+        if (Array.isArray(p) && finite(p[0]) && finite(p[1])) {
+          pts.push([clamp(p[0], -20000, 20000), clamp(p[1], -20000, 20000)]);
+        }
+      }
+      if (!pts.length) continue;
+      out.push({
+        color: /^#[0-9a-fA-F]{3,8}$/.test(String(s.color || '')) ? String(s.color) : '#f0f',
+        width: finite(s.width) ? clamp(s.width, 1, 14) : 3,
+        pts,
+      });
+    }
+    return out;
+  }
+
+  /* ---------------- event bus ---------------- */
+  const bus = new Map();
+  function on(ev, fn) {
+    if (!bus.has(ev)) bus.set(ev, new Set());
+    bus.get(ev).add(fn);
+    return () => { const set = bus.get(ev); if (set) set.delete(fn); };
+  }
+  function emit(ev, data) {
+    const set = bus.get(ev);
+    if (!set) return;
+    for (const fn of set) {
+      try { fn(data); } catch (err) { console.error(err); }
+    }
+  }
+
+  /* ---------------- genes (Cell definitions) ---------------- */
+  const COLORS = {
+    rose: '#f43f5e',
+    cyan: '#22d3ee',
+    fuchsia: '#e879f9',
+    emerald: '#10b981',
+    violet: '#8b5cf6',
+    amber: '#f59e0b',
+  };
+
+  const GENES = [
+    {
+      id: 'blood', x: 0, y: -640, d: 360, c: 'rose',
+      tag: 'Gene 00 · Lang', h: 'Blood',
+      p: 'The upstream systems language by Anomaly, MIT. Small, explicit, built so a whole system fits in one head. Everything on this canvas descends from it.',
+      link: ['anomalyco/blood', 'https://github.com/anomalyco/blood'],
+      caps: ['language', 'upstream'], status: 'established',
+      links: ['type', 'dna', 'root'],
+    },
+    {
+      id: 'root', x: 0, y: 0, d: 430, c: 'cyan',
+      tag: 'Cell 01 · Web', h: 'Square → Circle',
+      p: 'A full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it.',
+      link: ['Plasma-browser', 'https://github.com/artistso/Plasma-browser'],
+      caps: ['browser', 'canvas', 'drawing'], status: 'new',
+      links: ['blood', 'engine'],
+    },
+    {
+      id: 'type', x: -640, y: -120, d: 320, c: 'fuchsia',
+      tag: 'Cell 02 · Media', h: 'bloodtype',
+      p: 'My fork of Blood, the pre-alpha systems language (upstream Anomaly, MIT). Improve it first, make it ours eventually.',
+      link: ['bloodtype', 'https://github.com/artistso/bloodtype'],
+      caps: ['fork', 'language'], status: 'new',
+      links: ['dna'],
+    },
+    {
+      id: 'dna', x: 640, y: -140, d: 320, c: 'emerald',
+      tag: 'Cell 03 · Engine', h: 'Blood-DNA',
+      p: 'DNA generates. My compiler direction for Blood, android-arm64 first — scaffolded, building. Proven so far with upstream Blood 0.0.24: hello runs, android-arm64 hello is a 91 KB executable.',
+      link: ['Blood-DNA', 'https://github.com/artistso/Blood-DNA'],
+      caps: ['compiler', 'android-arm64'], status: 'scaffold',
+      links: ['rna', 'engine'],
+    },
+    {
+      id: 'rna', x: -600, y: 360, d: 320, c: 'violet',
+      tag: 'Cell 04 · Studio', h: 'Blood-RNA',
+      p: 'RNA executes. My transcription and runtime layer — scaffolded, building: editor, runner, drawing space on the back of the canvas.',
+      link: ['Blood-RNA', 'https://github.com/artistso/Blood-RNA'],
+      caps: ['runtime', 'editor', 'drawing'], status: 'scaffold',
+      links: [],
+    },
+    {
+      id: 'engine', x: 600, y: 350, d: 340, c: 'amber',
+      tag: 'Cell 05 · Engine', h: 'The Engine',
+      p: 'The headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it.',
+      link: ['bloodbrowser.context.dev', 'https://bloodbrowser.context.dev/'],
+      caps: ['engine', 'html', 'css', 'javascript'], status: 'established',
+      links: [],
+    },
+  ];
+
+  /* Snapshot defaults before restoring user layout. */
+  const DEFAULTS = GENES.map((g) => ({ id: g.id, x: g.x, y: g.y, d: g.d }));
+
+  /* ---------------- restore persisted state ---------------- */
+  const MAX_LOAD_CHARS = 1024 * 1024;
+  const RESTORE = (() => {
+    try {
+      const rawStr = localStorage.getItem(KEY);
+      if (!rawStr || rawStr.length > MAX_LOAD_CHARS) return {};
+      const raw = JSON.parse(rawStr);
+      return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    } catch { return {}; }
+  })();
+
+  if (RESTORE.cells && typeof RESTORE.cells === 'object') {
+    for (const g of GENES) {
+      const s = RESTORE.cells[g.id];
+      if (!s || typeof s !== 'object') continue;
+      if (finite(s.x)) g.x = clamp(s.x, -20000, 20000);
+      if (finite(s.y)) g.y = clamp(s.y, -20000, 20000);
+      if (finite(s.d)) g.d = clamp(s.d, 140, 900);
+    }
+  }
+
+  const hasRestoreView =
+    RESTORE.pan && finite(RESTORE.pan.x) && finite(RESTORE.pan.y) && finite(RESTORE.zoom);
+  const initialZoom = hasRestoreView ? clamp(RESTORE.zoom, MINZ, MAXZ) : fitZoom();
+
+  const S = {
+    pan: hasRestoreView
+      ? { x: RESTORE.pan.x, y: RESTORE.pan.y }
+      : fitPan(initialZoom),
+    zoom: initialZoom,
+    selected: null,
+    mode: 'pan',
+    strokes: sanitizeStrokes(RESTORE.strokes),
+    redo: [],
+    color: '#f0f',
+    width: 3,
+  };
+
+  /* ---------------- DOM ---------------- */
+  const world        = $('#world');
+  const stage        = $('#stage');
+  const wiresSvg     = $('#wires');
+  const plasmaCanvas = $('#plasma');
+  const drawCanvas   = $('#draw');
+  const dctx         = drawCanvas.getContext('2d');
+  const mm           = $('#minimap');
+  const mmctx        = mm.getContext('2d');
+  /* Builder owns the nav chain and emits no id; select by class and
+     restore the id the toggle's aria-controls points at. */
+  const nav          = $('.pagenav');
+  if (nav && !nav.id) nav.id = 'pages-nav';
+  const navToggle    = $('#navToggle');
+  const inspector    = $('#inspector');
+  const palette      = $('#palette');
+  const pInput       = $('#palette-input');
+  const pList        = $('#palette-list');
+
+  /* ---------------- rings ---------------- */
+  [300, 560, 840, 1140, 1500, 1900].forEach((d) => {
+    const r = document.createElement('div');
+    r.className = 'ring';
+    r.style.width = r.style.height = d + 'px';
+    stage.appendChild(r);
+  });
+
+  /* ---------------- cells ---------------- */
+  const cellEls = new Map();
+  let wireEls = [];
+
+  function placeCell(g, el) {
+    el.style.left = g.x + 'px';
+    el.style.top = g.y + 'px';
+    el.style.width = g.d + 'px';
+    el.style.height = g.d + 'px';
+  }
+
+  function buildCells() {
+    $$('.cell', stage).forEach((n) => n.remove());
+    cellEls.clear();
+
+    for (const g of GENES) {
+      const el = document.createElement('section');
+      el.className = 'cell';
+      el.dataset.id = g.id;
+      el.style.setProperty('--c', COLORS[g.c] || g.c);
+      el.tabIndex = 0;
+      el.setAttribute('role', 'group');
+      el.setAttribute('aria-label', `${g.h} — ${g.tag}`);
+
+      el.innerHTML = `
+        <div class="cell-inner">
+          <div class="tag">${esc(g.tag)}</div>
+          <h2>${esc(g.h)}</h2>
+          <p>${esc(g.p)}</p>
+        </div>
+        <button class="quad" data-act="minus" aria-label="Scale down ${esc(g.h)}">−</button>
+        <button class="quad" data-act="plus" aria-label="Scale up ${esc(g.h)}">+</button>
+      `;
+      if (g.link) {
+        const a = document.createElement('a');
+        a.href = safeHref(g.link[1]);
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = g.link[0];
+        el.querySelector('.cell-inner').appendChild(a);
+      }
+
+      placeCell(g, el);
+      attachCell(g, el);
+      stage.appendChild(el);
+      cellEls.set(g.id, el);
+    }
+
+    buildWires();
+    renderWires();
+    if (S.selected) select(S.selected);
+  }
+
+  function attachCell(g, el) {
+    /* Drag / select */
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a,button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.stopPropagation();
+      draggingCell = true;
+
+      const sx = e.clientX, sy = e.clientY;
+      const ox = g.x, oy = g.y;
+      let moved = false;
+
+      el.setPointerCapture(e.pointerId);
+
+      const mv = (ev) => {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!moved && Math.hypot(dx, dy) > 4) moved = true;
+        if (!moved) return;
+        g.x = ox + dx / S.zoom;
+        g.y = oy + dy / S.zoom;
+        placeCell(g, el);
+        renderWires();
+        scheduleMinimap();
+      };
+
+      const end = () => {
+        el.removeEventListener('pointermove', mv);
+        el.removeEventListener('pointerup', end);
+        el.removeEventListener('pointercancel', end);
+        try { el.releasePointerCapture(e.pointerId); } catch {}
+        draggingCell = false;
+        if (!moved) {
+          select(g.id);
+        } else {
+          scheduleMinimap();
+          scheduleSave();
+        }
+      };
+
+      el.addEventListener('pointermove', mv);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+    });
+
+    /* Quadrant scale */
+    el.querySelectorAll('.quad').forEach((btn) => {
+      btn.addEventListener('pointerdown', (e) => e.stopPropagation());
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        g.d = clamp(act === 'plus' ? g.d * 1.15 : g.d / 1.15, 140, 900);
+        placeCell(g, el);
+        renderWires();
+        if (S.selected === g.id) syncInspector();
+        scheduleMinimap();
+        scheduleSave();
+      });
+    });
+
+    /* Keyboard focus */
+    el.addEventListener('focusin', () => {
+      if (document.activeElement === el) ensureVisible(g);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        select(g.id);
+      }
+    });
+
+    /* Double-click to focus */
+    el.addEventListener('dblclick', (e) => {
+      if (e.target.closest('a,button')) return;
+      focusCell(g.id);
+    });
+  }
+
+  /* ---------------- wires (synapses) ---------------- */
+  function buildWires() {
+    wiresSvg.innerHTML = '';
+    wireEls = [];
+    const seen = new Set();
+
+    for (const a of GENES) {
+      for (const bid of (a.links || [])) {
+        const b = GENES.find((x) => x.id === bid);
+        if (!b) continue;
+        const key = [a.id, b.id].sort().join('|');
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        const base = document.createElementNS(NS, 'path');
+        base.setAttribute('class', 'wire-base');
+        const pulse = document.createElementNS(NS, 'path');
+        pulse.setAttribute('class', 'wire-pulse');
+        pulse.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
+        pulse.style.animationDuration = (3 + Math.random() * 2.5).toFixed(2) + 's';
+
+        wiresSvg.append(base, pulse);
+        wireEls.push({ a, b, base, pulse });
+      }
+    }
+  }
+
+  function renderWires() {
+    for (const w of wireEls) {
+      const { a, b } = w;
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
+
+      const ra = a.d / 2 + 8;
+      const rb = b.d / 2 + 8;
+      const x1 = a.x + ux * ra;
+      const y1 = a.y + uy * ra;
+      const x2 = b.x - ux * rb;
+      const y2 = b.y - uy * rb;
+
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const bend = dist * 0.14;
+
+      /* Perpendicular, pushed away from the origin so wires don't cross the hub. */
+      const px = -uy, py = ux;
+      let cx = mx + px * bend;
+      let cy = my + py * bend;
+      const d1 = Math.hypot(cx, cy);
+      const d2 = Math.hypot(mx - px * bend, my - py * bend);
+      if (d2 > d1) {
+        cx = mx - px * bend;
+        cy = my - py * bend;
+      }
+
+      const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      w.base.setAttribute('d', d);
+      w.pulse.setAttribute('d', d);
+    }
+  }
+
+  /* ---------------- view ---------------- */
+  let viewRaf = 0;
+  function scheduleView() {
+    if (viewRaf) return;
+    viewRaf = requestAnimationFrame(() => {
+      viewRaf = 0;
+      applyView();
+    });
+  }
+
+  /* Lifecycle contract: a Cell is 'mounted' while its circle intersects
+     the viewport, 'suspended' off-viewport. This is honest bookkeeping
+     for the runtime surface (inspector + window.Plasma) — it does not
+     claim to stop work inside a Cell; there is no per-Cell process yet. */
+  const lifecycle = new Map();
+  function cellLifecycle(g) {
+    const sx = W() / 2 + S.pan.x + g.x * S.zoom;
+    const sy = H() / 2 + S.pan.y + g.y * S.zoom;
+    const r = (g.d * S.zoom) / 2;
+    return (sx + r >= 0 && sx - r <= W() && sy + r >= 0 && sy - r <= H())
+      ? 'mounted' : 'suspended';
+  }
+  function refreshLifecycle() {
+    for (const g of GENES) {
+      const next = cellLifecycle(g);
+      if (lifecycle.get(g.id) === next) continue;
+      lifecycle.set(g.id, next);
+      const el = cellEls.get(g.id);
+      if (el) el.dataset.lifecycle = next;
+      if (S.selected === g.id) {
+        const out = $('#ins-lifecycle');
+        if (out) out.textContent = next;
+      }
+      emit('lifecycle', { id: g.id, state: next });
+    }
+  }
+
+  function applyView() {
+    stage.style.transform = `translate(${S.pan.x}px,${S.pan.y}px) scale(${S.zoom})`;
+    renderDraw();
+    drawMinimap();
+    updateStatus();
+    refreshLifecycle();
+    scheduleSave();
+  }
+
+  function zoomAt(sx, sy, factor) {
+    const nz = clamp(S.zoom * factor, MINZ, MAXZ);
+    if (nz === S.zoom) return;
+    const cX = W() / 2, cY = H() / 2;
+    const wx = (sx - cX - S.pan.x) / S.zoom;
+    const wy = (sy - cY - S.pan.y) / S.zoom;
+    S.zoom = nz;
+    S.pan.x = sx - cX - wx * nz;
+    S.pan.y = sy - cY - wy * nz;
+    scheduleView();
+  }
+
+  let animRaf = 0;
+  function animateTo(targetPan, targetZoom, ms = 520) {
+    cancelAnimationFrame(animRaf);
+    if (reduced) {
+      S.pan.x = targetPan.x;
+      S.pan.y = targetPan.y;
+      S.zoom = targetZoom;
+      applyView();
+      return;
+    }
+    const p0x = S.pan.x, p0y = S.pan.y, z0 = S.zoom;
+    const t0 = performance.now();
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+    const step = (now) => {
+      const t = clamp((now - t0) / ms, 0, 1);
+      const e = ease(t);
+      S.pan.x = lerp(p0x, targetPan.x, e);
+      S.pan.y = lerp(p0y, targetPan.y, e);
+      S.zoom = lerp(z0, targetZoom, e);
+      applyView();
+      if (t < 1) animRaf = requestAnimationFrame(step);
+    };
+    animRaf = requestAnimationFrame(step);
+  }
+
+  function resetView() {
+    const z = fitZoom();
+    animateTo(fitPan(z), z);
+  }
+
+  function focusCell(id) {
+    const g = GENES.find((x) => x.id === id);
+    if (!g) return;
+    const fit = (Math.min(W(), H()) * 0.55) / g.d;
+    const z = clamp(fit, MINZ, 1.8);
+    animateTo({ x: -g.x * z, y: -g.y * z }, z);
+  }
+
+  function ensureVisible(g) {
+    const z = S.zoom;
+    const sx = W() / 2 + S.pan.x + g.x * z;
+    const sy = H() / 2 + S.pan.y + g.y * z;
+    const r = (g.d * z) / 2;
+    const pad = 60;
+    if (sx - r < pad || sx + r > W() - pad || sy - r < pad || sy + r > H() - pad) {
+      animateTo({ x: -g.x * z, y: -g.y * z }, z, 380);
+    }
+  }
+
+  /* ---------------- selection / inspector ---------------- */
+  function select(id) {
+    const g = id ? GENES.find((x) => x.id === id) : null;
+    S.selected = g ? g.id : null;
+    document.body.classList.toggle('has-selection', !!S.selected);
+    cellEls.forEach((el, cid) => el.classList.toggle('selected', cid === S.selected));
+    if (S.selected) closeNav();
+    syncInspector();
+    drawMinimap();
+    emit('select', S.selected);
+  }
+
+  function syncInspector() {
+    const g = GENES.find((x) => x.id === S.selected);
+    if (!g) return;
+    $('#ins-tag').textContent = g.tag;
+    $('#ins-title').textContent = g.h;
+    $('#ins-desc').textContent = g.p;
+
+    const link = $('#ins-link');
+    if (g.link) {
+      link.href = safeHref(g.link[1]);
+      link.textContent = g.link[0];
+      link.style.display = '';
+    } else {
+      link.style.display = 'none';
+    }
+
+    const capsBox = $('#ins-caps');
+    capsBox.textContent = '';
+    for (const cap of (Array.isArray(g.caps) ? g.caps : [])) {
+      const chip = document.createElement('span');
+      chip.textContent = cap;
+      capsBox.appendChild(chip);
+    }
+    $('#ins-status').textContent = g.status || 'new';
+    $('#ins-lifecycle').textContent = lifecycle.get(g.id) || cellLifecycle(g);
+
+    const size = $('#ins-size');
+    size.value = Math.round(g.d);
+    $('#ins-size-val').textContent = Math.round(g.d) + 'px';
+    $('#ins-pos').textContent = `${Math.round(g.x)}, ${Math.round(g.y)}`;
+    $('#ins-color').style.setProperty('--c', COLORS[g.c] || g.c);
+  }
+
+  /* ---------------- nav ---------------- */
+  function setNav(open) {
+    document.body.classList.toggle('nav-closed', !open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.textContent = open ? 'PAGES ▾' : 'PAGES ▸';
+  }
+  function closeNav() { setNav(false); }
+
+  /* ---------------- minimap ---------------- */
+  const MM = { x0: -1200, x1: 1200, y0: -900, y1: 900 };
+  let minimapRaf = 0;
+
+  function sizeMinimap() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    mm.width = Math.round(180 * dpr);
+    mm.height = Math.round(120 * dpr);
+    mmctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function scheduleMinimap() {
+    if (minimapRaf) return;
+    minimapRaf = requestAnimationFrame(() => {
+      minimapRaf = 0;
+      drawMinimap();
+    });
+  }
+
+  function drawMinimap() {
+    if (!mm.offsetParent) return;
+    const w = 180, h = 120;
+    mmctx.clearRect(0, 0, w, h);
+
+    const mx = (x) => ((x - MM.x0) / (MM.x1 - MM.x0)) * w;
+    const my = (y) => ((y - MM.y0) / (MM.y1 - MM.y0)) * h;
+
+    mmctx.strokeStyle = 'rgba(167,163,199,.22)';
+    mmctx.lineWidth = 1;
+    for (const wv of wireEls) {
+      mmctx.beginPath();
+      mmctx.moveTo(mx(wv.a.x), my(wv.a.y));
+      mmctx.lineTo(mx(wv.b.x), my(wv.b.y));
+      mmctx.stroke();
+    }
+
+    for (const g of GENES) {
+      const r = Math.max(3, g.d / 90);
+      mmctx.beginPath();
+      mmctx.arc(mx(g.x), my(g.y), r, 0, Math.PI * 2);
+      mmctx.fillStyle = COLORS[g.c] || g.c;
+      mmctx.globalAlpha = g.id === S.selected ? 1 : 0.72;
+      mmctx.fill();
+    }
+    mmctx.globalAlpha = 1;
+
+    const z = S.zoom;
+    const cX = W() / 2, cY = H() / 2;
+    const vx = (-cX - S.pan.x) / z;
+    const vy = (-cY - S.pan.y) / z;
+    const vw = W() / z;
+    const vh = H() / z;
+
+    mmctx.strokeStyle = 'rgba(34,211,238,.9)';
+    mmctx.lineWidth = 1.2;
+    mmctx.strokeRect(
+      mx(vx), my(vy),
+      mx(vx + vw) - mx(vx),
+      my(vy + vh) - my(vy)
+    );
+  }
+
+  /* ---------------- status ---------------- */
+  function updateStatus() {
+    const el = $('#status');
+    if (!el) return;
+    el.textContent =
+      `zoom ${Math.round(S.zoom * 100)}% · ${GENES.length} cells · ${S.strokes.length} strokes`;
+  }
+
+  /* ---------------- drawing layer (world anchored) ---------------- */
+  let drawing = false;
+  let curStroke = null;
+
+  function sizeDraw() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    drawCanvas.width = Math.round(W() * dpr);
+    drawCanvas.height = Math.round(H() * dpr);
+    drawCanvas._dpr = dpr;
+  }
+
+  function toWorld(sx, sy) {
+    return [
+      (sx - W() / 2 - S.pan.x) / S.zoom,
+      (sy - H() / 2 - S.pan.y) / S.zoom,
+    ];
+  }
+
+  function drawStroke(s) {
+    const pts = s.pts;
+    if (!pts || !pts.length) return;
+    dctx.strokeStyle = s.color;
+    dctx.fillStyle = s.color;
+    dctx.lineWidth = s.width;
+
+    if (pts.length === 1) {
+      dctx.beginPath();
+      dctx.arc(pts[0][0], pts[0][1], s.width / 2, 0, Math.PI * 2);
+      dctx.fill();
+      return;
+    }
+
+    dctx.beginPath();
+    dctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      dctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+    }
+    const last = pts[pts.length - 1];
+    dctx.lineTo(last[0], last[1]);
+    dctx.stroke();
+  }
+
+  function renderDraw() {
+    const dpr = drawCanvas._dpr || 1;
+    dctx.setTransform(1, 0, 0, 1, 0, 0);
+    dctx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+
+    if (!S.strokes.length && !curStroke) return;
+
+    const z = S.zoom;
+    dctx.setTransform(
+      dpr * z, 0, 0, dpr * z,
+      dpr * (W() / 2 + S.pan.x),
+      dpr * (H() / 2 + S.pan.y)
+    );
+    dctx.lineCap = 'round';
+    dctx.lineJoin = 'round';
+
+    const all = curStroke ? S.strokes.concat(curStroke) : S.strokes;
+    for (const s of all) drawStroke(s);
+  }
+
+  function setMode(m) {
+    S.mode = m;
+    document.body.classList.toggle('drawing', m === 'draw');
+    const btn = $('#drawb');
+    if (btn) btn.setAttribute('aria-pressed', String(m === 'draw'));
+    emit('mode', m);
+  }
+
+  function undo() {
+    if (!S.strokes.length) return;
+    S.redo.push(S.strokes.pop());
+    renderDraw(); updateStatus(); scheduleSave();
+  }
+  function redo() {
+    if (!S.redo.length) return;
+    S.strokes.push(S.redo.pop());
+    renderDraw(); updateStatus(); scheduleSave();
+  }
+  function clearDraw() {
+    if (!S.strokes.length) return;
+    S.strokes = [];
+    S.redo = [];
+    renderDraw(); updateStatus(); scheduleSave();
+  }
+  function exportDraw() {
+    const off = document.createElement('canvas');
+    off.width = drawCanvas.width;
+    off.height = drawCanvas.height;
+    const c = off.getContext('2d');
+    c.fillStyle = '#07060F';
+    c.fillRect(0, 0, off.width, off.height);
+    c.drawImage(drawCanvas, 0, 0);
+    const a = document.createElement('a');
+    a.download = 'plasma-drawing.png';
+    a.href = off.toDataURL('image/png');
+    a.click();
+  }
+
+  /* ---------------- persistence ---------------- */
+  let saveTimer = 0;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 500);
+  }
+  function saveNow() {
+    const cells = {};
+    for (const g of GENES) {
+      cells[g.id] = {
+        x: Math.round(g.x),
+        y: Math.round(g.y),
+        d: Math.round(g.d),
+      };
+    }
+    try {
+      const MAX_SAVE_CHARS = 750 * 1024;
+      let strokes = S.strokes;
+      let json = JSON.stringify({ pan: S.pan, zoom: S.zoom, cells, strokes });
+      while (json.length > MAX_SAVE_CHARS && strokes.length) {
+        strokes = strokes.slice(Math.max(1, Math.ceil(strokes.length / 10)));
+        json = JSON.stringify({ pan: S.pan, zoom: S.zoom, cells, strokes });
+      }
+      localStorage.setItem(KEY, json);
+    } catch {}
+  }
+
+  function resetLayout() {
+    for (const d of DEFAULTS) {
+      const g = GENES.find((x) => x.id === d.id);
+      if (!g) continue;
+      g.x = d.x; g.y = d.y; g.d = d.d;
+    }
+    buildCells();
+    applyView();
+    scheduleSave();
+  }
+
+  /* ---------------- command palette ---------------- */
+  let pItems = [];
+  let pIndex = 0;
+
+  function getCommands() {
+    const cmds = GENES.map((g) => ({
+      label: g.h,
+      hint: g.tag,
+      run: () => { select(g.id); focusCell(g.id); },
+    }));
+    cmds.push(
+      { label: 'Reset view',        hint: 'home',     run: resetView },
+      { label: 'Reset layout',      hint: 'genes',    run: resetLayout },
+      { label: 'Toggle drawing',    hint: 'd',        run: () => setMode(S.mode === 'draw' ? 'pan' : 'draw') },
+      { label: 'Undo stroke',       hint: 'draw',     run: undo },
+      { label: 'Redo stroke',       hint: 'draw',     run: redo },
+      { label: 'Clear drawing',     hint: 'draw',     run: clearDraw },
+      { label: 'Export drawing PNG',hint: 'save',     run: exportDraw },
+      { label: 'Zoom in',           hint: '+',        run: () => zoomAt(W() / 2, H() / 2, 1.25) },
+      { label: 'Zoom out',          hint: '−',        run: () => zoomAt(W() / 2, H() / 2, 0.8) },
+      { label: 'Export state JSON', hint: 'debug',    run: () => console.log(Plasma.export()) },
+    );
+    return cmds;
+  }
+
+  function renderPalette(q) {
+    const all = getCommands();
+    const s = q.trim().toLowerCase();
+    pItems = s
+      ? all.filter((c) => (c.label + ' ' + c.hint).toLowerCase().includes(s))
+      : all;
+    pIndex = 0;
+
+    pList.innerHTML = pItems.length
+      ? pItems.map((c, i) => `
+          <div class="palette-item" role="option" data-i="${i}" aria-selected="${i === 0}">
+            <span class="pi-label">${esc(c.label)}</span>
+            <span class="pi-hint">${esc(c.hint)}</span>
+          </div>`).join('')
+      : '<div class="palette-empty">No matches</div>';
+  }
+
+  function highlightPalette() {
+    const items = $$('.palette-item', pList);
+    items.forEach((el, i) => {
+      const on = i === pIndex;
+      el.setAttribute('aria-selected', String(on));
+      if (on) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function runPalette(i) {
+    const item = pItems[i];
+    if (!item) return;
+    closePalette();
+    item.run();
+  }
+
+  function openPalette() {
+    document.body.classList.add('palette-open');
+    closeNav();
+    pInput.value = '';
+    renderPalette('');
+    pInput.focus();
+  }
+  function closePalette() {
+    document.body.classList.remove('palette-open');
+  }
+
+  /* ---------------- plasma shader (WebGL) ---------------- */
+  function initPlasma() {
+    const canvas = plasmaCanvas;
+    const gl = canvas.getContext('webgl', {
+      antialias: false, alpha: false, depth: false, stencil: false,
+      powerPreference: 'low-power',
+    });
+    if (!gl) { canvas.style.display = 'none'; return; }
+
+    const vsSrc = `
+      attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main(){
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const fsSrc = `
+      precision mediump float;
+      uniform vec2 u_res;
+      uniform float u_time;
+      varying vec2 v_uv;
+
+      float hash(vec2 p){
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+      float noise(vec2 p){
+        vec2 i = floor(p), f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+      float fbm(vec2 p){
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i < 4; i++){
+          v += a * noise(p);
+          p = p * 2.02 + 0.11;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main(){
+        vec2 uv = v_uv;
+        vec2 p = (uv - 0.5) * vec2(u_res.x / u_res.y, 1.0) * 2.4;
+        float t = u_time * 0.055;
+
+        vec2 q = vec2(
+          fbm(p + vec2(0.0, t)),
+          fbm(p + vec2(5.2, 1.3 - t))
+        );
+        vec2 r = vec2(
+          fbm(p + 3.4 * q + vec2(1.7, 9.2) + 0.14 * t),
+          fbm(p + 3.4 * q + vec2(8.3, 2.8) - 0.11 * t)
+        );
+        float f = fbm(p + 3.2 * r);
+
+        vec3 col = vec3(0.027, 0.024, 0.059);
+        col += vec3(0.545, 0.361, 0.965) * smoothstep(0.15, 0.85, f) * 0.22 * (0.4 + 0.6 * r.x);
+        col += vec3(0.133, 0.827, 0.933) * smoothstep(0.45, 1.00, f) * 0.16 * (0.4 + 0.6 * q.y);
+        col += vec3(0.941, 0.000, 1.000) * smoothstep(0.55, 1.00, r.y) * 0.10;
+
+        float vig = smoothstep(1.25, 0.25, length(uv - 0.5) * 1.5);
+        col *= 0.5 + 0.5 * vig;
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function shader(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.warn('Plasma shader:', gl.getShaderInfoLog(s));
+        return null;
+      }
+      return s;
+    }
+
+    const vs = shader(gl.VERTEX_SHADER, vsSrc);
+    const fs = shader(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) { canvas.style.display = 'none'; return; }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      canvas.style.display = 'none';
+      return;
+    }
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+      -1, -1, 1, -1, -1, 1, 1, 1,
+    ]), gl.STATIC_DRAW);
+
+    const loc = gl.getAttribLocation(prog, 'a_pos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+
+    /* Coarse pointers: lower render scale, canvas never exceeds CSS
+       pixels (effective DPR cap 1) — fill-rate is the Android risk. */
+    const RES_SCALE = coarse ? 0.45 : 0.6;
+
+    function resize() {
+      const w = Math.max(1, Math.floor(W() * RES_SCALE));
+      const h = Math.max(1, Math.floor(H() * RES_SCALE));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(uRes, w, h);
+        if (reduced) drawOnce(12.0);
+      }
+    }
+
+    function drawOnce(t) {
+      gl.uniform1f(uTime, t);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    resize();
+
+    let running = true;
+    let last = 0;
+    const FRAME = coarse ? 1000 / 24 : 1000 / 30;
+    const t0 = performance.now();
+
+    /* Slow-frame degrade (coarse only): sustained rAF cadence worse
+       than ~30fps for 90 frames -> data-perf="low", shader holds one
+       static frame, page stays fully usable. One-way per load. */
+    let degraded = false;
+    let slowFrames = 0;
+    let lastRaf = 0;
+
+    function frame(now) {
+      if (!running) return;
+      if (coarse && !degraded) {
+        if (lastRaf && now - lastRaf > 33) slowFrames++;
+        else slowFrames = 0;
+        lastRaf = now;
+        if (slowFrames >= 90) {
+          degraded = true;
+          running = false;
+          document.documentElement.dataset.perf = 'low';
+          resize();
+          drawOnce((now - t0) / 1000);
+          return;
+        }
+      }
+      requestAnimationFrame(frame);
+      if (now - last < FRAME) return;
+      last = now;
+      resize();
+      drawOnce((now - t0) / 1000);
+    }
+
+    if (reduced) {
+      drawOnce(12.0);
+      addEventListener('resize', () => resize());
+    } else {
+      requestAnimationFrame(frame);
+      addEventListener('resize', () => resize());
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        running = false;
+      } else if (!reduced && !running && !degraded) {
+        running = true;
+        last = 0;
+        requestAnimationFrame(frame);
+      }
+    });
+
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      running = false;
+      canvas.style.display = 'none';
+    });
+  }
+
+  /* ---------------- pointer: world pan / pinch ---------------- */
+  let draggingCell = false;
+  const ptrs = new Map();
+  let panStart = null;
+  let pinchStart = null;
+  let worldMoved = false;
+
+  world.addEventListener('pointerdown', (e) => {
+    if (draggingCell) return;
+    if (e.target.closest('a,button,input')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    world.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (ptrs.size === 1) {
+      panStart = { x: e.clientX, y: e.clientY, px: S.pan.x, py: S.pan.y };
+      pinchStart = null;
+      worldMoved = false;
+    } else if (ptrs.size === 2) {
+      panStart = null;
+      const [p1, p2] = Array.from(ptrs.values());
+      pinchStart = {
+        d: Math.hypot(p1.x - p2.x, p1.y - p2.y) || 1,
+        zoom: S.zoom,
+        pan: { x: S.pan.x, y: S.pan.y },
+        mid: { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 },
+      };
+      worldMoved = true;
+    }
+    e.preventDefault();
+  });
+
+  world.addEventListener('pointermove', (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    const cX = W() / 2, cY = H() / 2;
+
+    if (ptrs.size === 1 && panStart) {
+      const dx = e.clientX - panStart.x;
+      const dy = e.clientY - panStart.y;
+      if (Math.hypot(dx, dy) > 3) worldMoved = true;
+      S.pan.x = panStart.px + dx;
+      S.pan.y = panStart.py + dy;
+      scheduleView();
+    } else if (ptrs.size === 2 && pinchStart) {
+      const [p1, p2] = Array.from(ptrs.values());
+      const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y) || 1;
+      const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+      const z = clamp(pinchStart.zoom * dist / pinchStart.d, MINZ, MAXZ);
+
+      const wx = (pinchStart.mid.x - cX - pinchStart.pan.x) / pinchStart.zoom;
+      const wy = (pinchStart.mid.y - cY - pinchStart.pan.y) / pinchStart.zoom;
+
+      S.zoom = z;
+      S.pan.x = mid.x - cX - wx * z;
+      S.pan.y = mid.y - cY - wy * z;
+      scheduleView();
+    }
+  });
+
+  function endWorldPointer(e) {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    try { world.releasePointerCapture(e.pointerId); } catch {}
+
+    if (ptrs.size === 1) {
+      const [p] = Array.from(ptrs.values());
+      panStart = { x: p.x, y: p.y, px: S.pan.x, py: S.pan.y };
+      pinchStart = null;
+    } else if (ptrs.size === 0) {
+      if (!worldMoved && panStart) select(null);
+      panStart = null;
+      pinchStart = null;
+    }
+  }
+
+  world.addEventListener('pointerup', endWorldPointer);
+  world.addEventListener('pointercancel', endWorldPointer);
+
+  world.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const factor = Math.exp(-e.deltaY * 0.0015);
+    zoomAt(e.clientX, e.clientY, factor);
+  }, { passive: false });
+
+  /* ---------------- minimap interaction ---------------- */
+  mm.addEventListener('pointerdown', (e) => {
+    const r = mm.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * 180;
+    const py = ((e.clientY - r.top) / r.height) * 120;
+    const wx = MM.x0 + (px / 180) * (MM.x1 - MM.x0);
+    const wy = MM.y0 + (py / 120) * (MM.y1 - MM.y0);
+    animateTo({ x: -wx * S.zoom, y: -wy * S.zoom }, S.zoom, 360);
+  });
+
+  /* ---------------- draw canvas input ---------------- */
+  drawCanvas.addEventListener('pointerdown', (e) => {
+    if (S.mode !== 'draw') return;
+    drawCanvas.setPointerCapture(e.pointerId);
+    drawing = true;
+    const [wx, wy] = toWorld(e.clientX, e.clientY);
+    curStroke = { color: S.color, width: S.width, pts: [[wx, wy]] };
+    renderDraw();
+  });
+
+  drawCanvas.addEventListener('pointermove', (e) => {
+    if (!drawing || !curStroke) return;
+    const [wx, wy] = toWorld(e.clientX, e.clientY);
+    const last = curStroke.pts[curStroke.pts.length - 1];
+    if (Math.hypot(wx - last[0], wy - last[1]) * S.zoom < 1.2) return;
+    curStroke.pts.push([wx, wy]);
+    renderDraw();
+  });
+
+  function endDraw(e) {
+    if (!drawing || !curStroke) return;
+    drawing = false;
+    try { drawCanvas.releasePointerCapture(e.pointerId); } catch {}
+    S.strokes.push(curStroke);
+    S.redo.length = 0;
+    curStroke = null;
+    renderDraw();
+    updateStatus();
+    scheduleSave();
+    emit('draw', null);
+  }
+
+  drawCanvas.addEventListener('pointerup', endDraw);
+  drawCanvas.addEventListener('pointercancel', endDraw);
+
+  /* ---------------- UI bindings ---------------- */
+  $('#zin').addEventListener('click', () => zoomAt(W() / 2, H() / 2, 1.25));
+  $('#zout').addEventListener('click', () => zoomAt(W() / 2, H() / 2, 0.8));
+  $('#reset').addEventListener('click', resetView);
+  $('#drawb').addEventListener('click', () => setMode(S.mode === 'draw' ? 'pan' : 'draw'));
+  $('#searchb').addEventListener('click', openPalette);
+
+  navToggle.addEventListener('click', () => {
+    const open = document.body.classList.contains('nav-closed');
+    setNav(open);
+  });
+
+  $('#ins-close').addEventListener('click', () => select(null));
+  $('#ins-focus').addEventListener('click', () => { if (S.selected) focusCell(S.selected); });
+  $('#ins-open').addEventListener('click', () => {
+    const g = GENES.find((x) => x.id === S.selected);
+    if (g && g.link) window.open(safeHref(g.link[1]), '_blank', 'noopener');
+  });
+
+  $('#ins-size').addEventListener('input', (e) => {
+    const g = GENES.find((x) => x.id === S.selected);
+    if (!g) return;
+    g.d = clamp(Number(e.target.value), 140, 900);
+    const el = cellEls.get(g.id);
+    if (el) placeCell(g, el);
+    renderWires();
+    $('#ins-size-val').textContent = Math.round(g.d) + 'px';
+    scheduleMinimap();
+    scheduleSave();
+  });
+
+  $('#db-undo').addEventListener('click', undo);
+  $('#db-redo').addEventListener('click', redo);
+  $('#db-clear').addEventListener('click', clearDraw);
+  $('#db-export').addEventListener('click', exportDraw);
+  $('#db-exit').addEventListener('click', () => setMode('pan'));
+
+  $$('.swatch').forEach((sw) => {
+    sw.addEventListener('click', () => {
+      S.color = sw.dataset.color;
+      $$('.swatch').forEach((x) => x.classList.toggle('active', x === sw));
+    });
+  });
+
+  $('#brush').addEventListener('input', (e) => {
+    S.width = Number(e.target.value);
+  });
+
+  /* palette */
+  palette.addEventListener('pointerdown', (e) => {
+    if (e.target === palette) closePalette();
+  });
+
+  pInput.addEventListener('input', () => renderPalette(pInput.value));
+
+  pInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closePalette();
+      return;
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      pIndex = Math.min(pItems.length - 1, pIndex + 1);
+      highlightPalette();
+      return;
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      pIndex = Math.max(0, pIndex - 1);
+      highlightPalette();
+      return;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      runPalette(pIndex);
+    }
+  });
+
+  pList.addEventListener('click', (e) => {
+    const item = e.target.closest('.palette-item');
+    if (!item) return;
+    runPalette(Number(item.dataset.i));
+  });
+
+  /* ---------------- global keyboard ---------------- */
+  addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('palette-open')) return;
+
+    const t = e.target;
+    const tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openPalette();
+      return;
+    }
+    if (e.key === '/') {
+      e.preventDefault();
+      openPalette();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (S.mode === 'draw') setMode('pan');
+      else if (S.selected) select(null);
+      else if (!document.body.classList.contains('nav-closed')) closeNav();
+      return;
+    }
+    if (e.key === '+' || e.key === '=') {
+      zoomAt(W() / 2, H() / 2, 1.2);
+      return;
+    }
+    if (e.key === '-' || e.key === '_') {
+      zoomAt(W() / 2, H() / 2, 1 / 1.2);
+      return;
+    }
+    if (e.key === '0') {
+      resetView();
+      return;
+    }
+    if (e.key.toLowerCase() === 'd') {
+      setMode(S.mode === 'draw' ? 'pan' : 'draw');
+      return;
+    }
+    if (e.key.toLowerCase() === 'f' && S.selected) {
+      focusCell(S.selected);
+      return;
+    }
+    if (e.key.startsWith('Arrow')) {
+      e.preventDefault();
+      const step = 90 / S.zoom;
+      if (e.key === 'ArrowLeft') S.pan.x += step;
+      if (e.key === 'ArrowRight') S.pan.x -= step;
+      if (e.key === 'ArrowUp') S.pan.y += step;
+      if (e.key === 'ArrowDown') S.pan.y -= step;
+      scheduleView();
+    }
+  });
+
+  /* ---------------- resize ---------------- */
+  function onResize() {
+    sizeDraw();
+    sizeMinimap();
+    applyView();
+  }
+  addEventListener('resize', onResize);
+
+  /* ---------------- init ---------------- */
+  buildCells();
+  sizeDraw();
+  sizeMinimap();
+  initPlasma();
+
+  /* default nav state: open on wide screens, closed on small */
+  setNav(W() > 1100);
+
+  /* scroll the current page into view in the nav */
+  const currentNav = nav ? nav.querySelector('[aria-current="page"]') : null;
+  if (currentNav && nav.scrollHeight > nav.clientHeight) {
+    nav.scrollTop = Math.max(0, currentNav.offsetTop - nav.clientHeight / 2);
+  }
+
+  applyView();
+
+  /* ---------------- public API (Plasma runtime surface) ---------------- */
+  const Plasma = {
+    get cells() { return GENES; },
+    get state() {
+      return {
+        pan: { x: S.pan.x, y: S.pan.y },
+        zoom: S.zoom,
+        selected: S.selected,
+        mode: S.mode,
+        strokes: S.strokes.length,
+        perf: document.documentElement.dataset.perf || (coarse ? 'coarse' : 'full'),
+      };
+    },
+    on,
+    emit,
+    capabilities(id) {
+      const g = GENES.find((x) => x.id === id);
+      if (!g) return null;
+      return {
+        id: g.id,
+        status: g.status || 'new',
+        caps: Array.isArray(g.caps) ? [...g.caps] : [],
+        lifecycle: lifecycle.get(g.id) || cellLifecycle(g),
+      };
+    },
+    focus: focusCell,
+    select,
+    reset: resetView,
+    resetLayout,
+    setMode,
+    zoomTo(z, animate = true) {
+      const nz = clamp(Number(z) || 1, MINZ, MAXZ);
+      if (animate) animateTo({ x: S.pan.x, y: S.pan.y }, nz);
+      else { S.zoom = nz; applyView(); }
+    },
+    addCell(def) {
+      GENES.push({
+        id: 'cell-' + Date.now().toString(36),
+        x: 0, y: 0, d: 280, c: 'cyan',
+        tag: 'Cell', h: 'Untitled', p: '', link: null, links: [],
+        caps: [], status: 'new',
+        ...def,
+      });
+      buildCells();
+      scheduleMinimap();
+      scheduleSave();
+    },
+    removeCell(id) {
+      const i = GENES.findIndex((g) => g.id === id);
+      if (i < 0) return;
+      GENES.splice(i, 1);
+      for (const g of GENES) g.links = (g.links || []).filter((x) => x !== id);
+      if (S.selected === id) select(null);
+      buildCells();
+      scheduleMinimap();
+      scheduleSave();
+    },
+    updateCell(id, patch) {
+      const g = GENES.find((x) => x.id === id);
+      if (!g) return;
+      Object.assign(g, patch);
+      const el = cellEls.get(id);
+      if (el) placeCell(g, el);
+      renderWires();
+      if (S.selected === id) syncInspector();
+      scheduleMinimap();
+      scheduleSave();
+    },
+    clearDrawing: clearDraw,
+    exportDrawing: exportDraw,
+    export() {
+      return JSON.stringify({
+        pan: S.pan,
+        zoom: S.zoom,
+        cells: GENES.map((g) => ({ id: g.id, x: g.x, y: g.y, d: g.d })),
+        strokes: S.strokes,
+      });
+    },
+    import(json) {
+      const d = typeof json === 'string' ? JSON.parse(json) : json;
+      if (!d || typeof d !== 'object') return;
+      if (d.pan && finite(d.pan.x) && finite(d.pan.y)) {
+        S.pan.x = d.pan.x;
+        S.pan.y = d.pan.y;
+      }
+      if (finite(d.zoom)) S.zoom = clamp(d.zoom, MINZ, MAXZ);
+      if (Array.isArray(d.strokes)) S.strokes = sanitizeStrokes(d.strokes);
+      if (Array.isArray(d.cells)) {
+        for (const c of d.cells) {
+          if (!c || typeof c !== 'object') continue;
+          const g = GENES.find((x) => x.id === c.id);
+          if (!g) continue;
+          if (finite(c.x)) g.x = clamp(c.x, -20000, 20000);
+          if (finite(c.y)) g.y = clamp(c.y, -20000, 20000);
+          if (finite(c.d)) g.d = clamp(c.d, 140, 900);
+        }
+      }
+      buildCells();
+      applyView();
+      scheduleSave();
+    },
+  };
+
+  window.Plasma = Plasma;
+})();
+</script>
 </body>
 </html>
