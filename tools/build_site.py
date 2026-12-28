@@ -399,7 +399,18 @@ def nav_html(rel: str, rec: dict) -> str:
             full = "https://artistso.com/" + target.lstrip("/")
         else:
             full = target
-        is_current = full in (current_url, section_target)
+        section_full = (
+            "https://artistso.com/" + section_target.lstrip("/")
+            if section_target and section_target.startswith("/")
+            else section_target
+        )
+        nav_fulls = {
+            ("https://artistso.com/" + t.lstrip("/")) if t.startswith("/") else t
+            for _label, t in manifest.NAV
+        }
+        is_current = full == current_url or (
+            current_url not in nav_fulls and full == section_full
+        )
         aria = ' aria-current="page"' if is_current else ""
         cls = "pnav pnav-primary" if idx < 8 else "pnav"
         lines.append(f'        <a class="{cls}" href="{href}"{aria}>{esc(label)}</a>')

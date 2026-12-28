@@ -142,6 +142,10 @@ PAGES = {
         section="blog", motif="ribbon", theme="purple",
         desc="My blog entries, newest first — notes from the walk back: what happened, what I remember, and what I'm building.",
     ),
+    "hamlet-soliloquy.html": dict(
+        section="blog", motif="ribbon", theme="purple",
+        desc="I asked Google for Hamlet's full soliloquy and its AI Overview refused Shakespeare and pointed me at 988. My statement, and the full text on its own page.",
+    ),
     "friends.html": dict(
         section="story", motif="ribbon", theme="purple",
         desc="The friends and family I remember — the people I met in my amnesia state, the people outside it, and the people from before it.",
