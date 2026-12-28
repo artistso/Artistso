@@ -2080,8 +2080,8 @@ html.perf-coarse #minimap{
   sizeMinimap();
   initPlasma();
 
-  /* default nav state: open on wide screens, closed on small */
-  setNav(W() > 1100);
+  /* default nav state: closed — canvas gets the screen (Steven Dec 28) */
+  setNav(false);
 
   /* scroll the current page into view in the nav */
   const currentNav = nav ? nav.querySelector('[aria-current="page"]') : null;
