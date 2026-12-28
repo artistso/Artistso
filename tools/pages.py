@@ -39,6 +39,7 @@ NAV = [
     ("Shop & free", "/shop.html"),
     ("Website Templates", "/templates.html"),
     ("Games", "/games.html"),
+    ("Plasma Browser", "/plasma.html"),
     ("Affiliates & referrals", "/affiliates.html"),
     ("Work & links", "https://work.artistso.com/"),
     ("Facebook", "/facebook.html"),
@@ -81,6 +82,7 @@ SECTIONS = {
     "shop": "/shop.html",
     "templates": "/templates.html",
     "games": "/games.html",
+    "plasma": "/plasma.html",
     "affiliates": "/affiliates.html",
     "work": "https://work.artistso.com/",
     "social": None,          # each social page is its own section
@@ -208,6 +210,10 @@ PAGES = {
     "games.html": dict(
         section="games", motif="gallery", theme="pink",
         desc="My games — The Long Bridge, the yarn adventure, Zero Rings, and the rest of what I built on Google Playground, balls to the wall original.",
+    ),
+    "plasma.html": dict(
+        section="plasma", motif="circuit", theme="purple",
+        desc="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA.",
     ),
     "affiliates.html": dict(
         section="affiliates", motif="shelf", theme="pink",

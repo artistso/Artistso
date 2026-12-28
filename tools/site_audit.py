@@ -345,7 +345,7 @@ def audit():
         for marker in ("nav-organic-", "chrome-a11y", "IBM Plex", "Spectral"):
             if marker in text:
                 err(f"page still carries former UI marker {marker!r}")
-        if rel not in ("index.html", "templates.html") and '<style id="canvas-theme">' not in text:
+        if rel not in ("index.html", "templates.html", "plasma.html") and '<style id="canvas-theme">' not in text:
             err("page missing #canvas-theme style block")
 
         # ---------- accessibility floor ----------

@@ -280,7 +280,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 # chrome. Injecting the old vine/gallery strip + pill nav into them mixed
 # the former design into the current one (Steven, 2026-12-15). These pages
 # get canvas chrome instead: frosted-glass prismatic nav, no motif strip.
-CANVAS_PAGES = {"index.html", "templates.html"}
+CANVAS_PAGES = {"index.html", "templates.html", "plasma.html"}
 
 CANVAS_CHROME_CSS = """<style id="canvas-chrome">
 /* Canvas chrome. Written by tools/build_site.py — do not hand-edit. */

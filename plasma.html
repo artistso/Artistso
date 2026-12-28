@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-theme="purple">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Plasma Browser — artistso.com · Steven Owens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <meta name="description" content="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cyto:#07060F;--cyan:#22d3ee;--magenta:#f0f;--amber:#f59e0b;--emerald:#10b981;--violet:#8b5cf6;--ink:#f4f2ff;--muted:#a7a3c7}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--cyto);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#world{position:fixed;inset:0;cursor:grab;touch-action:none;background:
+ radial-gradient(700px 500px at 18% 22%,rgba(139,92,246,.20),transparent 60%),
+ radial-gradient(800px 560px at 82% 78%,rgba(34,211,238,.14),transparent 60%),
+ radial-gradient(500px 400px at 70% 15%,rgba(255,0,255,.10),transparent 60%),var(--cyto)}
+#world:active{cursor:grabbing}
+#stage{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.ring{position:absolute;border:1px solid rgba(167,163,199,.14);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cell{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:11%;cursor:grab;
+ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.20),rgba(255,255,255,.04) 42%,rgba(0,0,0,.34) 100%);
+ border:2px solid var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 16%,transparent),0 24px 70px rgba(0,0,0,.55),inset 0 0 44px color-mix(in srgb,var(--c) 22%,transparent);
+ backdrop-filter:blur(3px);transition:box-shadow .25s}
+.cell:hover{box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 24%,transparent),0 28px 80px rgba(0,0,0,.6),inset 0 0 54px color-mix(in srgb,var(--c) 30%,transparent)}
+.cell h2{font-family:Orbitron,sans-serif;font-size:clamp(15px,2.2vw,26px);letter-spacing:.06em;text-transform:uppercase}
+.cell p{color:var(--muted);font-size:clamp(11px,1.25vw,14px);line-height:1.55;margin-top:.55em}
+.cell a{color:var(--c);font-family:'Share Tech Mono',monospace;font-size:12px;margin-top:.8em;text-decoration:none;border:1px solid var(--c);border-radius:999px;padding:.35em .9em}
+.cell a:hover{background:var(--c);color:#07060F}
+.cell .tag{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;color:var(--c);text-transform:uppercase}
+.quad{position:absolute;width:34px;height:34px;border-radius:50%;border:1px solid var(--c);background:rgba(7,6,15,.82);color:var(--c);
+ font-family:'Share Tech Mono',monospace;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.quad:hover{background:var(--c);color:#07060F}
+header{position:fixed;left:20px;top:18px;z-index:10;pointer-events:none}
+header .k{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.34em;color:var(--cyan)}
+header h1{font-family:Orbitron,sans-serif;font-size:clamp(30px,5vw,58px);font-weight:900;line-height:1;text-transform:uppercase}
+header h1 span{color:transparent;-webkit-text-stroke:1.5px var(--magenta)}
+header p{color:var(--muted);max-width:420px;margin-top:8px;font-size:14px;line-height:1.55}
+#pucks{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;gap:10px}
+.puck{width:58px;height:58px;border-radius:50%;border:2px solid var(--c);color:var(--ink);cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.08em;
+ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.28),rgba(255,255,255,.05) 45%,rgba(0,0,0,.4));box-shadow:inset 0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.puck:hover{background:var(--c);color:#07060F}
+#hint{position:fixed;left:20px;bottom:18px;z-index:10;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted)}
+#draw{position:fixed;inset:0;z-index:5;display:none;touch-action:none}
+body.drawing #draw{display:block}
+body nav.pagenav{position:fixed !important;right:16px;top:16px;z-index:20;width:228px;max-height:52vh;overflow:auto;margin:0 !important;padding:10px !important;border-radius:22px;background:rgba(7,6,15,.88) !important;border:1px solid rgba(34,211,238,.45) !important;box-shadow:0 24px 60px rgba(0,0,0,.6) !important}
+body nav.pagenav .pagenav-inner{display:flex;flex-wrap:wrap;gap:5px}
+body nav.pagenav .pnav{font-size:11px !important;padding:6px 9px !important;background:rgba(255,255,255,.07) !important;color:#f4f2ff !important;border-color:rgba(139,92,246,.5) !important}
+body nav.pagenav .pnav:hover{background:rgba(34,211,238,.25) !important}
+.crumbs{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:8px}
+.crumbs a{color:var(--cyan);text-decoration:none}
+@media(max-width:700px){body nav.pagenav{width:168px;max-height:38vh}}{header p{display:none}.cell p{display:none}}
+</style>
+    <!-- build:head — written by tools/build_site.py; do not hand-edit -->
+    <style id="canvas-chrome">
+    /* Canvas chrome. Written by tools/build_site.py — do not hand-edit. */
+    .skip{position:absolute;left:-9999px;top:0;z-index:10000;background:linear-gradient(120deg,#ff4d9d,#2f6bff);color:#fff;padding:10px 16px;font-family:'Space Grotesk',sans-serif;font-size:13px;border-radius:0 0 12px 0;text-decoration:none;}
+    .skip:focus{left:0;}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #00e57a;outline-offset:2px;}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+    .pagenav{position:static !important;margin:0 auto 26px;max-width:1100px;width:100%;padding:14px;border-radius:22px;
+      background:rgba(251,248,255,.94);
+      border:1px solid rgba(47,107,255,.20);box-shadow:0 24px 50px -30px rgba(47,107,255,.55);}
+    .pagenav::after{content:none !important;}
+    .pagenav-inner{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;}
+    .pagenav-inner .pnav{flex:0 1 auto;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:500;
+      padding:10px 14px;border:1px solid rgba(47,107,255,.22);border-radius:999px;background:rgba(255,255,255,.65);
+      color:#14142b;text-decoration:none;transition:transform .3s ease,border-color .3s ease,background .3s ease;}
+    .pagenav-inner .pnav:hover{transform:translateY(-2px);border-color:#ff4d9d;background:#fff;}
+    .pagenav-inner .pnav-primary{font-weight:700;border-color:rgba(255,77,157,.45);}
+    .pagenav-inner .pnav[aria-current="page"]{background:linear-gradient(120deg,#ff4d9d,#2f6bff 60%,#00e57a);color:#fff;border-color:transparent;}
+    .crumbs{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.04em;}
+    .crumbs .sep{color:#ff4d9d;font-weight:700;}
+    .win .crumbs{display:none;}
+    @media(prefers-color-scheme:dark){
+      .pagenav{background:rgba(20,20,43,.94);border-color:rgba(110,168,255,.30);}
+      .pagenav-inner .pnav{background:rgba(255,255,255,.08);color:#f4f1ff;border-color:rgba(110,168,255,.35);}
+      .pagenav-inner .pnav:hover{background:rgba(255,255,255,.16);}
+    }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23db2777'/%3E%3Ccircle%20cx='28'%20cy='32'%20r='13'%20fill='none'%20stroke='%23fff'%20stroke-width='6'/%3E%3Ccircle%20cx='48'%20cy='42'%20r='5'%20fill='%23fff'/%3E%3C/svg%3E" />
+    <link rel="canonical" href="https://artistso.com/plasma.html" />
+    <meta name="theme-color" content="#f7f4ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#130d20" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="artistso.com" />
+    <meta property="og:title" content="Plasma Browser — artistso.com · Steven Owens" />
+    <meta property="og:description" content="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA." />
+    <meta property="og:url" content="https://artistso.com/plasma.html" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Plasma Browser — artistso.com · Steven Owens" />
+    <meta name="twitter:description" content="Plasma Browser — my infinite circular browser. Every page is a Cell on a cytoplasm canvas, built on Blood, bloodtype, Blood-DNA and Blood-RNA." />
+    <!-- /build:head -->
+  </head>
+<body>
+    <a class="skip" href="#main-content">Skip to content</a>
+<main id="main-content">
+    <nav class="pagenav" aria-label="Pages">
+      <div class="pagenav-inner">
+        <a class="pnav pnav-primary" href="https://artistso.com/">Home</a>
+        <a class="pnav pnav-primary" href="blog.html">Blog</a>
+        <a class="pnav pnav-primary" href="https://story.artistso.com/">Story &amp; writing</a>
+        <a class="pnav pnav-primary" href="projects.html">Projects</a>
+        <a class="pnav pnav-primary" href="https://apps.artistso.com/">Apps &amp; code</a>
+        <a class="pnav pnav-primary" href="https://physics.artistso.com/">Physics &amp; maths</a>
+        <a class="pnav pnav-primary" href="artwork.html">Artwork</a>
+        <a class="pnav pnav-primary" href="connect.html">Connect</a>
+        <a class="pnav" href="career.html">Career &amp; trades</a>
+        <a class="pnav" href="bench.html">The bench</a>
+        <a class="pnav" href="https://ledger.artistso.com/">Analytical Ledger</a>
+        <a class="pnav" href="https://principalia.artistso.com/">Principalia</a>
+        <a class="pnav" href="pie.html">It&#x27;s a Pi-E Life</a>
+        <a class="pnav" href="letter.html">The Letter</a>
+        <a class="pnav" href="shop.html">Shop &amp; free</a>
+        <a class="pnav" href="templates.html">Website Templates</a>
+        <a class="pnav" href="games.html">Games</a>
+        <a class="pnav" href="plasma.html" aria-current="page">Plasma Browser</a>
+        <a class="pnav" href="affiliates.html">Affiliates &amp; referrals</a>
+        <a class="pnav" href="https://work.artistso.com/">Work &amp; links</a>
+        <a class="pnav" href="facebook.html">Facebook</a>
+        <a class="pnav" href="twitch.html">Twitch</a>
+        <a class="pnav" href="kick.html">Kick</a>
+        <a class="pnav" href="reddit.html">Reddit</a>
+        <a class="pnav" href="youtube.html">YouTube</a>
+        <a class="pnav" href="xpage.html">X</a>
+        <a class="pnav" href="gsite.html">Google Site</a>
+        <a class="pnav" href="calendar.html">Calendar</a>
+        <a class="pnav" href="github.html">GitHub</a>
+        <a class="pnav" href="docs.html">Docs</a>
+        <a class="pnav" href="notebooks.html">NotebookLM</a>
+        <a class="pnav" href="reviews.html">Movie reviews</a>
+        <a class="pnav" href="jokes.html">Jokes &amp; philosophies</a>
+        <a class="pnav" href="muse-meta.html">Muse &amp; Meta</a>
+        <a class="pnav" href="partners.html">Working papers</a>
+        <a class="pnav" href="wiki.html">Wiki</a>
+        <a class="pnav" href="forum.html">Forum</a>
+      </div>
+    </nav>
+<div id="world"><div id="stage"></div></div>
+<canvas id="draw"></canvas>
+<header>
+ <p class="crumbs"><a href="/">Home</a> <span class="sep">›</span> Plasma Browser</p>
+ <div class="k">ARTISTSO.COM · BLOOD → PLASMA</div>
+ <h1>Plasma<br><span>Browser</span></h1>
+ <p>I'm Steven Owens. I forked Blood into bloodtype, built Blood-DNA and Blood-RNA around it, then turned the browser written in Blood into this: an infinite circular canvas where every page is a Cell.</p>
+</header>
+<div id="pucks">
+ <button class="puck" style="--c:var(--cyan)" id="zin">ZOOM+</button>
+ <button class="puck" style="--c:var(--violet)" id="drawb">DRAW</button>
+ <button class="puck" style="--c:var(--emerald)" id="reset">HOME</button>
+ <button class="puck" style="--c:var(--amber)" onclick="location.href='apps.html'">APPS</button>
+</div>
+<div id="hint">drag space to pan · wheel / pinch to zoom · drag a Cell rim to move it · +/− quadrant scales</div>
+<script>
+const cells=[
+ {x:0,y:0,d:430,c:'var(--cyan)',tag:'Cell 01 · Web',h:'Square → Circle',p:'A full browser, one paradigm change. Tabs are Cells on an infinite cytoplasm canvas. Nothing fixed unless you pin it.',a:['github.com/artistso/Plasma-browser','https://github.com/artistso/Plasma-browser']},
+ {x:-560,y:-190,d:320,c:'var(--magenta)',tag:'Cell 02 · Media',h:'bloodtype',p:'My fork of Blood, the pre-alpha systems language. Improve it first, make it ours eventually.',a:['bloodtype','https://github.com/artistso/bloodtype']},
+ {x:560,y:-210,d:320,c:'var(--emerald)',tag:'Cell 03 · Engine',h:'Blood-DNA',p:'DNA generates. My compiler for Blood, android-arm64 first. Hello already compiles to a 91 KB Android executable.',a:['Blood-DNA','https://github.com/artistso/Blood-DNA']},
+ {x:-520,y:300,d:320,c:'var(--violet)',tag:'Cell 04 · Studio',h:'Blood-RNA',p:'RNA executes. The transcription and runtime layer: editor, runner, drawing space on the back of the canvas.',a:['Blood-RNA','https://github.com/artistso/Blood-RNA']},
+ {x:540,y:290,d:340,c:'var(--amber)',tag:'Cell 05 · Engine',h:'The Engine',p:'The headless engine is Blood Browser by Context.dev, MIT: HTML, CSS, layout and JavaScript in Blood, no Chromium inside. Plasma carries it.',a:['bloodbrowser.context.dev','https://bloodbrowser.context.dev/']},
+];
+const stage=document.getElementById('stage'),world=document.getElementById('world');
+[300,560,840,1140].forEach(d=>{const r=document.createElement('div');r.className='ring';r.style.width=r.style.height=d+'px';stage.appendChild(r)});
+let pan={x:0,y:0},zoom=Math.min(1,innerWidth/1500);
+function view(){stage.style.transform=`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}
+cells.forEach(cell=>{
+ const el=document.createElement('section');el.className='cell';
+ el.style.cssText=`left:${cell.x}px;top:${cell.y}px;width:${cell.d}px;height:${cell.d}px;--c:${cell.c}`;
+ el.innerHTML=`<div class="tag">${cell.tag}</div><h2>${cell.h}</h2><p>${cell.p}</p><a href='${cell.a[1]}'>${cell.a[0]}</a>`;
+ const plus=document.createElement('button');plus.className='quad';plus.textContent='+';plus.title='Scale up (bottom quadrant)';
+ plus.style.cssText=`left:calc(50% - 40px);bottom:-14px;--c:${cell.c}`;
+ const minus=document.createElement('button');minus.className='quad';minus.textContent='−';minus.title='Scale down (bottom quadrant)';
+ minus.style.cssText=`left:calc(50% + 6px);bottom:-14px;--c:${cell.c}`;
+ plus.onclick=e=>{e.stopPropagation();cell.d*=1.15;el.style.width=el.style.height=cell.d+'px'};
+ minus.onclick=e=>{e.stopPropagation();cell.d/=1.15;el.style.width=el.style.height=cell.d+'px'};
+ el.append(plus,minus);stage.appendChild(el);
+ el.addEventListener('pointerdown',e=>{
+  if(e.target.closest('a,button'))return;
+  const sx=e.clientX,sy=e.clientY,ox=cell.x,oy=cell.y;el.setPointerCapture(e.pointerId);
+  const mv=ev=>{cell.x=ox+(ev.clientX-sx)/zoom;cell.y=oy+(ev.clientY-sy)/zoom;el.style.left=cell.x+'px';el.style.top=cell.y+'px'};
+  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);e.stopPropagation();
+ });
+});
+world.addEventListener('pointerdown',e=>{
+ const sx=e.clientX,sy=e.clientY,ox=pan.x,oy=pan.y;world.setPointerCapture(e.pointerId);
+ const mv=ev=>{pan.x=ox+ev.clientX-sx;pan.y=oy+ev.clientY-sy;view()};
+ const up=()=>{world.removeEventListener('pointermove',mv);world.removeEventListener('pointerup',up)};
+ world.addEventListener('pointermove',mv);world.addEventListener('pointerup',up);
+});
+world.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.25,Math.min(2.4,zoom*(e.deltaY<0?1.09:.92)));view()},{passive:false});
+let pinch=0;
+world.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)zoom=Math.max(.25,Math.min(2.4,zoom*d/pinch));pinch=d;view()}},{passive:true});
+world.addEventListener('touchend',()=>pinch=0);
+document.getElementById('zin').onclick=()=>{zoom=Math.min(2.4,zoom*1.25);view()};
+document.getElementById('reset').onclick=()=>{pan={x:0,y:0};zoom=Math.min(1,innerWidth/1500);view()};
+const cv=document.getElementById('draw'),ctx=cv.getContext('2d');
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+document.getElementById('drawb').onclick=()=>document.body.classList.toggle('drawing');
+let drawing=false;
+cv.addEventListener('pointerdown',e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.clientX,e.clientY);ctx.strokeStyle='#f0f';ctx.lineWidth=3;ctx.lineCap='round'});
+cv.addEventListener('pointermove',e=>{if(drawing){ctx.lineTo(e.clientX,e.clientY);ctx.stroke()}});
+cv.addEventListener('pointerup',()=>drawing=false);
+view();
+</script>
+</main>
+</body>
+</html>
